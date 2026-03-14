@@ -1,0 +1,4 @@
+interface:
+  display_name: "Capture Website Assets"
+  short_description: "Headless Playwright screenshots for portfolio-ready WebP assets."
+  default_prompt: "Capture a website in a fresh headless browser, remove popups and chat widgets, and save optimized full-page and top-section WebP assets at a controlled viewport width."

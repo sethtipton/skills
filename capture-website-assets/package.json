@@ -1,0 +1,14 @@
+{
+  "name": "capture-website-assets",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Headless website capture pipeline for portfolio-ready WebP assets.",
+  "scripts": {
+    "capture": "node ./scripts/capture-website-assets.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.58.2",
+    "sharp": "^0.34.4"
+  }
+}

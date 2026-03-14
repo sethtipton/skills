@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Capture Command Builder</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23516142'/%3E%3Cpath d='M16 44V20h8c6.6 0 12 5.4 12 12s-5.4 12-12 12h-8Zm8-6c3.3 0 6-2.7 6-6s-2.7-6-6-6h-2v12h2Zm16 6V20h6v24h-6Z' fill='%23fdf8f2'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f4f0e8;
+        --panel: rgba(255, 250, 241, 0.92);
+        --ink: #1f241d;
+        --muted: #5b6658;
+        --line: rgba(58, 69, 50, 0.18);
+        --accent: #516142;
+        --accent-strong: #37452e;
+        --shadow: 0 24px 80px rgba(46, 54, 40, 0.14);
+        --radius: 22px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "SF Pro Text", "Segoe UI", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at top left, rgba(112, 130, 92, 0.18), transparent 34%),
+          linear-gradient(180deg, #f7f3eb 0%, #ece5d8 100%);
+        min-height: 100vh;
+      }
+
+      main {
+        width: min(1180px, calc(100% - 32px));
+        margin: 32px auto 64px;
+        display: grid;
+        gap: 24px;
+      }
+
+      .hero,
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(10px);
+      }
+
+      .hero {
+        padding: 28px 28px 26px;
+      }
+
+      .hero h1 {
+        margin: 0 0 10px;
+        font-size: clamp(2rem, 4vw, 3.25rem);
+        line-height: 0.96;
+        letter-spacing: -0.04em;
+      }
+
+      .hero p {
+        margin: 0;
+        max-width: 72ch;
+        color: var(--muted);
+        font-size: 1rem;
+        line-height: 1.55;
+      }
+
+      .grid {
+        display: grid;
+        gap: 24px;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      }
+
+      .panel {
+        padding: 22px;
+      }
+
+      .panel h2 {
+        margin: 0 0 16px;
+        font-size: 1rem;
+        letter-spacing: 0.01em;
+        text-transform: uppercase;
+      }
+
+      .section {
+        display: grid;
+        gap: 14px;
+      }
+
+      .section + .section {
+        margin-top: 22px;
+        padding-top: 22px;
+        border-top: 1px solid var(--line);
+      }
+
+      .section-title {
+        margin: 0;
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .field-grid {
+        display: grid;
+        gap: 14px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .field-grid.single {
+        grid-template-columns: 1fr;
+      }
+
+      label {
+        display: grid;
+        gap: 8px;
+        font-size: 0.92rem;
+        color: var(--muted);
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        border: 1px solid rgba(61, 72, 53, 0.18);
+        background: rgba(255, 255, 255, 0.85);
+        color: var(--ink);
+        border-radius: 14px;
+        padding: 12px 14px;
+        font: inherit;
+      }
+
+      input:focus,
+      textarea:focus,
+      select:focus {
+        outline: 2px solid rgba(81, 97, 66, 0.2);
+        border-color: rgba(81, 97, 66, 0.45);
+      }
+
+      .toggle {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--ink);
+      }
+
+      .toggle input {
+        width: 18px;
+        height: 18px;
+        padding: 0;
+        accent-color: var(--accent);
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      button {
+        border: 0;
+        border-radius: 999px;
+        padding: 11px 16px;
+        font: inherit;
+        cursor: pointer;
+        transition: transform 120ms ease, background-color 120ms ease;
+      }
+
+      button:hover {
+        transform: translateY(-1px);
+      }
+
+      .primary {
+        background: var(--accent);
+        color: #fdf8f2;
+      }
+
+      .secondary {
+        background: rgba(61, 72, 53, 0.08);
+        color: var(--ink);
+      }
+
+      .chip-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: rgba(81, 97, 66, 0.09);
+        color: var(--accent-strong);
+        font-size: 0.88rem;
+      }
+
+      pre {
+        margin: 0;
+        padding: 18px;
+        border-radius: 18px;
+        background: #20231f;
+        color: #eff3ea;
+        overflow: auto;
+        font-family: "SFMono-Regular", "SF Mono", Consolas, monospace;
+        font-size: 0.95rem;
+        line-height: 1.55;
+      }
+
+      .helper {
+        color: var(--muted);
+        font-size: 0.92rem;
+        line-height: 1.5;
+      }
+
+      .callout {
+        padding: 16px 18px;
+        border-radius: 18px;
+        background: rgba(81, 97, 66, 0.08);
+        color: var(--accent-strong);
+        font-size: 0.95rem;
+        line-height: 1.55;
+      }
+
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .mono {
+        font-family: "SFMono-Regular", "SF Mono", Consolas, monospace;
+      }
+
+      @media (max-width: 900px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+
+        .field-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="hero">
+        <h1>Capture Command Builder</h1>
+        <p>
+          Enter the browser viewport, crop, output sizing, and path options, then copy the exact
+          <span class="mono">npm run capture -- ...</span> command. This page only builds the
+          command text. The actual capture still runs from the
+          <span class="mono">capture-website-assets</span> skill.
+        </p>
+      </section>
+
+      <section class="grid">
+        <form class="panel" id="builder-form">
+          <h2>Settings</h2>
+
+          <div class="section">
+            <p class="section-title">Target</p>
+            <div class="field-grid single">
+              <label>
+                URL
+                <input id="url" name="url" type="url" placeholder="https://example.com" />
+              </label>
+            </div>
+          </div>
+
+          <div class="section">
+            <p class="section-title">Browser Viewport</p>
+            <div class="field-grid">
+              <label>
+                Browser width
+                <input id="browserWidth" name="browserWidth" type="number" min="1" step="1" />
+              </label>
+              <label>
+                Browser height
+                <input id="browserHeight" name="browserHeight" type="number" min="1" step="1" />
+              </label>
+            </div>
+          </div>
+
+          <div class="section">
+            <p class="section-title">Capture + Output</p>
+            <div class="field-grid">
+              <label>
+                Top crop height
+                <input id="topHeight" name="topHeight" type="number" min="1" step="1" />
+              </label>
+              <label>
+                Wait after cleanup (ms)
+                <input id="waitMs" name="waitMs" type="number" min="0" step="100" />
+              </label>
+              <label>
+                Shared output width
+                <input id="outputWidth" name="outputWidth" type="number" min="1" step="1" />
+              </label>
+              <label>
+                Quality
+                <input id="quality" name="quality" type="number" min="1" max="100" step="1" />
+              </label>
+              <label>
+                Full-page output width
+                <input
+                  id="fullOutputWidth"
+                  name="fullOutputWidth"
+                  type="number"
+                  min="1"
+                  step="1"
+                  placeholder="Optional override"
+                />
+              </label>
+              <label>
+                Top output width
+                <input
+                  id="topOutputWidth"
+                  name="topOutputWidth"
+                  type="number"
+                  min="1"
+                  step="1"
+                  placeholder="Optional override"
+                />
+              </label>
+            </div>
+          </div>
+
+          <div class="section">
+            <p class="section-title">Names + Paths</p>
+            <div class="field-grid">
+              <label>
+                Slug
+                <input id="slug" name="slug" type="text" placeholder="example-home" />
+              </label>
+              <label>
+                Output directory
+                <input
+                  id="outputDir"
+                  name="outputDir"
+                  type="text"
+                  placeholder="./screenshots/example-home"
+                />
+              </label>
+              <label>
+                Full file name stem
+                <input id="fullName" name="fullName" type="text" placeholder="example-home-full" />
+              </label>
+              <label>
+                Top file name stem
+                <input id="topName" name="topName" type="text" placeholder="example-home-top" />
+              </label>
+              <label>
+                Config path
+                <input
+                  id="configPath"
+                  name="configPath"
+                  type="text"
+                  placeholder="./references/site-overrides/example.json"
+                />
+              </label>
+            </div>
+          </div>
+
+          <div class="section">
+            <p class="section-title">Helpers</p>
+            <div class="chip-row">
+              <button class="secondary" type="button" id="clear-overrides">Clear optional fields</button>
+              <button class="secondary" type="button" id="reset-defaults">Reset defaults</button>
+            </div>
+          </div>
+        </form>
+
+        <section class="panel">
+          <div class="row">
+            <h2>Generated Command</h2>
+            <div class="actions">
+              <button class="secondary" type="button" id="copy-command">Copy multiline</button>
+              <button class="primary" type="button" id="copy-one-line">Copy one line</button>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="callout">
+              <strong>Remember:</strong> browser width and height control how the page renders
+              before capture. Output widths control how wide the saved images are after resize.
+            </div>
+          </div>
+
+          <div class="section">
+            <pre id="command-output"></pre>
+          </div>
+
+          <div class="section">
+            <p class="section-title">Quick Notes</p>
+            <div class="helper" id="notes"></div>
+          </div>
+
+          <div class="section">
+            <p class="section-title">Run From</p>
+            <pre>cd /Users/sethtipton/Documents/Sites/skills/capture-website-assets</pre>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script>
+      const storageKey = "capture-command-builder:v2";
+      const defaults = {
+        url: "https://example.com",
+        browserWidth: "1440",
+        browserHeight: "1100",
+        topHeight: "1000",
+        outputWidth: "1200",
+        fullOutputWidth: "",
+        topOutputWidth: "",
+        quality: "84",
+        waitMs: "1500",
+        slug: "example-home",
+        outputDir: "",
+        fullName: "",
+        topName: "",
+        configPath: "",
+      };
+
+      const fields = {
+        url: document.getElementById("url"),
+        browserWidth: document.getElementById("browserWidth"),
+        browserHeight: document.getElementById("browserHeight"),
+        topHeight: document.getElementById("topHeight"),
+        outputWidth: document.getElementById("outputWidth"),
+        fullOutputWidth: document.getElementById("fullOutputWidth"),
+        topOutputWidth: document.getElementById("topOutputWidth"),
+        quality: document.getElementById("quality"),
+        waitMs: document.getElementById("waitMs"),
+        slug: document.getElementById("slug"),
+        outputDir: document.getElementById("outputDir"),
+        fullName: document.getElementById("fullName"),
+        topName: document.getElementById("topName"),
+        configPath: document.getElementById("configPath"),
+      };
+
+      const commandOutput = document.getElementById("command-output");
+      const notes = document.getElementById("notes");
+
+      function loadValues() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+          return { ...defaults, ...saved };
+        } catch {
+          return { ...defaults };
+        }
+      }
+
+      function saveValues(values) {
+        localStorage.setItem(storageKey, JSON.stringify(values));
+      }
+
+      function setValues(values) {
+        Object.entries(fields).forEach(([key, element]) => {
+          element.value = values[key] ?? "";
+        });
+      }
+
+      function getValues() {
+        return Object.fromEntries(
+          Object.entries(fields).map(([key, element]) => [key, element.value.trim()]),
+        );
+      }
+
+      function shellQuote(value) {
+        const stringValue = String(value);
+        if (/^[a-zA-Z0-9._/-]+$/.test(stringValue)) {
+          return stringValue;
+        }
+        return `"${stringValue.replace(/(["`\\\\$])/g, "\\\\$1")}"`;
+      }
+
+      function buildCommand(values) {
+        const lines = ['npm run capture -- ' + shellQuote(values.url || defaults.url)];
+
+        const orderedFlags = [
+          ["browserWidth", "--browser-width"],
+          ["browserHeight", "--browser-height"],
+          ["topHeight", "--top-height"],
+          ["outputWidth", "--output-width"],
+          ["fullOutputWidth", "--full-output-width"],
+          ["topOutputWidth", "--top-output-width"],
+          ["quality", "--quality"],
+          ["slug", "--slug"],
+          ["outputDir", "--output-dir"],
+          ["waitMs", "--wait-ms"],
+          ["configPath", "--config"],
+          ["fullName", "--full-name"],
+          ["topName", "--top-name"],
+        ];
+
+        for (const [key, flag] of orderedFlags) {
+          if (!values[key]) continue;
+          lines.push(`  ${flag} ${shellQuote(values[key])}`);
+        }
+
+        return lines.map((line, index) => (index === lines.length - 1 ? line : `${line} \\`)).join("\n");
+      }
+
+      function buildOneLine(values) {
+        return buildCommand(values).replace(/ \\\n\s*/g, " ");
+      }
+
+      function updateNotes(values) {
+        const fullWidth = values.fullOutputWidth || values.outputWidth || "default";
+        const topWidth = values.topOutputWidth || values.outputWidth || "default";
+        notes.innerHTML = `
+          <div>Browser viewport: <span class="mono">${values.browserWidth || "?"}x${values.browserHeight || "?"}</span></div>
+          <div>Top crop height: <span class="mono">${values.topHeight || "?"}px</span></div>
+          <div>Saved full-page width: <span class="mono">${fullWidth}px</span></div>
+          <div>Saved top-image width: <span class="mono">${topWidth}px</span></div>
+        `;
+      }
+
+      function update() {
+        const values = getValues();
+        saveValues(values);
+        commandOutput.textContent = buildCommand(values);
+        updateNotes(values);
+      }
+
+      async function copyText(value) {
+        try {
+          await navigator.clipboard.writeText(value);
+        } catch {
+          const area = document.createElement("textarea");
+          area.value = value;
+          document.body.appendChild(area);
+          area.select();
+          document.execCommand("copy");
+          area.remove();
+        }
+      }
+
+      document.getElementById("copy-command").addEventListener("click", () => {
+        copyText(commandOutput.textContent);
+      });
+
+      document.getElementById("copy-one-line").addEventListener("click", () => {
+        copyText(buildOneLine(getValues()));
+      });
+
+      document.getElementById("clear-overrides").addEventListener("click", () => {
+        setValues({
+          ...getValues(),
+          fullOutputWidth: "",
+          topOutputWidth: "",
+          outputDir: "",
+          fullName: "",
+          topName: "",
+          configPath: "",
+        });
+        update();
+      });
+
+      document.getElementById("reset-defaults").addEventListener("click", () => {
+        setValues(defaults);
+        update();
+      });
+
+      Object.values(fields).forEach((element) => {
+        element.addEventListener("input", update);
+      });
+
+      setValues(loadValues());
+      update();
+    </script>
+  </body>
+</html>

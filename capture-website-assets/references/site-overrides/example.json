@@ -1,0 +1,15 @@
+{
+  "clickSelectors": [
+    ".cookie-accept",
+    ".newsletter-close",
+    "[aria-label='Close']"
+  ],
+  "hideSelectors": [
+    ".cookie-banner",
+    ".chat-widget",
+    ".newsletter-modal",
+    ".overlay-backdrop"
+  ],
+  "waitForSelectors": ["main"],
+  "waitForTimeoutMs": 1000
+}
