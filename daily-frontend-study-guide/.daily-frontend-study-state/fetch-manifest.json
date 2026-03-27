@@ -1,0 +1,77 @@
+{
+  "generated_at": "2026-03-27T12:59:30.478Z",
+  "sources": [
+    {
+      "id": "javascript_weekly",
+      "name": "JavaScript Weekly",
+      "parser": "rss",
+      "fetch_mode": "http",
+      "url": "https://javascriptweekly.com/rss",
+      "trust_tier": "high",
+      "enabled": true
+    },
+    {
+      "id": "frontend_focus",
+      "name": "Frontend Focus",
+      "parser": "rss",
+      "fetch_mode": "http",
+      "url": "https://frontendfoc.us/rss",
+      "trust_tier": "high",
+      "enabled": true
+    },
+    {
+      "id": "this_week_in_react",
+      "name": "This Week In React",
+      "parser": "rss",
+      "fetch_mode": "http",
+      "url": "https://thisweekinreact.com/newsletter/rss.xml",
+      "trust_tier": "high",
+      "enabled": true
+    },
+    {
+      "id": "mdn_blog",
+      "name": "MDN Blog",
+      "parser": "rss",
+      "fetch_mode": "http",
+      "url": "https://developer.mozilla.org/en-US/blog/rss.xml",
+      "trust_tier": "high",
+      "enabled": true
+    },
+    {
+      "id": "chrome_for_developers",
+      "name": "Chrome for Developers",
+      "parser": "rss",
+      "fetch_mode": "http",
+      "url": "https://developer.chrome.com/blog/feed.xml",
+      "trust_tier": "high",
+      "enabled": true
+    },
+    {
+      "id": "web_dev",
+      "name": "web.dev",
+      "parser": "rss",
+      "fetch_mode": "http",
+      "url": "https://web.dev/feed.xml",
+      "trust_tier": "high",
+      "enabled": true
+    },
+    {
+      "id": "react_releases",
+      "name": "React GitHub Releases",
+      "parser": "github_releases",
+      "fetch_mode": "http",
+      "url": "https://api.github.com/repos/facebook/react/releases",
+      "trust_tier": "high",
+      "enabled": true
+    },
+    {
+      "id": "react_blog",
+      "name": "React Blog",
+      "parser": "react_blog_html",
+      "fetch_mode": "http",
+      "url": "https://react.dev/blog",
+      "trust_tier": "high",
+      "enabled": true
+    }
+  ]
+}

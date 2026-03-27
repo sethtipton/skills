@@ -1,0 +1,102 @@
+{
+  "history": [
+    {
+      "date": "2026-03-26",
+      "category": "javascript-core",
+      "title": "ESLint 10 flat-config migration without breaking older tooling",
+      "topic_slug": "eslint-flat-config-migration-without-breaking-older-tooling",
+      "source_links": [
+        "https://javascriptweekly.com/issues/776"
+      ],
+      "source_ids": [
+        "javascript_weekly"
+      ]
+    },
+    {
+      "date": "2026-03-26",
+      "category": "react-ui",
+      "title": "useEffectEvent for stable React event logic without stale closures",
+      "topic_slug": "useeffectevent-stable-react-event-logic-without-stale-closures",
+      "source_links": [
+        "https://thisweekinreact.com/newsletter/273"
+      ],
+      "source_ids": [
+        "this_week_in_react"
+      ]
+    },
+    {
+      "date": "2026-03-26",
+      "category": "async-data",
+      "title": "AbortSignal timeouts for fetch flows that fail fast instead of hanging",
+      "topic_slug": "abortsignal-timeouts-fetch-flows-that-fail-fast-instead-hanging",
+      "source_links": [
+        "https://web.dev/blog/web-platform-02-2026?hl=en",
+        "https://web.dev/blog/web-platform-01-2026?hl=en"
+      ],
+      "source_ids": [
+        "web_dev"
+      ]
+    },
+    {
+      "date": "2026-03-26",
+      "category": "web-platform",
+      "title": "CSS view transitions for route changes that stay in the platform",
+      "topic_slug": "css-view-transitions-route-changes-that-stay-platform",
+      "source_links": [
+        "https://developer.mozilla.org/en-US/blog/view-transitions-beginner-guide/"
+      ],
+      "source_ids": [
+        "mdn_blog"
+      ]
+    },
+    {
+      "date": "2026-03-27",
+      "category": "javascript-core",
+      "title": "Explicit resource management with `using` and `DisposableStack`",
+      "topic_slug": "explicit-resource-management-using-disposablestack",
+      "source_links": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Resource_management"
+      ],
+      "source_ids": [
+        "mdn_blog"
+      ]
+    },
+    {
+      "date": "2026-03-27",
+      "category": "react-ui",
+      "title": "`<Activity>` boundaries for hiding UI without losing local state",
+      "topic_slug": "activity-boundaries-hiding-without-losing-local-state",
+      "source_links": [
+        "https://react.dev/reference/react/Activity"
+      ],
+      "source_ids": [
+        "react_blog"
+      ]
+    },
+    {
+      "date": "2026-03-27",
+      "category": "async-data",
+      "title": "`cacheSignal()` for canceling cached server-render fetches that no longer matter",
+      "topic_slug": "cachesignal-canceling-cached-server-render-fetches-that-longer-matter",
+      "source_links": [
+        "https://api.example.com/users/${id}`,",
+        "https://github.com/facebook/react/releases/tag/v19.2.0"
+      ],
+      "source_ids": [
+        "react_releases"
+      ]
+    },
+    {
+      "date": "2026-03-27",
+      "category": "web-platform",
+      "title": "`focusgroup` for arrow-key widgets without roving `tabindex`",
+      "topic_slug": "focusgroup-arrow-key-widgets-without-roving-tabindex",
+      "source_links": [
+        "https://developer.chrome.com/blog/focusgroup-rfc?hl=en"
+      ],
+      "source_ids": [
+        "chrome_for_developers"
+      ]
+    }
+  ]
+}

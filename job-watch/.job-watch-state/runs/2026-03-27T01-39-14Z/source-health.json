@@ -1,0 +1,65 @@
+{
+  "builtin_frontend_remote": {
+    "last_checked_at": "2026-03-27T01:39:15.620Z",
+    "status": 200,
+    "ok": true,
+    "title": "Best Remote Jobs 2026 | Built In",
+    "source_url": "https://builtin.com/jobs/remote/senior/expert-leader?search=front+end&city=Kent&state=Ohio&country=USA&allLocations=true",
+    "final_url": "https://builtin.com/jobs/remote/senior/expert-leader?search=front+end&city=Kent&state=Ohio&country=USA&allLocations=true",
+    "mode": "http"
+  },
+  "usajobs_federal": {
+    "last_checked_at": "2026-03-27T01:39:15.782Z",
+    "status": 200,
+    "ok": true,
+    "title": "USAJOBS - The Federal Government's official employment site",
+    "source_url": "https://www.usajobs.gov/",
+    "final_url": "https://www.usajobs.gov/",
+    "mode": "http"
+  },
+  "usajobs_tech_portal": {
+    "last_checked_at": "2026-03-27T01:39:16.352Z",
+    "status": 200,
+    "ok": true,
+    "title": "USAJOBS - Search",
+    "source_url": "https://tech.usajobs.gov/",
+    "final_url": "https://tech.usajobs.gov/search/results/",
+    "mode": "http"
+  },
+  "remotive_remote_jobs": {
+    "last_checked_at": "2026-03-27T01:39:16.586Z",
+    "status": 200,
+    "ok": true,
+    "title": "Remote Jobs in Programming, Support, Design and more",
+    "source_url": "https://remotive.com/remote-jobs",
+    "final_url": "https://remotive.com/remote-jobs",
+    "mode": "http"
+  },
+  "fourdayweek_frontend_remote": {
+    "last_checked_at": "2026-03-27T01:39:16.927Z",
+    "status": 200,
+    "ok": true,
+    "title": "Remote 4 Day Work Week Frontend Engineer Jobs | 4dayweek.io",
+    "source_url": "https://4dayweek.io/remote-jobs/frontend-engineer",
+    "final_url": "https://4dayweek.io/remote-jobs/frontend-engineer",
+    "mode": "http"
+  },
+  "adzuna_remote_frontend": {
+    "last_checked_at": "2026-03-27T01:39:18.024Z",
+    "status": 200,
+    "ok": true,
+    "title": "No jobs found with the criteria you specified - adzuna.com",
+    "source_url": "https://www.adzuna.com/search?q=frontend+developer&w=remote",
+    "final_url": "https://www.adzuna.com/search?q=frontend+developer&w=remote",
+    "mode": "http"
+  },
+  "dice_frontend_remote": {
+    "last_checked_at": "2026-03-27T01:39:17.677Z",
+    "status": 200,
+    "ok": true,
+    "title": "Search Jobs | Dice.com",
+    "source_url": "https://www.dice.com/jobs?q=senior%20frontend%20engineer&location=Remote%2C%20US",
+    "final_url": "https://www.dice.com/jobs?q=senior%20frontend%20engineer&location=Remote%2C%20US",
+    "mode": "http"
+  }
+}

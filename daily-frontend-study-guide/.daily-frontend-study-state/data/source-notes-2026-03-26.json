@@ -1,0 +1,2320 @@
+{
+  "generated_at": "2026-03-27T02:24:34.174Z",
+  "signal_count": 33,
+  "sources": [
+    {
+      "id": "javascript_weekly",
+      "name": "JavaScript Weekly",
+      "url": "https://javascriptweekly.com/rss",
+      "parser": "rss",
+      "item_count": 4
+    },
+    {
+      "id": "frontend_focus",
+      "name": "Frontend Focus",
+      "url": "https://frontendfoc.us/rss",
+      "parser": "rss",
+      "item_count": 4
+    },
+    {
+      "id": "this_week_in_react",
+      "name": "This Week In React",
+      "url": "https://thisweekinreact.com/newsletter/rss.xml",
+      "parser": "rss",
+      "item_count": 5
+    },
+    {
+      "id": "mdn_blog",
+      "name": "MDN Blog",
+      "url": "https://developer.mozilla.org/en-US/blog/rss.xml",
+      "parser": "rss",
+      "item_count": 6
+    },
+    {
+      "id": "chrome_for_developers",
+      "name": "Chrome for Developers",
+      "url": "https://developer.chrome.com/blog/feed.xml",
+      "parser": "rss",
+      "item_count": 6
+    },
+    {
+      "id": "web_dev",
+      "name": "web.dev",
+      "url": "https://web.dev/feed.xml",
+      "parser": "rss",
+      "item_count": 6
+    },
+    {
+      "id": "react_releases",
+      "name": "React GitHub Releases",
+      "url": "https://api.github.com/repos/facebook/react/releases",
+      "parser": "github_releases",
+      "item_count": 5
+    },
+    {
+      "id": "react_blog",
+      "name": "React Blog",
+      "url": "https://react.dev/blog",
+      "parser": "react_blog_html",
+      "item_count": 1
+    }
+  ],
+  "raw_signals": [
+    {
+      "id": "javascript_weekly-5ea8bbcdc799",
+      "source_id": "javascript_weekly",
+      "source_name": "JavaScript Weekly",
+      "source_kind": "newsletter",
+      "title": "TypeScript 6.0, Next.js 16.2, and a new Node.js runtime",
+      "summary": "#​778 — March 24, 2026 Read on the Web JavaScript Weekly Announcing TypeScript 6.0 — Over six months in the making, TypeScript 6.0 is designed to bridge the gap between its self-hosted compiler and the (almost ready) Go-powered native compiler of TypeScript 7.0 . There are new f…",
+      "url": "https://javascriptweekly.com/issues/778",
+      "published_at": "2026-03-24T00:00:00.000Z",
+      "author": "",
+      "official": false,
+      "trust_tier": "high",
+      "normalized_title": "typescript-next-node-runtime",
+      "signal_score": 50,
+      "score_reasons": [
+        "newsletter signal",
+        "high-trust source",
+        "concrete API or platform change",
+        "matches foundational backlog topics",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "javascript_weekly"
+      ],
+      "merged_urls": [
+        "https://javascriptweekly.com/issues/778"
+      ],
+      "merged_titles": [
+        "TypeScript 6.0, Next.js 16.2, and a new Node.js runtime"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "javascript_weekly-1e1cc6507c80",
+      "source_id": "javascript_weekly",
+      "source_name": "JavaScript Weekly",
+      "source_kind": "newsletter",
+      "title": "It’s about time: Temporal advances, Vite accelerates",
+      "summary": "#​777 — March 17, 2026 Read on the Web JavaScript Weekly Temporal: The 9-Year Journey to Fix Time in JavaScript — JavaScript’s date/time handling is notoriously messy and libraries like Moment.js became popular as a way to work around it. In 2017, Maggie Johnson-Pint, a maintain…",
+      "url": "https://javascriptweekly.com/issues/777",
+      "published_at": "2026-03-17T00:00:00.000Z",
+      "author": "",
+      "official": false,
+      "trust_tier": "high",
+      "normalized_title": "about-time-temporal-advances-vite-accelerates",
+      "signal_score": 32,
+      "score_reasons": [
+        "newsletter signal",
+        "high-trust source",
+        "matches foundational backlog topics",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "javascript_weekly"
+      ],
+      "merged_urls": [
+        "https://javascriptweekly.com/issues/777"
+      ],
+      "merged_titles": [
+        "It’s about time: Temporal advances, Vite accelerates"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "javascript_weekly-a0d04fd9aab9",
+      "source_id": "javascript_weekly",
+      "source_name": "JavaScript Weekly",
+      "source_kind": "newsletter",
+      "title": "TypeScript 6.0 RC and Solid 2.0 beta arrive",
+      "summary": "#​776 — March 10, 2026 Read on the Web JavaScript Weekly Solid v2.0.0 Beta: The is Over — After a long experimental phase, Solid 2.0’s first beta lands with first-class async support where computations can return Promises or async iterables, and the reactive graph suspends and r…",
+      "url": "https://javascriptweekly.com/issues/776",
+      "published_at": "2026-03-10T00:00:00.000Z",
+      "author": "",
+      "official": false,
+      "trust_tier": "high",
+      "normalized_title": "typescript-solid-beta-arrive",
+      "signal_score": 54,
+      "score_reasons": [
+        "newsletter signal",
+        "high-trust source",
+        "concrete API or platform change",
+        "matches foundational backlog topics",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "javascript_weekly"
+      ],
+      "merged_urls": [
+        "https://javascriptweekly.com/issues/776"
+      ],
+      "merged_titles": [
+        "TypeScript 6.0 RC and Solid 2.0 beta arrive"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "javascript_weekly-496f58221122",
+      "source_id": "javascript_weekly",
+      "source_name": "JavaScript Weekly",
+      "source_kind": "newsletter",
+      "title": "External import maps, a big Bun release, and Node.js schedule changes",
+      "summary": "#​775 — March 3, 2026 Read on the Web JavaScript Weekly Bun v1.3.10 Released: A Surprisingly Big Update — Bun’s REPL has been completely rewritten with many improvements (both practical and cosmetic), there's a --compile --target=browser option for building self-contained HTML f…",
+      "url": "https://javascriptweekly.com/issues/775",
+      "published_at": "2026-03-03T00:00:00.000Z",
+      "author": "",
+      "official": false,
+      "trust_tier": "high",
+      "normalized_title": "external-import-maps-big-bun-release-node-schedule-changes",
+      "signal_score": 46,
+      "score_reasons": [
+        "newsletter signal",
+        "high-trust source",
+        "concrete API or platform change",
+        "matches foundational backlog topics",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "javascript_weekly"
+      ],
+      "merged_urls": [
+        "https://javascriptweekly.com/issues/775"
+      ],
+      "merged_titles": [
+        "External import maps, a big Bun release, and Node.js schedule changes"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "frontend_focus-69a5127cf0a3",
+      "source_id": "frontend_focus",
+      "source_name": "Frontend Focus",
+      "source_kind": "newsletter",
+      "title": "The Great CSS Expansion: Replacing JS with native features",
+      "summary": "🚀 Frontend Focus #​734 — March 25, 2026 | Read on the web The Great CSS Expansion — A well-organized walkthrough of how modern CSS can replace many of the features we once relied on JavaScript for, along with what CSS is still yet to solve. A solid look at the native features w…",
+      "url": "https://frontendfoc.us/issues/734",
+      "published_at": "2026-03-25T00:00:00.000Z",
+      "author": "",
+      "official": false,
+      "trust_tier": "high",
+      "normalized_title": "great-css-expansion-replacing-native-features",
+      "signal_score": 54,
+      "score_reasons": [
+        "newsletter signal",
+        "high-trust source",
+        "concrete API or platform change",
+        "matches foundational backlog topics",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "frontend_focus"
+      ],
+      "merged_urls": [
+        "https://frontendfoc.us/issues/734"
+      ],
+      "merged_titles": [
+        "The Great CSS Expansion: Replacing JS with native features"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "frontend_focus-f1747e6ea1c9",
+      "source_id": "frontend_focus",
+      "source_name": "Frontend Focus",
+      "source_kind": "newsletter",
+      "title": "A new tool to improve load performance",
+      "summary": "🚀 Frontend Focus #​733 — March 18, 2026 | Read on the web JPEG Compression — A highly technical breakdown that looks at the underlying mechanics of JPEG compression and file size reduction and how the techniques behind it all lean on the bias of human vision and perception. Sop…",
+      "url": "https://frontendfoc.us/issues/733",
+      "published_at": "2026-03-18T00:00:00.000Z",
+      "author": "",
+      "official": false,
+      "trust_tier": "high",
+      "normalized_title": "tool-improve-load-performance",
+      "signal_score": 50,
+      "score_reasons": [
+        "newsletter signal",
+        "high-trust source",
+        "concrete API or platform change",
+        "matches foundational backlog topics",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "frontend_focus"
+      ],
+      "merged_urls": [
+        "https://frontendfoc.us/issues/733"
+      ],
+      "merged_titles": [
+        "A new tool to improve load performance"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "frontend_focus-a9393afbe721",
+      "source_id": "frontend_focus",
+      "source_name": "Frontend Focus",
+      "source_kind": "newsletter",
+      "title": "11ty goes Awesome, but not everyone is feeling the awe...",
+      "summary": "🚀 Frontend Focus #​732 — March 11, 2026 | Read on the web Using CSS Animations as State Machines — Patrick, of Microsoft’s Edge team, was inspired by the new focusgroup feature to come up with a way to style an element depending on whether it had ever been focused before using…",
+      "url": "https://frontendfoc.us/issues/732",
+      "published_at": "2026-03-11T00:00:00.000Z",
+      "author": "",
+      "official": false,
+      "trust_tier": "high",
+      "normalized_title": "11ty-goes-awesome-but-not-everyone-feeling-awe",
+      "signal_score": 50,
+      "score_reasons": [
+        "newsletter signal",
+        "high-trust source",
+        "concrete API or platform change",
+        "matches foundational backlog topics",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "frontend_focus"
+      ],
+      "merged_urls": [
+        "https://frontendfoc.us/issues/732"
+      ],
+      "merged_titles": [
+        "11ty goes Awesome, but not everyone is feeling the awe..."
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "frontend_focus-1de76b68c552",
+      "source_id": "frontend_focus",
+      "source_name": "Frontend Focus",
+      "source_kind": "newsletter",
+      "title": "Is this the most seen UI on the web?",
+      "summary": "🚀 Frontend Focus #​731 — March 4, 2026 | Read on the web The Most-Seen UI on the Internet? Redesigning Turnstile and Challenge Pages — We’ve all seen Cloudflare’s verification widget, or challenge pages — heck, you may well have seen them already today. Cloudflare serves these…",
+      "url": "https://frontendfoc.us/issues/731",
+      "published_at": "2026-03-04T00:00:00.000Z",
+      "author": "",
+      "official": false,
+      "trust_tier": "high",
+      "normalized_title": "most-seen-web",
+      "signal_score": 32,
+      "score_reasons": [
+        "newsletter signal",
+        "high-trust source",
+        "matches foundational backlog topics",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "frontend_focus"
+      ],
+      "merged_urls": [
+        "https://frontendfoc.us/issues/731"
+      ],
+      "merged_titles": [
+        "Is this the most seen UI on the web?"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "this_week_in_react-565d961dad26",
+      "source_id": "this_week_in_react",
+      "source_name": "This Week In React",
+      "source_kind": "newsletter",
+      "title": "This Week In React #274: ⚛️ Next.js, React Router, Storybook, HeroUI, Remotion, Lucide, useEffect | 📱 Reanimated, Worklets, Nitro Fetch, Navigation, Rozenite, MMKV, Windows, Swift | 🔀 TypeScript, Signals, Zero, Valibot",
+      "summary": "Hi everyone, Seb here 👋\\!",
+      "url": "https://thisweekinreact.com/newsletter/274",
+      "published_at": "2026-03-25T00:00:00.000Z",
+      "author": "",
+      "official": false,
+      "trust_tier": "high",
+      "normalized_title": "week-react-274-next-react-router-storybook-heroui-remotion-lucide-useeffect-reanimated-worklets-nitro-fetch-navigation-rozenite-mmkv-windows-swift-typescript-signals-zero-valibot",
+      "signal_score": 42,
+      "score_reasons": [
+        "newsletter signal",
+        "high-trust source",
+        "concrete API or platform change",
+        "matches foundational backlog topics"
+      ],
+      "merged_source_ids": [
+        "this_week_in_react"
+      ],
+      "merged_urls": [
+        "https://thisweekinreact.com/newsletter/274"
+      ],
+      "merged_titles": [
+        "This Week In React #274: ⚛️ Next.js, React Router, Storybook, HeroUI, Remotion, Lucide, useEffect | 📱 Reanimated, Worklets, Nitro Fetch, Navigation, Rozenite, MMKV, Windows, Swift | 🔀 TypeScript, Signals, Zero, Valibot"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "this_week_in_react-3b5cfa4aeceb",
+      "source_id": "this_week_in_react",
+      "source_name": "This Week In React",
+      "source_kind": "newsletter",
+      "title": "This Week In React #273: ⚛️ RedwoodSDK, Next.js, TanStack, RSC, Async React, SSR, Base UI, AI | 📱 Expo UI, Ease, Expo APIs, Keyboard, Flow, DnD, AI | 🔀 TC39, Temporal, Vite, Vite+, Vitest, Oxlint, Node.js, Bun",
+      "summary": "Hi everyone, Seb and Jan here 👋!",
+      "url": "https://thisweekinreact.com/newsletter/273",
+      "published_at": "2026-03-18T00:00:00.000Z",
+      "author": "",
+      "official": false,
+      "trust_tier": "high",
+      "normalized_title": "week-react-273-redwoodsdk-next-tanstack-rsc-async-react-ssr-base-expo-ease-expo-apis-keyboard-flow-dnd-tc39-temporal-vite-vite-vitest-oxlint-node-bun",
+      "signal_score": 52,
+      "score_reasons": [
+        "newsletter signal",
+        "high-trust source",
+        "concrete API or platform change",
+        "matches foundational backlog topics"
+      ],
+      "merged_source_ids": [
+        "this_week_in_react"
+      ],
+      "merged_urls": [
+        "https://thisweekinreact.com/newsletter/273"
+      ],
+      "merged_titles": [
+        "This Week In React #273: ⚛️ RedwoodSDK, Next.js, TanStack, RSC, Async React, SSR, Base UI, AI | 📱 Expo UI, Ease, Expo APIs, Keyboard, Flow, DnD, AI | 🔀 TC39, Temporal, Vite, Vite+, Vitest, Oxlint, Node.js, Bun"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "this_week_in_react-4cf26a097f69",
+      "source_id": "this_week_in_react",
+      "source_name": "This Week In React",
+      "source_kind": "newsletter",
+      "title": "This Week In React #272: Astro, Compiler, Next.js, shadcn, Aria, Helmet, Preact | Navigation, Expo Agent, Observe, Widgets, Activity, Evals, MMKV, Hermes | Node.js, Source Maps, TanStack Intent, TypeGPU, TypeScript",
+      "summary": "Hi everyone\\! Filip and Tymek from Software Mansion here\\! 👋",
+      "url": "https://thisweekinreact.com/newsletter/272",
+      "published_at": "2026-03-11T00:00:00.000Z",
+      "author": "",
+      "official": false,
+      "trust_tier": "high",
+      "normalized_title": "week-react-272-astro-compiler-next-shadcn-aria-helmet-preact-navigation-expo-agent-observe-widgets-activity-evals-mmkv-hermes-node-source-maps-tanstack-intent-typegpu-typescript",
+      "signal_score": 42,
+      "score_reasons": [
+        "newsletter signal",
+        "high-trust source",
+        "concrete API or platform change",
+        "matches foundational backlog topics"
+      ],
+      "merged_source_ids": [
+        "this_week_in_react"
+      ],
+      "merged_urls": [
+        "https://thisweekinreact.com/newsletter/272"
+      ],
+      "merged_titles": [
+        "This Week In React #272: Astro, Compiler, Next.js, shadcn, Aria, Helmet, Preact | Navigation, Expo Agent, Observe, Widgets, Activity, Evals, MMKV, Hermes | Node.js, Source Maps, TanStack Intent, TypeGPU, TypeScript"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "this_week_in_react-dfe0e76d4181",
+      "source_id": "this_week_in_react",
+      "source_name": "This Week In React",
+      "source_kind": "newsletter",
+      "title": "This Week In React #271: Vinext, RSC, Activity, Async React, Next.js, TanStack | Expo 55, Router, Survey, Enriched, Maestro, Metro, Sparkling, Grab, Brownfield | TC39, Temporal, Navigation, npmx, Bun, Deno, Solid",
+      "summary": "Hi everyone\\!",
+      "url": "https://thisweekinreact.com/newsletter/271",
+      "published_at": "2026-03-04T00:00:00.000Z",
+      "author": "",
+      "official": false,
+      "trust_tier": "high",
+      "normalized_title": "week-react-271-vinext-rsc-activity-async-react-next-tanstack-expo-router-survey-enriched-maestro-metro-sparkling-grab-brownfield-tc39-temporal-navigation-npmx-bun-deno-solid",
+      "signal_score": 32,
+      "score_reasons": [
+        "newsletter signal",
+        "high-trust source",
+        "matches foundational backlog topics"
+      ],
+      "merged_source_ids": [
+        "this_week_in_react"
+      ],
+      "merged_urls": [
+        "https://thisweekinreact.com/newsletter/271"
+      ],
+      "merged_titles": [
+        "This Week In React #271: Vinext, RSC, Activity, Async React, Next.js, TanStack | Expo 55, Router, Survey, Enriched, Maestro, Metro, Sparkling, Grab, Brownfield | TC39, Temporal, Navigation, npmx, Bun, Deno, Solid"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "this_week_in_react-ee72c5536aa5",
+      "source_id": "this_week_in_react",
+      "source_name": "This Week In React",
+      "source_kind": "newsletter",
+      "title": "This Week In React #270: Next.js, React Router, TanStack, Ink, Async, AI | Hermes, React Navigation, CSS Grid, Maestro, QuickPush, Screens, Expo Skills, Async Storage | Node, Oxfmt, TypeScript, Border Shape, Sprites",
+      "summary": "Hello everyone, Krzysztof and Kacper from Software Mansion here 👋",
+      "url": "https://thisweekinreact.com/newsletter/270",
+      "published_at": "2026-02-25T00:00:00.000Z",
+      "author": "",
+      "official": false,
+      "trust_tier": "high",
+      "normalized_title": "week-react-270-next-react-router-tanstack-ink-async-hermes-react-navigation-css-grid-maestro-quickpush-screens-expo-skills-async-storage-node-oxfmt-typescript-border-shape-sprites",
+      "signal_score": 50,
+      "score_reasons": [
+        "newsletter signal",
+        "high-trust source",
+        "concrete API or platform change",
+        "matches foundational backlog topics"
+      ],
+      "merged_source_ids": [
+        "this_week_in_react"
+      ],
+      "merged_urls": [
+        "https://thisweekinreact.com/newsletter/270"
+      ],
+      "merged_titles": [
+        "This Week In React #270: Next.js, React Router, TanStack, Ink, Async, AI | Hermes, React Navigation, CSS Grid, Maestro, QuickPush, Screens, Expo Skills, Async Storage | Node, Oxfmt, TypeScript, Border Shape, Sprites"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "mdn_blog-b78b6659af7f",
+      "source_id": "mdn_blog",
+      "source_name": "MDN Blog",
+      "source_kind": "docs_blog",
+      "title": "Image formats: Codecs and compression tools",
+      "summary": "Image compression involves countless trade-offs between quality, size, and speed. In this final part of the series, we experiment with codecs, metrics, and tools to find practical ways to balance efficiency and visual fidelity.",
+      "url": "https://developer.mozilla.org/en-US/blog/image-formats-codecs-compression-tools/",
+      "published_at": "2025-11-05T00:00:00.000Z",
+      "author": "polina-gurtovaia",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "image-formats-codecs-compression-tools",
+      "signal_score": 68,
+      "score_reasons": [
+        "official source",
+        "high-trust source",
+        "docs or platform post",
+        "matches foundational backlog topics",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "mdn_blog"
+      ],
+      "merged_urls": [
+        "https://developer.mozilla.org/en-US/blog/image-formats-codecs-compression-tools/"
+      ],
+      "merged_titles": [
+        "Image formats: Codecs and compression tools"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "mdn_blog-fa68dfd2a5cb",
+      "source_id": "mdn_blog",
+      "source_name": "MDN Blog",
+      "source_kind": "docs_blog",
+      "title": "A beginner-friendly guide to view transitions in CSS",
+      "summary": "Learn how to bring smooth, animated navigation to multi-page apps with view transitions. With just one line of CSS, you can enable seamless transitions between pages.",
+      "url": "https://developer.mozilla.org/en-US/blog/view-transitions-beginner-guide/",
+      "published_at": "2025-10-09T00:00:00.000Z",
+      "author": "yash-raj-bharti",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "beginner-friendly-guide-view-transitions-css",
+      "signal_score": 90,
+      "score_reasons": [
+        "official source",
+        "high-trust source",
+        "docs or platform post",
+        "concrete API or platform change",
+        "matches foundational backlog topics",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "mdn_blog"
+      ],
+      "merged_urls": [
+        "https://developer.mozilla.org/en-US/blog/view-transitions-beginner-guide/"
+      ],
+      "merged_titles": [
+        "A beginner-friendly guide to view transitions in CSS"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "mdn_blog-90f19ce18e87",
+      "source_id": "mdn_blog",
+      "source_name": "MDN Blog",
+      "source_kind": "docs_blog",
+      "title": "Launching MDN's new front end",
+      "summary": "MDN is getting a facelift 🎉. Discover what's changed, what's improved, and how navigating the site just got smoother.",
+      "url": "https://developer.mozilla.org/en-US/blog/launching-new-front-end/",
+      "published_at": "2025-08-19T00:00:00.000Z",
+      "author": "mdn-team",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "launching-mdn-front-end",
+      "signal_score": 64,
+      "score_reasons": [
+        "official source",
+        "high-trust source",
+        "docs or platform post",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "mdn_blog"
+      ],
+      "merged_urls": [
+        "https://developer.mozilla.org/en-US/blog/launching-new-front-end/"
+      ],
+      "merged_titles": [
+        "Launching MDN's new front end"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "mdn_blog-99163c3a4436",
+      "source_id": "mdn_blog",
+      "source_name": "MDN Blog",
+      "source_kind": "docs_blog",
+      "title": "Image formats: Pixel data from encoders to decoders",
+      "summary": "From individual pixels to fully decoded images on your screen, raw pixel data gets transformed, compressed, and efficiently delivered. Learn about the techniques and optimizations that shrink image information without any perceivable loss in quality.",
+      "url": "https://developer.mozilla.org/en-US/blog/image-formats-pixels-graphics/",
+      "published_at": "2025-08-04T00:00:00.000Z",
+      "author": "polina-gurtovaia",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "image-formats-pixel-data-encoders-decoders",
+      "signal_score": 72,
+      "score_reasons": [
+        "official source",
+        "high-trust source",
+        "docs or platform post",
+        "matches foundational backlog topics",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "mdn_blog"
+      ],
+      "merged_urls": [
+        "https://developer.mozilla.org/en-US/blog/image-formats-pixels-graphics/"
+      ],
+      "merged_titles": [
+        "Image formats: Pixel data from encoders to decoders"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "mdn_blog-260b6b421478",
+      "source_id": "mdn_blog",
+      "source_name": "MDN Blog",
+      "source_kind": "docs_blog",
+      "title": "Celebrating 20 years of MDN",
+      "summary": "MDN turns 20! Let's look at how we started, how MDN became the most trusted resource for web developers, the impact it's had on the open web, and yes, there's cake, too.",
+      "url": "https://developer.mozilla.org/en-US/blog/mdn-turns-20/",
+      "published_at": "2025-07-23T00:00:00.000Z",
+      "author": "joe-walker",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "celebrating-years-mdn",
+      "signal_score": 68,
+      "score_reasons": [
+        "official source",
+        "high-trust source",
+        "docs or platform post",
+        "matches foundational backlog topics",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "mdn_blog"
+      ],
+      "merged_urls": [
+        "https://developer.mozilla.org/en-US/blog/mdn-turns-20/"
+      ],
+      "merged_titles": [
+        "Celebrating 20 years of MDN"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "mdn_blog-b5e285f67b0d",
+      "source_id": "mdn_blog",
+      "source_name": "MDN Blog",
+      "source_kind": "docs_blog",
+      "title": "Image formats: Color models for humans and devices",
+      "summary": "Images help bring more color and life to the web. This post describes how images are represented by humans and on different devices, with details about color spaces and vision theory.",
+      "url": "https://developer.mozilla.org/en-US/blog/color-models-humans-devices/",
+      "published_at": "2025-05-06T00:00:00.000Z",
+      "author": "polina-gurtovaia",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "image-formats-color-models-humans-devices",
+      "signal_score": 76,
+      "score_reasons": [
+        "official source",
+        "high-trust source",
+        "docs or platform post",
+        "matches foundational backlog topics",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "mdn_blog"
+      ],
+      "merged_urls": [
+        "https://developer.mozilla.org/en-US/blog/color-models-humans-devices/"
+      ],
+      "merged_titles": [
+        "Image formats: Color models for humans and devices"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "chrome_for_developers-58d353b3bc9b",
+      "source_id": "chrome_for_developers",
+      "source_name": "Chrome for Developers",
+      "source_kind": "docs_blog",
+      "title": "Enter video Picture-in-Picture automatically on more sites",
+      "summary": "Chrome automatically opens a video PiP window for sites that have not registered a media session action handler.",
+      "url": "https://developer.chrome.com/blog/automatic-picture-in-picture-initiated-by-the-browser?hl=en",
+      "published_at": "2026-03-18T07:00:00.000Z",
+      "author": "",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "enter-video-picture-in-picture-automatically-more-sites",
+      "signal_score": 64,
+      "score_reasons": [
+        "official source",
+        "high-trust source",
+        "docs or platform post",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "chrome_for_developers"
+      ],
+      "merged_urls": [
+        "https://developer.chrome.com/blog/automatic-picture-in-picture-initiated-by-the-browser?hl=en"
+      ],
+      "merged_titles": [
+        "Enter video Picture-in-Picture automatically on more sites"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "chrome_for_developers-3c5940523db8",
+      "source_id": "chrome_for_developers",
+      "source_name": "Chrome for Developers",
+      "source_kind": "docs_blog",
+      "title": "When to use WebMCP and MCP",
+      "summary": "Learn the different purposes of WebMCP and MCP, and how to use them together for agentic experiences.",
+      "url": "https://developer.chrome.com/blog/webmcp-mcp-usage?hl=en",
+      "published_at": "2026-03-11T07:00:00.000Z",
+      "author": "",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "when-use-webmcp-mcp",
+      "signal_score": 68,
+      "score_reasons": [
+        "official source",
+        "high-trust source",
+        "docs or platform post",
+        "matches foundational backlog topics",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "chrome_for_developers"
+      ],
+      "merged_urls": [
+        "https://developer.chrome.com/blog/webmcp-mcp-usage?hl=en"
+      ],
+      "merged_titles": [
+        "When to use WebMCP and MCP"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "chrome_for_developers-73601030fb11",
+      "source_id": "chrome_for_developers",
+      "source_name": "Chrome for Developers",
+      "source_kind": "docs_blog",
+      "title": "Chrome 147 beta",
+      "summary": "Get a preview of the next Chrome release with this post detailing the features in the current beta.",
+      "url": "https://developer.chrome.com/blog/chrome-147-beta?hl=en",
+      "published_at": "2026-03-11T07:00:00.000Z",
+      "author": "",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "chrome-147-beta",
+      "signal_score": 82,
+      "score_reasons": [
+        "official source",
+        "high-trust source",
+        "docs or platform post",
+        "concrete API or platform change",
+        "matches foundational backlog topics",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "chrome_for_developers"
+      ],
+      "merged_urls": [
+        "https://developer.chrome.com/blog/chrome-147-beta?hl=en"
+      ],
+      "merged_titles": [
+        "Chrome 147 beta"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "chrome_for_developers-a3ad0fc98ed4",
+      "source_id": "chrome_for_developers",
+      "source_name": "Chrome for Developers",
+      "source_kind": "docs_blog",
+      "title": "What's new in DevTools (Chrome 146)",
+      "summary": "Adopted Style Sheets, Console history, and DevTools MCP with --slim mode, memory snapshots, and new A11y/LCP skills.",
+      "url": "https://developer.chrome.com/blog/new-in-devtools-146?hl=en",
+      "published_at": "2026-03-10T07:00:00.000Z",
+      "author": "",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "what-devtools-chrome-146",
+      "signal_score": 64,
+      "score_reasons": [
+        "official source",
+        "high-trust source",
+        "docs or platform post",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "chrome_for_developers"
+      ],
+      "merged_urls": [
+        "https://developer.chrome.com/blog/new-in-devtools-146?hl=en"
+      ],
+      "merged_titles": [
+        "What's new in DevTools (Chrome 146)"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "chrome_for_developers-20651d821d77",
+      "source_id": "chrome_for_developers",
+      "source_name": "Chrome for Developers",
+      "source_kind": "docs_blog",
+      "title": "New in Chrome 146",
+      "summary": "Scroll-triggered animations, Scoped custom element registries, Sanitizer API, and more.",
+      "url": "https://developer.chrome.com/blog/new-in-chrome-146?hl=en",
+      "published_at": "2026-03-10T07:00:00.000Z",
+      "author": "",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "chrome-146",
+      "signal_score": 78,
+      "score_reasons": [
+        "official source",
+        "high-trust source",
+        "docs or platform post",
+        "concrete API or platform change",
+        "matches foundational backlog topics"
+      ],
+      "merged_source_ids": [
+        "chrome_for_developers"
+      ],
+      "merged_urls": [
+        "https://developer.chrome.com/blog/new-in-chrome-146?hl=en"
+      ],
+      "merged_titles": [
+        "New in Chrome 146"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "chrome_for_developers-fea0601a1527",
+      "source_id": "chrome_for_developers",
+      "source_name": "Chrome for Developers",
+      "source_kind": "docs_blog",
+      "title": "Make custom elements behave with scoped registries",
+      "summary": "You can now encapsulate custom elements.",
+      "url": "https://developer.chrome.com/blog/scoped-registries?hl=en",
+      "published_at": "2026-03-09T07:00:00.000Z",
+      "author": "",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "make-custom-elements-behave-scoped-registries",
+      "signal_score": 64,
+      "score_reasons": [
+        "official source",
+        "high-trust source",
+        "docs or platform post",
+        "matches foundational backlog topics"
+      ],
+      "merged_source_ids": [
+        "chrome_for_developers"
+      ],
+      "merged_urls": [
+        "https://developer.chrome.com/blog/scoped-registries?hl=en"
+      ],
+      "merged_titles": [
+        "Make custom elements behave with scoped registries"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "web_dev-aba98479fbed",
+      "source_id": "web_dev",
+      "source_name": "web.dev",
+      "source_kind": "docs_blog",
+      "title": "January 2026 Baseline monthly digest",
+      "summary": "Read about various happenings with Baseline during January 2026",
+      "url": "https://web.dev/blog/baseline-digest-jan-2026?hl=en",
+      "published_at": "2026-03-02T08:00:00.000Z",
+      "author": "",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "january-2026-baseline-monthly-digest",
+      "signal_score": 74,
+      "score_reasons": [
+        "official source",
+        "high-trust source",
+        "docs or platform post",
+        "concrete API or platform change"
+      ],
+      "merged_source_ids": [
+        "web_dev"
+      ],
+      "merged_urls": [
+        "https://web.dev/blog/baseline-digest-jan-2026?hl=en"
+      ],
+      "merged_titles": [
+        "January 2026 Baseline monthly digest"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "web_dev-660c42a0d7ff",
+      "source_id": "web_dev",
+      "source_name": "web.dev",
+      "source_kind": "docs_blog",
+      "title": "New to the web platform in February",
+      "summary": "Discover some of the interesting features that have landed in stable and beta web browsers during February 2026.",
+      "url": "https://web.dev/blog/web-platform-02-2026?hl=en",
+      "published_at": "2026-02-26T08:00:00.000Z",
+      "author": "",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "web-platform-february",
+      "signal_score": 94,
+      "score_reasons": [
+        "official source",
+        "high-trust source",
+        "docs or platform post",
+        "concrete API or platform change",
+        "matches foundational backlog topics",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "web_dev"
+      ],
+      "merged_urls": [
+        "https://web.dev/blog/web-platform-02-2026?hl=en"
+      ],
+      "merged_titles": [
+        "New to the web platform in February"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "web_dev-158bfa4ac25d",
+      "source_id": "web_dev",
+      "source_name": "web.dev",
+      "source_kind": "docs_blog",
+      "title": "Navigation API - a better way to navigate, is now Baseline Newly Available",
+      "summary": "The Navigation API is now Baseline Newly available, providing a better way to handle navigation in single-page applications.",
+      "url": "https://web.dev/blog/baseline-navigation-api?hl=en",
+      "published_at": "2026-02-17T08:00:00.000Z",
+      "author": "",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "navigation-api-better-way-navigate-now-baseline-newly-available",
+      "signal_score": 78,
+      "score_reasons": [
+        "official source",
+        "high-trust source",
+        "docs or platform post",
+        "concrete API or platform change",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "web_dev"
+      ],
+      "merged_urls": [
+        "https://web.dev/blog/baseline-navigation-api?hl=en"
+      ],
+      "merged_titles": [
+        "Navigation API - a better way to navigate, is now Baseline Newly Available"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "web_dev-bc36d9a7edd2",
+      "source_id": "web_dev",
+      "source_name": "web.dev",
+      "source_kind": "docs_blog",
+      "title": "Interop 2026: Continuing to improve the web for developers",
+      "summary": "Learn about the features included in Interop 2026.",
+      "url": "https://web.dev/blog/interop-2026?hl=en",
+      "published_at": "2026-02-12T08:00:00.000Z",
+      "author": "",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "interop-2026-continuing-improve-web-developers",
+      "signal_score": 64,
+      "score_reasons": [
+        "official source",
+        "high-trust source",
+        "docs or platform post",
+        "matches foundational backlog topics"
+      ],
+      "merged_source_ids": [
+        "web_dev"
+      ],
+      "merged_urls": [
+        "https://web.dev/blog/interop-2026?hl=en"
+      ],
+      "merged_titles": [
+        "Interop 2026: Continuing to improve the web for developers"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "web_dev-a6146b26b608",
+      "source_id": "web_dev",
+      "source_name": "web.dev",
+      "source_kind": "docs_blog",
+      "title": "Start our latest course, Learn AI!",
+      "summary": "Learn how to build a responsible AI system for your website or web application.",
+      "url": "https://web.dev/blog/learn-ai-launch?hl=en",
+      "published_at": "2026-02-05T08:00:00.000Z",
+      "author": "",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "start-our-latest-course-learn",
+      "signal_score": 64,
+      "score_reasons": [
+        "official source",
+        "high-trust source",
+        "docs or platform post",
+        "matches foundational backlog topics"
+      ],
+      "merged_source_ids": [
+        "web_dev"
+      ],
+      "merged_urls": [
+        "https://web.dev/blog/learn-ai-launch?hl=en"
+      ],
+      "merged_titles": [
+        "Start our latest course, Learn AI!"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "web_dev-62504b0317b1",
+      "source_id": "web_dev",
+      "source_name": "web.dev",
+      "source_kind": "docs_blog",
+      "title": "New to the web platform in January",
+      "summary": "Discover some of the interesting features that have landed in stable and beta web browsers during January 2026.",
+      "url": "https://web.dev/blog/web-platform-01-2026?hl=en",
+      "published_at": "2026-01-30T08:00:00.000Z",
+      "author": "",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "web-platform-january",
+      "signal_score": 94,
+      "score_reasons": [
+        "official source",
+        "high-trust source",
+        "docs or platform post",
+        "concrete API or platform change",
+        "matches foundational backlog topics",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "web_dev"
+      ],
+      "merged_urls": [
+        "https://web.dev/blog/web-platform-01-2026?hl=en"
+      ],
+      "merged_titles": [
+        "New to the web platform in January"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "react_releases-70690aa1248d",
+      "source_id": "react_releases",
+      "source_name": "React GitHub Releases",
+      "source_kind": "release_api",
+      "title": "19.2.4 (January 26th, 2026)",
+      "summary": "## React Server Components - Add more DoS mitigations to Server Actions, and harden Server Components ([#35632](https://github.com/facebook/react/pull/35632) by @gnoff, @lubieowoce, @sebmarkbage, @unstubbable)",
+      "url": "https://github.com/facebook/react/releases/tag/v19.2.4",
+      "published_at": "2026-01-26T18:29:43Z",
+      "official": true,
+      "trust_tier": "high",
+      "tags": [
+        "v19.2.4",
+        "release"
+      ],
+      "normalized_title": "january-26th-2026",
+      "signal_score": 100,
+      "score_reasons": [
+        "official source",
+        "high-trust source",
+        "release or changelog signal",
+        "concrete API or platform change",
+        "matches foundational backlog topics",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "react_releases"
+      ],
+      "merged_urls": [
+        "https://github.com/facebook/react/releases/tag/v19.2.4"
+      ],
+      "merged_titles": [
+        "19.2.4 (January 26th, 2026)"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "react_releases-aff94f3e374c",
+      "source_id": "react_releases",
+      "source_name": "React GitHub Releases",
+      "source_kind": "release_api",
+      "title": "19.1.5 (January 26th, 2026)",
+      "summary": "## React Server Components - Add more DoS mitigations to Server Actions, and harden Server Components ([#35632](https://github.com/facebook/react/pull/35632) by @gnoff, @lubieowoce, @sebmarkbage, @unstubbable)",
+      "url": "https://github.com/facebook/react/releases/tag/v19.1.5",
+      "published_at": "2026-01-26T18:29:34Z",
+      "official": true,
+      "trust_tier": "high",
+      "tags": [
+        "v19.1.5",
+        "release"
+      ],
+      "normalized_title": "january-26th-2026",
+      "signal_score": 100,
+      "score_reasons": [
+        "official source",
+        "high-trust source",
+        "release or changelog signal",
+        "concrete API or platform change",
+        "matches foundational backlog topics",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "react_releases"
+      ],
+      "merged_urls": [
+        "https://github.com/facebook/react/releases/tag/v19.1.5"
+      ],
+      "merged_titles": [
+        "19.1.5 (January 26th, 2026)"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "react_releases-2749b245b0ae",
+      "source_id": "react_releases",
+      "source_name": "React GitHub Releases",
+      "source_kind": "release_api",
+      "title": "19.0.4 (January 26th, 2026)",
+      "summary": "## React Server Components - Add more DoS mitigations to Server Actions, and harden Server Components ([#35632](https://github.com/facebook/react/pull/35632) by @gnoff, @lubieowoce, @sebmarkbage, @unstubbable)",
+      "url": "https://github.com/facebook/react/releases/tag/v19.0.4",
+      "published_at": "2026-01-26T18:29:19Z",
+      "official": true,
+      "trust_tier": "high",
+      "tags": [
+        "v19.0.4",
+        "release"
+      ],
+      "normalized_title": "january-26th-2026",
+      "signal_score": 100,
+      "score_reasons": [
+        "official source",
+        "high-trust source",
+        "release or changelog signal",
+        "concrete API or platform change",
+        "matches foundational backlog topics",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "react_releases"
+      ],
+      "merged_urls": [
+        "https://github.com/facebook/react/releases/tag/v19.0.4"
+      ],
+      "merged_titles": [
+        "19.0.4 (January 26th, 2026)"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "react_releases-786b8fce710e",
+      "source_id": "react_releases",
+      "source_name": "React GitHub Releases",
+      "source_kind": "release_api",
+      "title": "19.1.4 (December 11th, 2025)",
+      "summary": "## React Server Components - Add extra loop protection to React Server Functions (@sebmarkbage [#35351](https://github.com/facebook/react/pull/35351))",
+      "url": "https://github.com/facebook/react/releases/tag/v19.1.4",
+      "published_at": "2025-12-12T00:11:45Z",
+      "official": true,
+      "trust_tier": "high",
+      "tags": [
+        "v19.1.4",
+        "release"
+      ],
+      "normalized_title": "december-11th-2025",
+      "signal_score": 100,
+      "score_reasons": [
+        "official source",
+        "high-trust source",
+        "release or changelog signal",
+        "concrete API or platform change",
+        "matches foundational backlog topics",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "react_releases"
+      ],
+      "merged_urls": [
+        "https://github.com/facebook/react/releases/tag/v19.1.4"
+      ],
+      "merged_titles": [
+        "19.1.4 (December 11th, 2025)"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "react_releases-327bd0685bde",
+      "source_id": "react_releases",
+      "source_name": "React GitHub Releases",
+      "source_kind": "release_api",
+      "title": "19.0.3 (December 11th, 2025)",
+      "summary": "## React Server Components - Add extra loop protection to React Server Functions (@sebmarkbage [#35351](https://github.com/facebook/react/pull/35351))",
+      "url": "https://github.com/facebook/react/releases/tag/v19.0.3",
+      "published_at": "2025-12-12T00:12:32Z",
+      "official": true,
+      "trust_tier": "high",
+      "tags": [
+        "v19.0.3",
+        "release"
+      ],
+      "normalized_title": "december-11th-2025",
+      "signal_score": 100,
+      "score_reasons": [
+        "official source",
+        "high-trust source",
+        "release or changelog signal",
+        "concrete API or platform change",
+        "matches foundational backlog topics",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "react_releases"
+      ],
+      "merged_urls": [
+        "https://github.com/facebook/react/releases/tag/v19.0.3"
+      ],
+      "merged_titles": [
+        "19.0.3 (December 11th, 2025)"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "react_blog-ff2a292b7aa8",
+      "source_id": "react_blog",
+      "source_name": "React Blog",
+      "source_kind": "docs_blog",
+      "title": "React Blog",
+      "summary": "This blog is the official source for the updates from the React team. Anything important, including release notes or deprecation notices, will be posted here first. You can also follow the @react.dev account on Bluesky, or @reactjs account on Twitter, but you won’t miss anything…",
+      "url": "https://react.dev/blog/2026/02/24/the-react-foundation",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "react-blog",
+      "signal_score": 86,
+      "score_reasons": [
+        "official source",
+        "high-trust source",
+        "docs or platform post",
+        "concrete API or platform change",
+        "matches foundational backlog topics",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "react_blog"
+      ],
+      "merged_urls": [
+        "https://react.dev/blog/2026/02/24/the-react-foundation"
+      ],
+      "merged_titles": [
+        "React Blog"
+      ],
+      "duplicate_count": 1
+    }
+  ],
+  "signals": [
+    {
+      "id": "react_releases-70690aa1248d",
+      "source_id": "react_releases",
+      "source_name": "React GitHub Releases",
+      "source_kind": "release_api",
+      "title": "19.2.4 (January 26th, 2026)",
+      "summary": "## React Server Components - Add more DoS mitigations to Server Actions, and harden Server Components ([#35632](https://github.com/facebook/react/pull/35632) by @gnoff, @lubieowoce, @sebmarkbage, @unstubbable)",
+      "url": "https://github.com/facebook/react/releases/tag/v19.2.4",
+      "published_at": "2026-01-26T18:29:43Z",
+      "official": true,
+      "trust_tier": "high",
+      "tags": [
+        "v19.2.4",
+        "release"
+      ],
+      "normalized_title": "january-26th-2026",
+      "signal_score": 100,
+      "score_reasons": [
+        "official source",
+        "high-trust source",
+        "release or changelog signal",
+        "concrete API or platform change",
+        "matches foundational backlog topics",
+        "has enough detail to teach from",
+        "collapsed duplicate coverage"
+      ],
+      "merged_source_ids": [
+        "react_releases"
+      ],
+      "merged_urls": [
+        "https://github.com/facebook/react/releases/tag/v19.2.4",
+        "https://github.com/facebook/react/releases/tag/v19.1.5",
+        "https://github.com/facebook/react/releases/tag/v19.0.4"
+      ],
+      "merged_titles": [
+        "19.2.4 (January 26th, 2026)",
+        "19.1.5 (January 26th, 2026)",
+        "19.0.4 (January 26th, 2026)"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "react_releases-327bd0685bde",
+      "source_id": "react_releases",
+      "source_name": "React GitHub Releases",
+      "source_kind": "release_api",
+      "title": "19.0.3 (December 11th, 2025)",
+      "summary": "## React Server Components - Add extra loop protection to React Server Functions (@sebmarkbage [#35351](https://github.com/facebook/react/pull/35351))",
+      "url": "https://github.com/facebook/react/releases/tag/v19.0.3",
+      "published_at": "2025-12-12T00:12:32Z",
+      "official": true,
+      "trust_tier": "high",
+      "tags": [
+        "v19.0.3",
+        "release"
+      ],
+      "normalized_title": "december-11th-2025",
+      "signal_score": 100,
+      "score_reasons": [
+        "official source",
+        "high-trust source",
+        "release or changelog signal",
+        "concrete API or platform change",
+        "matches foundational backlog topics",
+        "has enough detail to teach from",
+        "collapsed duplicate coverage"
+      ],
+      "merged_source_ids": [
+        "react_releases"
+      ],
+      "merged_urls": [
+        "https://github.com/facebook/react/releases/tag/v19.0.3",
+        "https://github.com/facebook/react/releases/tag/v19.1.4"
+      ],
+      "merged_titles": [
+        "19.0.3 (December 11th, 2025)",
+        "19.1.4 (December 11th, 2025)"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "web_dev-660c42a0d7ff",
+      "source_id": "web_dev",
+      "source_name": "web.dev",
+      "source_kind": "docs_blog",
+      "title": "New to the web platform in February",
+      "summary": "Discover some of the interesting features that have landed in stable and beta web browsers during February 2026.",
+      "url": "https://web.dev/blog/web-platform-02-2026?hl=en",
+      "published_at": "2026-02-26T08:00:00.000Z",
+      "author": "",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "web-platform-february",
+      "signal_score": 94,
+      "score_reasons": [
+        "official source",
+        "high-trust source",
+        "docs or platform post",
+        "concrete API or platform change",
+        "matches foundational backlog topics",
+        "has enough detail to teach from",
+        "collapsed duplicate coverage"
+      ],
+      "merged_source_ids": [
+        "web_dev"
+      ],
+      "merged_urls": [
+        "https://web.dev/blog/web-platform-02-2026?hl=en",
+        "https://web.dev/blog/web-platform-01-2026?hl=en"
+      ],
+      "merged_titles": [
+        "New to the web platform in February",
+        "New to the web platform in January"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "mdn_blog-fa68dfd2a5cb",
+      "source_id": "mdn_blog",
+      "source_name": "MDN Blog",
+      "source_kind": "docs_blog",
+      "title": "A beginner-friendly guide to view transitions in CSS",
+      "summary": "Learn how to bring smooth, animated navigation to multi-page apps with view transitions. With just one line of CSS, you can enable seamless transitions between pages.",
+      "url": "https://developer.mozilla.org/en-US/blog/view-transitions-beginner-guide/",
+      "published_at": "2025-10-09T00:00:00.000Z",
+      "author": "yash-raj-bharti",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "beginner-friendly-guide-view-transitions-css",
+      "signal_score": 90,
+      "score_reasons": [
+        "official source",
+        "high-trust source",
+        "docs or platform post",
+        "concrete API or platform change",
+        "matches foundational backlog topics",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "mdn_blog"
+      ],
+      "merged_urls": [
+        "https://developer.mozilla.org/en-US/blog/view-transitions-beginner-guide/"
+      ],
+      "merged_titles": [
+        "A beginner-friendly guide to view transitions in CSS"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "react_blog-ff2a292b7aa8",
+      "source_id": "react_blog",
+      "source_name": "React Blog",
+      "source_kind": "docs_blog",
+      "title": "React Blog",
+      "summary": "This blog is the official source for the updates from the React team. Anything important, including release notes or deprecation notices, will be posted here first. You can also follow the @react.dev account on Bluesky, or @reactjs account on Twitter, but you won’t miss anything…",
+      "url": "https://react.dev/blog/2026/02/24/the-react-foundation",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "react-blog",
+      "signal_score": 86,
+      "score_reasons": [
+        "official source",
+        "high-trust source",
+        "docs or platform post",
+        "concrete API or platform change",
+        "matches foundational backlog topics",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "react_blog"
+      ],
+      "merged_urls": [
+        "https://react.dev/blog/2026/02/24/the-react-foundation"
+      ],
+      "merged_titles": [
+        "React Blog"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "chrome_for_developers-73601030fb11",
+      "source_id": "chrome_for_developers",
+      "source_name": "Chrome for Developers",
+      "source_kind": "docs_blog",
+      "title": "Chrome 147 beta",
+      "summary": "Get a preview of the next Chrome release with this post detailing the features in the current beta.",
+      "url": "https://developer.chrome.com/blog/chrome-147-beta?hl=en",
+      "published_at": "2026-03-11T07:00:00.000Z",
+      "author": "",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "chrome-147-beta",
+      "signal_score": 82,
+      "score_reasons": [
+        "official source",
+        "high-trust source",
+        "docs or platform post",
+        "concrete API or platform change",
+        "matches foundational backlog topics",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "chrome_for_developers"
+      ],
+      "merged_urls": [
+        "https://developer.chrome.com/blog/chrome-147-beta?hl=en"
+      ],
+      "merged_titles": [
+        "Chrome 147 beta"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "chrome_for_developers-20651d821d77",
+      "source_id": "chrome_for_developers",
+      "source_name": "Chrome for Developers",
+      "source_kind": "docs_blog",
+      "title": "New in Chrome 146",
+      "summary": "Scroll-triggered animations, Scoped custom element registries, Sanitizer API, and more.",
+      "url": "https://developer.chrome.com/blog/new-in-chrome-146?hl=en",
+      "published_at": "2026-03-10T07:00:00.000Z",
+      "author": "",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "chrome-146",
+      "signal_score": 78,
+      "score_reasons": [
+        "official source",
+        "high-trust source",
+        "docs or platform post",
+        "concrete API or platform change",
+        "matches foundational backlog topics"
+      ],
+      "merged_source_ids": [
+        "chrome_for_developers"
+      ],
+      "merged_urls": [
+        "https://developer.chrome.com/blog/new-in-chrome-146?hl=en"
+      ],
+      "merged_titles": [
+        "New in Chrome 146"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "web_dev-158bfa4ac25d",
+      "source_id": "web_dev",
+      "source_name": "web.dev",
+      "source_kind": "docs_blog",
+      "title": "Navigation API - a better way to navigate, is now Baseline Newly Available",
+      "summary": "The Navigation API is now Baseline Newly available, providing a better way to handle navigation in single-page applications.",
+      "url": "https://web.dev/blog/baseline-navigation-api?hl=en",
+      "published_at": "2026-02-17T08:00:00.000Z",
+      "author": "",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "navigation-api-better-way-navigate-now-baseline-newly-available",
+      "signal_score": 78,
+      "score_reasons": [
+        "official source",
+        "high-trust source",
+        "docs or platform post",
+        "concrete API or platform change",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "web_dev"
+      ],
+      "merged_urls": [
+        "https://web.dev/blog/baseline-navigation-api?hl=en"
+      ],
+      "merged_titles": [
+        "Navigation API - a better way to navigate, is now Baseline Newly Available"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "mdn_blog-b5e285f67b0d",
+      "source_id": "mdn_blog",
+      "source_name": "MDN Blog",
+      "source_kind": "docs_blog",
+      "title": "Image formats: Color models for humans and devices",
+      "summary": "Images help bring more color and life to the web. This post describes how images are represented by humans and on different devices, with details about color spaces and vision theory.",
+      "url": "https://developer.mozilla.org/en-US/blog/color-models-humans-devices/",
+      "published_at": "2025-05-06T00:00:00.000Z",
+      "author": "polina-gurtovaia",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "image-formats-color-models-humans-devices",
+      "signal_score": 76,
+      "score_reasons": [
+        "official source",
+        "high-trust source",
+        "docs or platform post",
+        "matches foundational backlog topics",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "mdn_blog"
+      ],
+      "merged_urls": [
+        "https://developer.mozilla.org/en-US/blog/color-models-humans-devices/"
+      ],
+      "merged_titles": [
+        "Image formats: Color models for humans and devices"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "web_dev-aba98479fbed",
+      "source_id": "web_dev",
+      "source_name": "web.dev",
+      "source_kind": "docs_blog",
+      "title": "January 2026 Baseline monthly digest",
+      "summary": "Read about various happenings with Baseline during January 2026",
+      "url": "https://web.dev/blog/baseline-digest-jan-2026?hl=en",
+      "published_at": "2026-03-02T08:00:00.000Z",
+      "author": "",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "january-2026-baseline-monthly-digest",
+      "signal_score": 74,
+      "score_reasons": [
+        "official source",
+        "high-trust source",
+        "docs or platform post",
+        "concrete API or platform change"
+      ],
+      "merged_source_ids": [
+        "web_dev"
+      ],
+      "merged_urls": [
+        "https://web.dev/blog/baseline-digest-jan-2026?hl=en"
+      ],
+      "merged_titles": [
+        "January 2026 Baseline monthly digest"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "mdn_blog-99163c3a4436",
+      "source_id": "mdn_blog",
+      "source_name": "MDN Blog",
+      "source_kind": "docs_blog",
+      "title": "Image formats: Pixel data from encoders to decoders",
+      "summary": "From individual pixels to fully decoded images on your screen, raw pixel data gets transformed, compressed, and efficiently delivered. Learn about the techniques and optimizations that shrink image information without any perceivable loss in quality.",
+      "url": "https://developer.mozilla.org/en-US/blog/image-formats-pixels-graphics/",
+      "published_at": "2025-08-04T00:00:00.000Z",
+      "author": "polina-gurtovaia",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "image-formats-pixel-data-encoders-decoders",
+      "signal_score": 72,
+      "score_reasons": [
+        "official source",
+        "high-trust source",
+        "docs or platform post",
+        "matches foundational backlog topics",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "mdn_blog"
+      ],
+      "merged_urls": [
+        "https://developer.mozilla.org/en-US/blog/image-formats-pixels-graphics/"
+      ],
+      "merged_titles": [
+        "Image formats: Pixel data from encoders to decoders"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "chrome_for_developers-3c5940523db8",
+      "source_id": "chrome_for_developers",
+      "source_name": "Chrome for Developers",
+      "source_kind": "docs_blog",
+      "title": "When to use WebMCP and MCP",
+      "summary": "Learn the different purposes of WebMCP and MCP, and how to use them together for agentic experiences.",
+      "url": "https://developer.chrome.com/blog/webmcp-mcp-usage?hl=en",
+      "published_at": "2026-03-11T07:00:00.000Z",
+      "author": "",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "when-use-webmcp-mcp",
+      "signal_score": 68,
+      "score_reasons": [
+        "official source",
+        "high-trust source",
+        "docs or platform post",
+        "matches foundational backlog topics",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "chrome_for_developers"
+      ],
+      "merged_urls": [
+        "https://developer.chrome.com/blog/webmcp-mcp-usage?hl=en"
+      ],
+      "merged_titles": [
+        "When to use WebMCP and MCP"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "mdn_blog-b78b6659af7f",
+      "source_id": "mdn_blog",
+      "source_name": "MDN Blog",
+      "source_kind": "docs_blog",
+      "title": "Image formats: Codecs and compression tools",
+      "summary": "Image compression involves countless trade-offs between quality, size, and speed. In this final part of the series, we experiment with codecs, metrics, and tools to find practical ways to balance efficiency and visual fidelity.",
+      "url": "https://developer.mozilla.org/en-US/blog/image-formats-codecs-compression-tools/",
+      "published_at": "2025-11-05T00:00:00.000Z",
+      "author": "polina-gurtovaia",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "image-formats-codecs-compression-tools",
+      "signal_score": 68,
+      "score_reasons": [
+        "official source",
+        "high-trust source",
+        "docs or platform post",
+        "matches foundational backlog topics",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "mdn_blog"
+      ],
+      "merged_urls": [
+        "https://developer.mozilla.org/en-US/blog/image-formats-codecs-compression-tools/"
+      ],
+      "merged_titles": [
+        "Image formats: Codecs and compression tools"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "mdn_blog-260b6b421478",
+      "source_id": "mdn_blog",
+      "source_name": "MDN Blog",
+      "source_kind": "docs_blog",
+      "title": "Celebrating 20 years of MDN",
+      "summary": "MDN turns 20! Let's look at how we started, how MDN became the most trusted resource for web developers, the impact it's had on the open web, and yes, there's cake, too.",
+      "url": "https://developer.mozilla.org/en-US/blog/mdn-turns-20/",
+      "published_at": "2025-07-23T00:00:00.000Z",
+      "author": "joe-walker",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "celebrating-years-mdn",
+      "signal_score": 68,
+      "score_reasons": [
+        "official source",
+        "high-trust source",
+        "docs or platform post",
+        "matches foundational backlog topics",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "mdn_blog"
+      ],
+      "merged_urls": [
+        "https://developer.mozilla.org/en-US/blog/mdn-turns-20/"
+      ],
+      "merged_titles": [
+        "Celebrating 20 years of MDN"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "chrome_for_developers-58d353b3bc9b",
+      "source_id": "chrome_for_developers",
+      "source_name": "Chrome for Developers",
+      "source_kind": "docs_blog",
+      "title": "Enter video Picture-in-Picture automatically on more sites",
+      "summary": "Chrome automatically opens a video PiP window for sites that have not registered a media session action handler.",
+      "url": "https://developer.chrome.com/blog/automatic-picture-in-picture-initiated-by-the-browser?hl=en",
+      "published_at": "2026-03-18T07:00:00.000Z",
+      "author": "",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "enter-video-picture-in-picture-automatically-more-sites",
+      "signal_score": 64,
+      "score_reasons": [
+        "official source",
+        "high-trust source",
+        "docs or platform post",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "chrome_for_developers"
+      ],
+      "merged_urls": [
+        "https://developer.chrome.com/blog/automatic-picture-in-picture-initiated-by-the-browser?hl=en"
+      ],
+      "merged_titles": [
+        "Enter video Picture-in-Picture automatically on more sites"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "chrome_for_developers-a3ad0fc98ed4",
+      "source_id": "chrome_for_developers",
+      "source_name": "Chrome for Developers",
+      "source_kind": "docs_blog",
+      "title": "What's new in DevTools (Chrome 146)",
+      "summary": "Adopted Style Sheets, Console history, and DevTools MCP with --slim mode, memory snapshots, and new A11y/LCP skills.",
+      "url": "https://developer.chrome.com/blog/new-in-devtools-146?hl=en",
+      "published_at": "2026-03-10T07:00:00.000Z",
+      "author": "",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "what-devtools-chrome-146",
+      "signal_score": 64,
+      "score_reasons": [
+        "official source",
+        "high-trust source",
+        "docs or platform post",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "chrome_for_developers"
+      ],
+      "merged_urls": [
+        "https://developer.chrome.com/blog/new-in-devtools-146?hl=en"
+      ],
+      "merged_titles": [
+        "What's new in DevTools (Chrome 146)"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "chrome_for_developers-fea0601a1527",
+      "source_id": "chrome_for_developers",
+      "source_name": "Chrome for Developers",
+      "source_kind": "docs_blog",
+      "title": "Make custom elements behave with scoped registries",
+      "summary": "You can now encapsulate custom elements.",
+      "url": "https://developer.chrome.com/blog/scoped-registries?hl=en",
+      "published_at": "2026-03-09T07:00:00.000Z",
+      "author": "",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "make-custom-elements-behave-scoped-registries",
+      "signal_score": 64,
+      "score_reasons": [
+        "official source",
+        "high-trust source",
+        "docs or platform post",
+        "matches foundational backlog topics"
+      ],
+      "merged_source_ids": [
+        "chrome_for_developers"
+      ],
+      "merged_urls": [
+        "https://developer.chrome.com/blog/scoped-registries?hl=en"
+      ],
+      "merged_titles": [
+        "Make custom elements behave with scoped registries"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "web_dev-bc36d9a7edd2",
+      "source_id": "web_dev",
+      "source_name": "web.dev",
+      "source_kind": "docs_blog",
+      "title": "Interop 2026: Continuing to improve the web for developers",
+      "summary": "Learn about the features included in Interop 2026.",
+      "url": "https://web.dev/blog/interop-2026?hl=en",
+      "published_at": "2026-02-12T08:00:00.000Z",
+      "author": "",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "interop-2026-continuing-improve-web-developers",
+      "signal_score": 64,
+      "score_reasons": [
+        "official source",
+        "high-trust source",
+        "docs or platform post",
+        "matches foundational backlog topics"
+      ],
+      "merged_source_ids": [
+        "web_dev"
+      ],
+      "merged_urls": [
+        "https://web.dev/blog/interop-2026?hl=en"
+      ],
+      "merged_titles": [
+        "Interop 2026: Continuing to improve the web for developers"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "web_dev-a6146b26b608",
+      "source_id": "web_dev",
+      "source_name": "web.dev",
+      "source_kind": "docs_blog",
+      "title": "Start our latest course, Learn AI!",
+      "summary": "Learn how to build a responsible AI system for your website or web application.",
+      "url": "https://web.dev/blog/learn-ai-launch?hl=en",
+      "published_at": "2026-02-05T08:00:00.000Z",
+      "author": "",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "start-our-latest-course-learn",
+      "signal_score": 64,
+      "score_reasons": [
+        "official source",
+        "high-trust source",
+        "docs or platform post",
+        "matches foundational backlog topics"
+      ],
+      "merged_source_ids": [
+        "web_dev"
+      ],
+      "merged_urls": [
+        "https://web.dev/blog/learn-ai-launch?hl=en"
+      ],
+      "merged_titles": [
+        "Start our latest course, Learn AI!"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "mdn_blog-90f19ce18e87",
+      "source_id": "mdn_blog",
+      "source_name": "MDN Blog",
+      "source_kind": "docs_blog",
+      "title": "Launching MDN's new front end",
+      "summary": "MDN is getting a facelift 🎉. Discover what's changed, what's improved, and how navigating the site just got smoother.",
+      "url": "https://developer.mozilla.org/en-US/blog/launching-new-front-end/",
+      "published_at": "2025-08-19T00:00:00.000Z",
+      "author": "mdn-team",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "launching-mdn-front-end",
+      "signal_score": 64,
+      "score_reasons": [
+        "official source",
+        "high-trust source",
+        "docs or platform post",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "mdn_blog"
+      ],
+      "merged_urls": [
+        "https://developer.mozilla.org/en-US/blog/launching-new-front-end/"
+      ],
+      "merged_titles": [
+        "Launching MDN's new front end"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "frontend_focus-69a5127cf0a3",
+      "source_id": "frontend_focus",
+      "source_name": "Frontend Focus",
+      "source_kind": "newsletter",
+      "title": "The Great CSS Expansion: Replacing JS with native features",
+      "summary": "🚀 Frontend Focus #​734 — March 25, 2026 | Read on the web The Great CSS Expansion — A well-organized walkthrough of how modern CSS can replace many of the features we once relied on JavaScript for, along with what CSS is still yet to solve. A solid look at the native features w…",
+      "url": "https://frontendfoc.us/issues/734",
+      "published_at": "2026-03-25T00:00:00.000Z",
+      "author": "",
+      "official": false,
+      "trust_tier": "high",
+      "normalized_title": "great-css-expansion-replacing-native-features",
+      "signal_score": 54,
+      "score_reasons": [
+        "newsletter signal",
+        "high-trust source",
+        "concrete API or platform change",
+        "matches foundational backlog topics",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "frontend_focus"
+      ],
+      "merged_urls": [
+        "https://frontendfoc.us/issues/734"
+      ],
+      "merged_titles": [
+        "The Great CSS Expansion: Replacing JS with native features"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "javascript_weekly-a0d04fd9aab9",
+      "source_id": "javascript_weekly",
+      "source_name": "JavaScript Weekly",
+      "source_kind": "newsletter",
+      "title": "TypeScript 6.0 RC and Solid 2.0 beta arrive",
+      "summary": "#​776 — March 10, 2026 Read on the Web JavaScript Weekly Solid v2.0.0 Beta: The is Over — After a long experimental phase, Solid 2.0’s first beta lands with first-class async support where computations can return Promises or async iterables, and the reactive graph suspends and r…",
+      "url": "https://javascriptweekly.com/issues/776",
+      "published_at": "2026-03-10T00:00:00.000Z",
+      "author": "",
+      "official": false,
+      "trust_tier": "high",
+      "normalized_title": "typescript-solid-beta-arrive",
+      "signal_score": 54,
+      "score_reasons": [
+        "newsletter signal",
+        "high-trust source",
+        "concrete API or platform change",
+        "matches foundational backlog topics",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "javascript_weekly"
+      ],
+      "merged_urls": [
+        "https://javascriptweekly.com/issues/776"
+      ],
+      "merged_titles": [
+        "TypeScript 6.0 RC and Solid 2.0 beta arrive"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "this_week_in_react-3b5cfa4aeceb",
+      "source_id": "this_week_in_react",
+      "source_name": "This Week In React",
+      "source_kind": "newsletter",
+      "title": "This Week In React #273: ⚛️ RedwoodSDK, Next.js, TanStack, RSC, Async React, SSR, Base UI, AI | 📱 Expo UI, Ease, Expo APIs, Keyboard, Flow, DnD, AI | 🔀 TC39, Temporal, Vite, Vite+, Vitest, Oxlint, Node.js, Bun",
+      "summary": "Hi everyone, Seb and Jan here 👋!",
+      "url": "https://thisweekinreact.com/newsletter/273",
+      "published_at": "2026-03-18T00:00:00.000Z",
+      "author": "",
+      "official": false,
+      "trust_tier": "high",
+      "normalized_title": "week-react-273-redwoodsdk-next-tanstack-rsc-async-react-ssr-base-expo-ease-expo-apis-keyboard-flow-dnd-tc39-temporal-vite-vite-vitest-oxlint-node-bun",
+      "signal_score": 52,
+      "score_reasons": [
+        "newsletter signal",
+        "high-trust source",
+        "concrete API or platform change",
+        "matches foundational backlog topics"
+      ],
+      "merged_source_ids": [
+        "this_week_in_react"
+      ],
+      "merged_urls": [
+        "https://thisweekinreact.com/newsletter/273"
+      ],
+      "merged_titles": [
+        "This Week In React #273: ⚛️ RedwoodSDK, Next.js, TanStack, RSC, Async React, SSR, Base UI, AI | 📱 Expo UI, Ease, Expo APIs, Keyboard, Flow, DnD, AI | 🔀 TC39, Temporal, Vite, Vite+, Vitest, Oxlint, Node.js, Bun"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "javascript_weekly-5ea8bbcdc799",
+      "source_id": "javascript_weekly",
+      "source_name": "JavaScript Weekly",
+      "source_kind": "newsletter",
+      "title": "TypeScript 6.0, Next.js 16.2, and a new Node.js runtime",
+      "summary": "#​778 — March 24, 2026 Read on the Web JavaScript Weekly Announcing TypeScript 6.0 — Over six months in the making, TypeScript 6.0 is designed to bridge the gap between its self-hosted compiler and the (almost ready) Go-powered native compiler of TypeScript 7.0 . There are new f…",
+      "url": "https://javascriptweekly.com/issues/778",
+      "published_at": "2026-03-24T00:00:00.000Z",
+      "author": "",
+      "official": false,
+      "trust_tier": "high",
+      "normalized_title": "typescript-next-node-runtime",
+      "signal_score": 50,
+      "score_reasons": [
+        "newsletter signal",
+        "high-trust source",
+        "concrete API or platform change",
+        "matches foundational backlog topics",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "javascript_weekly"
+      ],
+      "merged_urls": [
+        "https://javascriptweekly.com/issues/778"
+      ],
+      "merged_titles": [
+        "TypeScript 6.0, Next.js 16.2, and a new Node.js runtime"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "frontend_focus-f1747e6ea1c9",
+      "source_id": "frontend_focus",
+      "source_name": "Frontend Focus",
+      "source_kind": "newsletter",
+      "title": "A new tool to improve load performance",
+      "summary": "🚀 Frontend Focus #​733 — March 18, 2026 | Read on the web JPEG Compression — A highly technical breakdown that looks at the underlying mechanics of JPEG compression and file size reduction and how the techniques behind it all lean on the bias of human vision and perception. Sop…",
+      "url": "https://frontendfoc.us/issues/733",
+      "published_at": "2026-03-18T00:00:00.000Z",
+      "author": "",
+      "official": false,
+      "trust_tier": "high",
+      "normalized_title": "tool-improve-load-performance",
+      "signal_score": 50,
+      "score_reasons": [
+        "newsletter signal",
+        "high-trust source",
+        "concrete API or platform change",
+        "matches foundational backlog topics",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "frontend_focus"
+      ],
+      "merged_urls": [
+        "https://frontendfoc.us/issues/733"
+      ],
+      "merged_titles": [
+        "A new tool to improve load performance"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "frontend_focus-a9393afbe721",
+      "source_id": "frontend_focus",
+      "source_name": "Frontend Focus",
+      "source_kind": "newsletter",
+      "title": "11ty goes Awesome, but not everyone is feeling the awe...",
+      "summary": "🚀 Frontend Focus #​732 — March 11, 2026 | Read on the web Using CSS Animations as State Machines — Patrick, of Microsoft’s Edge team, was inspired by the new focusgroup feature to come up with a way to style an element depending on whether it had ever been focused before using…",
+      "url": "https://frontendfoc.us/issues/732",
+      "published_at": "2026-03-11T00:00:00.000Z",
+      "author": "",
+      "official": false,
+      "trust_tier": "high",
+      "normalized_title": "11ty-goes-awesome-but-not-everyone-feeling-awe",
+      "signal_score": 50,
+      "score_reasons": [
+        "newsletter signal",
+        "high-trust source",
+        "concrete API or platform change",
+        "matches foundational backlog topics",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "frontend_focus"
+      ],
+      "merged_urls": [
+        "https://frontendfoc.us/issues/732"
+      ],
+      "merged_titles": [
+        "11ty goes Awesome, but not everyone is feeling the awe..."
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "this_week_in_react-ee72c5536aa5",
+      "source_id": "this_week_in_react",
+      "source_name": "This Week In React",
+      "source_kind": "newsletter",
+      "title": "This Week In React #270: Next.js, React Router, TanStack, Ink, Async, AI | Hermes, React Navigation, CSS Grid, Maestro, QuickPush, Screens, Expo Skills, Async Storage | Node, Oxfmt, TypeScript, Border Shape, Sprites",
+      "summary": "Hello everyone, Krzysztof and Kacper from Software Mansion here 👋",
+      "url": "https://thisweekinreact.com/newsletter/270",
+      "published_at": "2026-02-25T00:00:00.000Z",
+      "author": "",
+      "official": false,
+      "trust_tier": "high",
+      "normalized_title": "week-react-270-next-react-router-tanstack-ink-async-hermes-react-navigation-css-grid-maestro-quickpush-screens-expo-skills-async-storage-node-oxfmt-typescript-border-shape-sprites",
+      "signal_score": 50,
+      "score_reasons": [
+        "newsletter signal",
+        "high-trust source",
+        "concrete API or platform change",
+        "matches foundational backlog topics"
+      ],
+      "merged_source_ids": [
+        "this_week_in_react"
+      ],
+      "merged_urls": [
+        "https://thisweekinreact.com/newsletter/270"
+      ],
+      "merged_titles": [
+        "This Week In React #270: Next.js, React Router, TanStack, Ink, Async, AI | Hermes, React Navigation, CSS Grid, Maestro, QuickPush, Screens, Expo Skills, Async Storage | Node, Oxfmt, TypeScript, Border Shape, Sprites"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "javascript_weekly-496f58221122",
+      "source_id": "javascript_weekly",
+      "source_name": "JavaScript Weekly",
+      "source_kind": "newsletter",
+      "title": "External import maps, a big Bun release, and Node.js schedule changes",
+      "summary": "#​775 — March 3, 2026 Read on the Web JavaScript Weekly Bun v1.3.10 Released: A Surprisingly Big Update — Bun’s REPL has been completely rewritten with many improvements (both practical and cosmetic), there's a --compile --target=browser option for building self-contained HTML f…",
+      "url": "https://javascriptweekly.com/issues/775",
+      "published_at": "2026-03-03T00:00:00.000Z",
+      "author": "",
+      "official": false,
+      "trust_tier": "high",
+      "normalized_title": "external-import-maps-big-bun-release-node-schedule-changes",
+      "signal_score": 46,
+      "score_reasons": [
+        "newsletter signal",
+        "high-trust source",
+        "concrete API or platform change",
+        "matches foundational backlog topics",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "javascript_weekly"
+      ],
+      "merged_urls": [
+        "https://javascriptweekly.com/issues/775"
+      ],
+      "merged_titles": [
+        "External import maps, a big Bun release, and Node.js schedule changes"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "this_week_in_react-565d961dad26",
+      "source_id": "this_week_in_react",
+      "source_name": "This Week In React",
+      "source_kind": "newsletter",
+      "title": "This Week In React #274: ⚛️ Next.js, React Router, Storybook, HeroUI, Remotion, Lucide, useEffect | 📱 Reanimated, Worklets, Nitro Fetch, Navigation, Rozenite, MMKV, Windows, Swift | 🔀 TypeScript, Signals, Zero, Valibot",
+      "summary": "Hi everyone, Seb here 👋\\!",
+      "url": "https://thisweekinreact.com/newsletter/274",
+      "published_at": "2026-03-25T00:00:00.000Z",
+      "author": "",
+      "official": false,
+      "trust_tier": "high",
+      "normalized_title": "week-react-274-next-react-router-storybook-heroui-remotion-lucide-useeffect-reanimated-worklets-nitro-fetch-navigation-rozenite-mmkv-windows-swift-typescript-signals-zero-valibot",
+      "signal_score": 42,
+      "score_reasons": [
+        "newsletter signal",
+        "high-trust source",
+        "concrete API or platform change",
+        "matches foundational backlog topics"
+      ],
+      "merged_source_ids": [
+        "this_week_in_react"
+      ],
+      "merged_urls": [
+        "https://thisweekinreact.com/newsletter/274"
+      ],
+      "merged_titles": [
+        "This Week In React #274: ⚛️ Next.js, React Router, Storybook, HeroUI, Remotion, Lucide, useEffect | 📱 Reanimated, Worklets, Nitro Fetch, Navigation, Rozenite, MMKV, Windows, Swift | 🔀 TypeScript, Signals, Zero, Valibot"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "this_week_in_react-4cf26a097f69",
+      "source_id": "this_week_in_react",
+      "source_name": "This Week In React",
+      "source_kind": "newsletter",
+      "title": "This Week In React #272: Astro, Compiler, Next.js, shadcn, Aria, Helmet, Preact | Navigation, Expo Agent, Observe, Widgets, Activity, Evals, MMKV, Hermes | Node.js, Source Maps, TanStack Intent, TypeGPU, TypeScript",
+      "summary": "Hi everyone\\! Filip and Tymek from Software Mansion here\\! 👋",
+      "url": "https://thisweekinreact.com/newsletter/272",
+      "published_at": "2026-03-11T00:00:00.000Z",
+      "author": "",
+      "official": false,
+      "trust_tier": "high",
+      "normalized_title": "week-react-272-astro-compiler-next-shadcn-aria-helmet-preact-navigation-expo-agent-observe-widgets-activity-evals-mmkv-hermes-node-source-maps-tanstack-intent-typegpu-typescript",
+      "signal_score": 42,
+      "score_reasons": [
+        "newsletter signal",
+        "high-trust source",
+        "concrete API or platform change",
+        "matches foundational backlog topics"
+      ],
+      "merged_source_ids": [
+        "this_week_in_react"
+      ],
+      "merged_urls": [
+        "https://thisweekinreact.com/newsletter/272"
+      ],
+      "merged_titles": [
+        "This Week In React #272: Astro, Compiler, Next.js, shadcn, Aria, Helmet, Preact | Navigation, Expo Agent, Observe, Widgets, Activity, Evals, MMKV, Hermes | Node.js, Source Maps, TanStack Intent, TypeGPU, TypeScript"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "javascript_weekly-1e1cc6507c80",
+      "source_id": "javascript_weekly",
+      "source_name": "JavaScript Weekly",
+      "source_kind": "newsletter",
+      "title": "It’s about time: Temporal advances, Vite accelerates",
+      "summary": "#​777 — March 17, 2026 Read on the Web JavaScript Weekly Temporal: The 9-Year Journey to Fix Time in JavaScript — JavaScript’s date/time handling is notoriously messy and libraries like Moment.js became popular as a way to work around it. In 2017, Maggie Johnson-Pint, a maintain…",
+      "url": "https://javascriptweekly.com/issues/777",
+      "published_at": "2026-03-17T00:00:00.000Z",
+      "author": "",
+      "official": false,
+      "trust_tier": "high",
+      "normalized_title": "about-time-temporal-advances-vite-accelerates",
+      "signal_score": 32,
+      "score_reasons": [
+        "newsletter signal",
+        "high-trust source",
+        "matches foundational backlog topics",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "javascript_weekly"
+      ],
+      "merged_urls": [
+        "https://javascriptweekly.com/issues/777"
+      ],
+      "merged_titles": [
+        "It’s about time: Temporal advances, Vite accelerates"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "frontend_focus-1de76b68c552",
+      "source_id": "frontend_focus",
+      "source_name": "Frontend Focus",
+      "source_kind": "newsletter",
+      "title": "Is this the most seen UI on the web?",
+      "summary": "🚀 Frontend Focus #​731 — March 4, 2026 | Read on the web The Most-Seen UI on the Internet? Redesigning Turnstile and Challenge Pages — We’ve all seen Cloudflare’s verification widget, or challenge pages — heck, you may well have seen them already today. Cloudflare serves these…",
+      "url": "https://frontendfoc.us/issues/731",
+      "published_at": "2026-03-04T00:00:00.000Z",
+      "author": "",
+      "official": false,
+      "trust_tier": "high",
+      "normalized_title": "most-seen-web",
+      "signal_score": 32,
+      "score_reasons": [
+        "newsletter signal",
+        "high-trust source",
+        "matches foundational backlog topics",
+        "has enough detail to teach from"
+      ],
+      "merged_source_ids": [
+        "frontend_focus"
+      ],
+      "merged_urls": [
+        "https://frontendfoc.us/issues/731"
+      ],
+      "merged_titles": [
+        "Is this the most seen UI on the web?"
+      ],
+      "duplicate_count": 1
+    },
+    {
+      "id": "this_week_in_react-dfe0e76d4181",
+      "source_id": "this_week_in_react",
+      "source_name": "This Week In React",
+      "source_kind": "newsletter",
+      "title": "This Week In React #271: Vinext, RSC, Activity, Async React, Next.js, TanStack | Expo 55, Router, Survey, Enriched, Maestro, Metro, Sparkling, Grab, Brownfield | TC39, Temporal, Navigation, npmx, Bun, Deno, Solid",
+      "summary": "Hi everyone\\!",
+      "url": "https://thisweekinreact.com/newsletter/271",
+      "published_at": "2026-03-04T00:00:00.000Z",
+      "author": "",
+      "official": false,
+      "trust_tier": "high",
+      "normalized_title": "week-react-271-vinext-rsc-activity-async-react-next-tanstack-expo-router-survey-enriched-maestro-metro-sparkling-grab-brownfield-tc39-temporal-navigation-npmx-bun-deno-solid",
+      "signal_score": 32,
+      "score_reasons": [
+        "newsletter signal",
+        "high-trust source",
+        "matches foundational backlog topics"
+      ],
+      "merged_source_ids": [
+        "this_week_in_react"
+      ],
+      "merged_urls": [
+        "https://thisweekinreact.com/newsletter/271"
+      ],
+      "merged_titles": [
+        "This Week In React #271: Vinext, RSC, Activity, Async React, Next.js, TanStack | Expo 55, Router, Survey, Enriched, Maestro, Metro, Sparkling, Grab, Brownfield | TC39, Temporal, Navigation, npmx, Bun, Deno, Solid"
+      ],
+      "duplicate_count": 1
+    }
+  ]
+}

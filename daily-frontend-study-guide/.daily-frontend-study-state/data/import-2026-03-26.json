@@ -1,0 +1,482 @@
+{
+  "generated_at": "2026-03-26T16:30:00.000Z",
+  "signal_count": 16,
+  "sources": [
+    {
+      "id": "javascript_weekly",
+      "name": "JavaScript Weekly",
+      "url": "https://javascriptweekly.com/rss",
+      "parser": "rss",
+      "item_count": 2
+    },
+    {
+      "id": "frontend_focus",
+      "name": "Frontend Focus",
+      "url": "https://frontendfoc.us/rss",
+      "parser": "rss",
+      "item_count": 3
+    },
+    {
+      "id": "this_week_in_react",
+      "name": "This Week In React",
+      "url": "https://thisweekinreact.com/newsletter/rss.xml",
+      "parser": "rss",
+      "item_count": 2
+    },
+    {
+      "id": "mdn_blog",
+      "name": "MDN Blog",
+      "url": "https://developer.mozilla.org/en-US/blog/rss.xml",
+      "parser": "rss",
+      "item_count": 3
+    },
+    {
+      "id": "chrome_for_developers",
+      "name": "Chrome for Developers",
+      "url": "https://developer.chrome.com/blog/feed.xml",
+      "parser": "rss",
+      "item_count": 2
+    },
+    {
+      "id": "web_dev",
+      "name": "web.dev",
+      "url": "https://web.dev/feed.xml",
+      "parser": "rss",
+      "item_count": 2
+    },
+    {
+      "id": "react_releases",
+      "name": "React GitHub Releases",
+      "url": "https://api.github.com/repos/facebook/react/releases",
+      "parser": "github_releases",
+      "item_count": 2
+    },
+    {
+      "id": "react_blog",
+      "name": "React Blog",
+      "url": "https://react.dev/blog",
+      "parser": "react_blog_html",
+      "item_count": 2
+    }
+  ],
+  "signals": [
+    {
+      "id": "javascript_weekly-issue-772-eslint-v10",
+      "source_id": "javascript_weekly",
+      "source_name": "JavaScript Weekly",
+      "source_kind": "newsletter",
+      "title": "JavaScript Weekly #772: ESLint v10.0.0 released",
+      "summary": "Issue 772 highlights ESLint v10 removing legacy eslintrc config, adding file-based config lookup that helps monorepos, and improving JSX scope analysis. It is a concrete tooling signal around modern JavaScript module boundaries and lint-driven correctness.",
+      "url": "https://javascriptweekly.com/latest",
+      "published_at": "2026-02-10T00:00:00.000Z",
+      "official": false,
+      "trust_tier": "high",
+      "normalized_title": "javascript-weekly-772-eslint-v10-released",
+      "signal_score": 71,
+      "score_reasons": [
+        "newsletter signal",
+        "concrete API or platform change",
+        "matches foundational backlog topics",
+        "has enough detail to teach from"
+      ]
+    },
+    {
+      "id": "javascript_weekly-issue-769-jquery-4",
+      "source_id": "javascript_weekly",
+      "source_name": "JavaScript Weekly",
+      "source_kind": "newsletter",
+      "title": "JavaScript Weekly #769: jQuery 4.0 released with ESM support",
+      "summary": "Issue 769 notes that jQuery 4.0 drops old IE support and moves to ES modules, which is a useful ecosystem signal about how even legacy JavaScript libraries are aligning with modern module tooling.",
+      "url": "https://javascriptweekly.com/issues/73",
+      "published_at": "2026-01-20T00:00:00.000Z",
+      "official": false,
+      "trust_tier": "high",
+      "normalized_title": "javascript-weekly-769-jquery-4-esm",
+      "signal_score": 63,
+      "score_reasons": [
+        "newsletter signal",
+        "release or changelog signal",
+        "matches foundational backlog topics"
+      ]
+    },
+    {
+      "id": "frontend_focus-732-css-state-machines",
+      "source_id": "frontend_focus",
+      "source_name": "Frontend Focus",
+      "source_kind": "newsletter",
+      "title": "Frontend Focus #732: using CSS animations as state machines",
+      "summary": "Issue 732 spotlights a pattern for expressing UI state with CSS animations and also points to the proposed focusgroup attribute for declarative keyboard navigation. Together they signal continued movement toward lighter-weight interactive UI primitives on the platform.",
+      "url": "https://frontendfoc.us/issues/latest?layout=bare",
+      "published_at": "2026-03-11T00:00:00.000Z",
+      "official": false,
+      "trust_tier": "high",
+      "normalized_title": "frontend-focus-732-css-animations-state-machines",
+      "signal_score": 74,
+      "score_reasons": [
+        "newsletter signal",
+        "concrete API or platform change",
+        "has enough detail to teach from"
+      ]
+    },
+    {
+      "id": "frontend_focus-731-chrome-two-week",
+      "source_id": "frontend_focus",
+      "source_name": "Frontend Focus",
+      "source_kind": "newsletter",
+      "title": "Frontend Focus #731: Chrome moves to a two-week release cycle",
+      "summary": "Issue 731 highlights Chrome's plan to ship stable releases every two weeks starting in September 2026. This is a process signal that developers should test against beta more consistently because platform capabilities will reach stable sooner.",
+      "url": "https://frontendfoc.us/issues/731",
+      "published_at": "2026-03-04T00:00:00.000Z",
+      "official": false,
+      "trust_tier": "high",
+      "normalized_title": "frontend-focus-731-two-week-release-cycle",
+      "signal_score": 70,
+      "score_reasons": [
+        "newsletter signal",
+        "docs or platform post",
+        "concrete API or platform change"
+      ]
+    },
+    {
+      "id": "frontend_focus-723-grid-lanes",
+      "source_id": "frontend_focus",
+      "source_name": "Frontend Focus",
+      "source_kind": "newsletter",
+      "title": "Frontend Focus #723: introducing CSS Grid Lanes",
+      "summary": "Issue 723 calls out Grid Lanes as the direction for masonry-like layouts in CSS and frames it as a feature ready for testing. It is a useful signal about layout primitives advancing without JavaScript workarounds.",
+      "url": "https://frontendfoc.us/issues/723",
+      "published_at": "2026-01-07T00:00:00.000Z",
+      "official": false,
+      "trust_tier": "high",
+      "normalized_title": "frontend-focus-723-css-grid-lanes",
+      "signal_score": 68,
+      "score_reasons": [
+        "newsletter signal",
+        "concrete API or platform change"
+      ]
+    },
+    {
+      "id": "this_week_in_react-262-react-19-2-and-useeffectevent",
+      "source_id": "this_week_in_react",
+      "source_name": "This Week In React",
+      "source_kind": "newsletter",
+      "title": "This Week In React #262: React 19.2, INP work, and useEffectEvent guidance",
+      "summary": "Issue 262 highlights React 19.2 follow-up material, including advances for INP optimization and guidance on dos and don'ts for useEffectEvent. It is a strong ecosystem signal around how teams are adopting the new React effect model.",
+      "url": "https://substack.thisweekinreact.com/p/this-week-in-react-262",
+      "published_at": "2025-12-12T00:00:00.000Z",
+      "official": false,
+      "trust_tier": "high",
+      "normalized_title": "this-week-in-react-262-react-19-2-useeffectevent",
+      "signal_score": 79,
+      "score_reasons": [
+        "newsletter signal",
+        "release or changelog signal",
+        "matches foundational backlog topics",
+        "has enough detail to teach from"
+      ]
+    },
+    {
+      "id": "this_week_in_react-261-rsc-vuln-activity-viewtransition",
+      "source_id": "this_week_in_react",
+      "source_name": "This Week In React",
+      "source_kind": "newsletter",
+      "title": "This Week In React #261: Activity, ViewTransition, and React 19 security fixes",
+      "summary": "Issue 261 collects early lessons around Activity and ViewTransition while also emphasizing React 19 server-side security patches. It is a useful context signal for how new React APIs and release hygiene intersect in production apps.",
+      "url": "https://substack.thisweekinreact.com/p/this-week-in-react-261",
+      "published_at": "2025-12-05T00:00:00.000Z",
+      "official": false,
+      "trust_tier": "high",
+      "normalized_title": "this-week-in-react-261-activity-viewtransition-security",
+      "signal_score": 76,
+      "score_reasons": [
+        "newsletter signal",
+        "release or changelog signal",
+        "has enough detail to teach from"
+      ]
+    },
+    {
+      "id": "mdn-blog-temporal",
+      "source_id": "mdn_blog",
+      "source_name": "MDN Blog",
+      "source_kind": "docs_blog",
+      "title": "JavaScript Temporal is coming",
+      "summary": "MDN explains why Temporal is designed to replace the legacy Date mental model with precise instants, zoned date-times, durations, and calendar-aware operations. It is directly relevant to reliable time handling in modern JavaScript applications.",
+      "url": "https://developer.mozilla.org/en-US/blog/javascript-temporal-is-coming/",
+      "published_at": "2025-01-24T00:00:00.000Z",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "javascript-temporal-is-coming",
+      "signal_score": 86,
+      "score_reasons": [
+        "official source",
+        "docs or platform post",
+        "concrete API or platform change",
+        "has enough detail to teach from"
+      ]
+    },
+    {
+      "id": "mdn-blog-h1-default-styles",
+      "source_id": "mdn_blog",
+      "source_name": "MDN Blog",
+      "source_kind": "docs_blog",
+      "title": "Default styles for h1 elements are changing",
+      "summary": "MDN documents the removal of old user-agent heading demotion rules inside sectioning elements and recommends explicitly styling headings instead of relying on browser defaults. This is a concrete semantics-and-accessibility signal for web-platform work.",
+      "url": "https://developer.mozilla.org/en-US/blog/h1-element-styles/",
+      "published_at": "2025-04-11T00:00:00.000Z",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "default-styles-for-h1-elements-are-changing",
+      "signal_score": 83,
+      "score_reasons": [
+        "official source",
+        "docs or platform post",
+        "concrete API or platform change",
+        "has enough detail to teach from"
+      ]
+    },
+    {
+      "id": "mdn-resource-management",
+      "source_id": "mdn_blog",
+      "source_name": "MDN Blog",
+      "source_kind": "docs_blog",
+      "title": "JavaScript resource management guide",
+      "summary": "MDN's resource management guide introduces explicit cleanup for non-memory resources and explains why leaks in handles, subscriptions, and async resources are correctness problems rather than optional optimization work.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Resource_management",
+      "published_at": "2025-11-07T00:00:00.000Z",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "javascript-resource-management-guide",
+      "signal_score": 89,
+      "score_reasons": [
+        "official source",
+        "matches foundational backlog topics",
+        "has enough detail to teach from"
+      ]
+    },
+    {
+      "id": "chrome-focusgroup-rfc",
+      "source_id": "chrome_for_developers",
+      "source_name": "Chrome for Developers",
+      "source_kind": "docs_blog",
+      "title": "Request for developer feedback: focusgroup",
+      "summary": "Chrome proposes the focusgroup HTML attribute as a declarative way to add arrow-key navigation to composite widgets like menus and tablists without roving-tabindex JavaScript. This is a high-signal accessibility and component-API development worth tracking.",
+      "url": "https://developer.chrome.com/blog/focusgroup-rfc?hl=en",
+      "published_at": "2026-03-05T00:00:00.000Z",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "request-for-developer-feedback-focusgroup",
+      "signal_score": 92,
+      "score_reasons": [
+        "official source",
+        "docs or platform post",
+        "concrete API or platform change",
+        "has enough detail to teach from"
+      ]
+    },
+    {
+      "id": "chrome-two-week-release",
+      "source_id": "chrome_for_developers",
+      "source_name": "Chrome for Developers",
+      "source_kind": "docs_blog",
+      "title": "Get features faster with Chrome's two-week release cycle",
+      "summary": "Chrome will move stable and beta to a two-week cadence starting with Chrome 153 in September 2026, while Extended Stable remains on eight weeks. This changes how quickly new platform APIs can move from beta testing into stable production environments.",
+      "url": "https://developer.chrome.com/blog/chrome-two-week-release?hl=en",
+      "published_at": "2026-03-03T00:00:00.000Z",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "chrome-two-week-release-cycle",
+      "signal_score": 84,
+      "score_reasons": [
+        "official source",
+        "docs or platform post",
+        "concrete API or platform change"
+      ]
+    },
+    {
+      "id": "webdev-baseline-polyfills",
+      "source_id": "web_dev",
+      "source_name": "web.dev",
+      "source_kind": "docs_blog",
+      "title": "How to think about Baseline and polyfills",
+      "summary": "web.dev explains that Baseline does not remove the need for judgment, but it gives teams a cleaner way to decide when polyfills are worth their cost. The article frames polyfills as selective tools rather than automatic defaults.",
+      "url": "https://web.dev/articles/baseline-and-polyfills",
+      "published_at": "2025-03-18T00:00:00.000Z",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "how-to-think-about-baseline-and-polyfills",
+      "signal_score": 85,
+      "score_reasons": [
+        "official source",
+        "docs or platform post",
+        "concrete API or platform change",
+        "has enough detail to teach from"
+      ]
+    },
+    {
+      "id": "webdev-content-visibility",
+      "source_id": "web_dev",
+      "source_name": "web.dev",
+      "source_kind": "docs_blog",
+      "title": "content-visibility for rendering performance",
+      "summary": "web.dev documents how content-visibility lets the browser skip layout and paint work for offscreen content, including tradeoffs around accessibility and measurement. It is a direct web-platform performance lesson with concrete code applications.",
+      "url": "https://web.dev/articles/content-visibility",
+      "published_at": "2025-09-23T00:00:00.000Z",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "content-visibility-rendering-performance",
+      "signal_score": 88,
+      "score_reasons": [
+        "official source",
+        "docs or platform post",
+        "concrete API or platform change",
+        "has enough detail to teach from"
+      ]
+    },
+    {
+      "id": "react-releases-19-2-0",
+      "source_id": "react_releases",
+      "source_name": "React GitHub Releases",
+      "source_kind": "release_api",
+      "title": "React 19.2.0 release notes",
+      "summary": "React 19.2 introduces Activity, useEffectEvent, cacheSignal, performance tracks, partial pre-render resume APIs, batched suspense boundary reveals, Node Web Streams support, and an updated useId prefix. It is the most concrete official signal for today's React lessons.",
+      "url": "https://github.com/facebook/react/releases/tag/v19.2.0",
+      "published_at": "2025-10-01T21:50:00.000Z",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "react-19-2-0-release-notes",
+      "signal_score": 96,
+      "score_reasons": [
+        "official source",
+        "release or changelog signal",
+        "concrete API or platform change",
+        "has enough detail to teach from"
+      ]
+    },
+    {
+      "id": "react-releases-19-2-3",
+      "source_id": "react_releases",
+      "source_name": "React GitHub Releases",
+      "source_kind": "release_api",
+      "title": "React 19.2.3 patch release",
+      "summary": "React 19.2.3 adds extra loop protection to React Server Functions, reinforcing that React 19.x adoption needs prompt patching when server components or server functions are in use.",
+      "url": "https://github.com/facebook/react/releases",
+      "published_at": "2025-12-11T23:57:00.000Z",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "react-19-2-3-patch-release",
+      "signal_score": 73,
+      "score_reasons": [
+        "official source",
+        "release or changelog signal",
+        "concrete API or platform change"
+      ]
+    },
+    {
+      "id": "react-blog-19-2",
+      "source_id": "react_blog",
+      "source_name": "React Blog",
+      "source_kind": "docs_blog",
+      "title": "React 19.2",
+      "summary": "The React team overview for 19.2 explains Activity, useEffectEvent, cacheSignal, performance tracks, partial pre-rendering, batched suspense reveals, and Node Web Streams support. It provides the clearest official framing for the release's mental models.",
+      "url": "https://react.dev/blog/2025/10/01/react-19-2",
+      "published_at": "2025-10-01T00:00:00.000Z",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "react-19-2",
+      "signal_score": 95,
+      "score_reasons": [
+        "official source",
+        "docs or platform post",
+        "release or changelog signal",
+        "has enough detail to teach from"
+      ]
+    },
+    {
+      "id": "react-blog-labs-view-transitions-activity",
+      "source_id": "react_blog",
+      "source_name": "React Blog",
+      "source_kind": "docs_blog",
+      "title": "React Labs: View Transitions, Activity, and more",
+      "summary": "React Labs explains that Activity shipped in 19.2 while ViewTransition remains canary/experimental, and it gives forward-looking context for how React is thinking about animated navigation and rendering priority. It is a strong bridge between stable and upcoming React UI patterns.",
+      "url": "https://react.dev/blog/2025/04/23/react-labs-view-transitions-activity-and-more",
+      "published_at": "2025-04-23T00:00:00.000Z",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "react-labs-view-transitions-activity-and-more",
+      "signal_score": 90,
+      "score_reasons": [
+        "official source",
+        "docs or platform post",
+        "concrete API or platform change",
+        "has enough detail to teach from"
+      ]
+    }
+  ],
+  "raw_signals": [],
+  "source_health": {
+    "javascript_weekly": {
+      "last_checked_at": "2026-03-26T16:30:00.000Z",
+      "ok": true,
+      "source_url": "https://javascriptweekly.com/rss",
+      "final_url": "https://javascriptweekly.com/latest",
+      "mode": "http",
+      "note": "Collected via Codex web search because shell network access was disabled."
+    },
+    "frontend_focus": {
+      "last_checked_at": "2026-03-26T16:30:00.000Z",
+      "ok": true,
+      "source_url": "https://frontendfoc.us/rss",
+      "final_url": "https://frontendfoc.us/latest",
+      "mode": "http",
+      "note": "Collected via Codex web search because shell network access was disabled."
+    },
+    "this_week_in_react": {
+      "last_checked_at": "2026-03-26T16:30:00.000Z",
+      "ok": true,
+      "source_url": "https://thisweekinreact.com/newsletter/rss.xml",
+      "final_url": "https://substack.thisweekinreact.com/",
+      "mode": "http",
+      "note": "Collected via Codex web search because shell network access was disabled."
+    },
+    "mdn_blog": {
+      "last_checked_at": "2026-03-26T16:30:00.000Z",
+      "ok": true,
+      "source_url": "https://developer.mozilla.org/en-US/blog/rss.xml",
+      "final_url": "https://developer.mozilla.org/en-US/blog/",
+      "mode": "http",
+      "note": "Collected via Codex web search because shell network access was disabled."
+    },
+    "chrome_for_developers": {
+      "last_checked_at": "2026-03-26T16:30:00.000Z",
+      "ok": true,
+      "source_url": "https://developer.chrome.com/blog/feed.xml",
+      "final_url": "https://developer.chrome.com/blog/",
+      "mode": "http",
+      "note": "Collected via Codex web search because shell network access was disabled."
+    },
+    "web_dev": {
+      "last_checked_at": "2026-03-26T16:30:00.000Z",
+      "ok": true,
+      "source_url": "https://web.dev/feed.xml",
+      "final_url": "https://web.dev/",
+      "mode": "http",
+      "note": "Collected via Codex web search because shell network access was disabled."
+    },
+    "react_releases": {
+      "last_checked_at": "2026-03-26T16:30:00.000Z",
+      "ok": true,
+      "source_url": "https://api.github.com/repos/facebook/react/releases",
+      "final_url": "https://github.com/facebook/react/releases",
+      "mode": "http",
+      "note": "Collected via Codex web search because shell network access was disabled."
+    },
+    "react_blog": {
+      "last_checked_at": "2026-03-26T16:30:00.000Z",
+      "ok": true,
+      "source_url": "https://react.dev/blog",
+      "final_url": "https://react.dev/blog",
+      "mode": "http",
+      "note": "Collected via Codex web search because shell network access was disabled."
+    }
+  }
+}

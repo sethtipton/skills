@@ -1,0 +1,31 @@
+{
+  "name": "job-watch",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "browser:codex-profile": "bash ./scripts/launch-codex-browser-profile.sh",
+    "profile-build": "node --import tsx scripts/profile-build.ts",
+    "job-fetch": "node --import tsx scripts/job-fetch.ts",
+    "job-fetch:deep": "node --import tsx scripts/job-fetch.ts --mode=deep",
+    "job-import": "node --import tsx scripts/job-import.ts",
+    "source-health-record": "node --import tsx scripts/source-health-record.ts",
+    "job-evaluate": "node --import tsx scripts/job-evaluate.ts",
+    "job-report": "node --import tsx scripts/job-report.ts",
+    "job-report:open": "node --import tsx scripts/job-report.ts --open-in-browser",
+    "job-watch": "node --import tsx scripts/run-job-watch.ts",
+    "job-watch:deep": "node --import tsx scripts/run-job-watch.ts --mode=deep",
+    "job-watch:deep:open": "node --import tsx scripts/run-job-watch.ts --mode=deep --open-in-browser",
+    "test": "node --import tsx --test scripts/**/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0",
+    "gray-matter": "^4.0.3",
+    "yaml": "^2.8.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "tsx": "^4.20.6",
+    "typescript": "^5.8.2"
+  }
+}

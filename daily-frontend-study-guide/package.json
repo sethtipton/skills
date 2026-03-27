@@ -1,0 +1,26 @@
+{
+  "name": "daily-frontend-study-guide",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "study-collect": "node --import tsx scripts/study-collect.ts",
+    "study-import": "node --import tsx scripts/study-import.ts",
+    "study-brief": "node --import tsx scripts/study-brief.ts",
+    "study-generate": "node --import tsx scripts/study-generate.ts",
+    "study-report": "node --import tsx scripts/study-report.ts",
+    "study-report:open": "node --import tsx scripts/study-report.ts --open-in-browser",
+    "daily-study": "node run-daily-study.js",
+    "daily-study:open": "node run-daily-study.js --open-in-browser",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "cheerio": "^1.1.2",
+    "rss-parser": "^3.13.0",
+    "yaml": "^2.8.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "tsx": "^4.20.6",
+    "typescript": "^5.8.2"
+  }
+}

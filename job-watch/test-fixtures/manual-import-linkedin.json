@@ -1,0 +1,28 @@
+[
+  {
+    "source_id": "linkedin_frontend_search",
+    "title": "Senior Frontend Engineer",
+    "company": "Example Product Co",
+    "location": "Remote (US)",
+    "employment_type": "full_time",
+    "compensation": "$180,000-$205,000",
+    "url": "https://www.linkedin.com/jobs/view/example-senior-frontend-engineer",
+    "canonical_url": "https://jobs.example.com/senior-frontend-engineer",
+    "external_job_id": "linkedin-example-1",
+    "summary": "Lead frontend work on a React and TypeScript product platform, collaborate with design systems, and improve developer experience across web applications.",
+    "raw_text": "Lead frontend work on a React and TypeScript product platform, collaborate with design systems, improve developer experience, and ship customer-facing UI at scale. Remote within the United States.",
+    "posted_at": "2026-03-26T13:30:00Z",
+    "remote_policy": "remote",
+    "role_family": "frontend_engineering",
+    "canonical_title": "Senior Frontend Engineer",
+    "matched_skill_clusters": ["react", "typescript", "design-systems"],
+    "verification": {
+      "ok": true,
+      "method": "imported",
+      "checked_at": "2026-03-26T13:45:00Z",
+      "final_url": "https://jobs.example.com/senior-frontend-engineer",
+      "closed": false,
+      "note": "Manual browser-assisted import fixture for hardening validation."
+    }
+  }
+]

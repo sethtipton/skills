@@ -1,0 +1,10 @@
+preferences:
+  timezone: America/New_York
+  lesson_categories:
+    - javascript-core
+    - typescript
+    - react-ui
+    - async-data
+    - web-platform
+  history_window_days: 21
+  signal_limit_for_prompt: 18

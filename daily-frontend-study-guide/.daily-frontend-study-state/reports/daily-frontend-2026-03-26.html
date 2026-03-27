@@ -1,0 +1,1780 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Daily Frontend Study Guide</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f5efe6;
+        --surface: rgba(255, 252, 248, 0.88);
+        --surface-strong: #fffaf2;
+        --ink: #1f2521;
+        --muted: #5d6a63;
+        --line: rgba(50, 63, 56, 0.14);
+        --accent: #2e6b5b;
+        --accent-soft: rgba(46, 107, 91, 0.12);
+        --highlight: #b97338;
+        --shadow: 0 24px 80px rgba(39, 46, 41, 0.12);
+        --radius: 3px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Avenir Next", "Segoe UI", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at top left, rgba(185, 115, 56, 0.14), transparent 30%),
+          radial-gradient(circle at top right, rgba(46, 107, 91, 0.16), transparent 26%),
+          linear-gradient(180deg, #f8f3ec 0%, #efe6d8 100%);
+      }
+
+      main {
+        width: min(1180px, calc(100% - 32px));
+        margin: 32px auto 64px;
+        display: grid;
+        gap: 12px;
+      }
+
+      .hero,
+      .report-section,
+      .meta-panel {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(10px);
+      }
+
+      .hero {
+        padding: 30px;
+        display: grid;
+        gap: 18px;
+      }
+
+      .hero h1 {
+        margin: 0;
+        font-size: clamp(2.6rem, 6vw, 4.6rem);
+        line-height: 0.94;
+        letter-spacing: -0.05em;
+      }
+
+      .hero p {
+        margin: 0;
+        max-width: 70ch;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+
+      .hero code {
+        background: rgba(32, 37, 33, 0.06);
+        padding: 2px 6px;
+        border-radius: 3px;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .meta-panel {
+        padding: 18px;
+      }
+
+      .meta-panel span {
+        display: block;
+        color: var(--muted);
+        font-size: 0.82rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .meta-panel strong {
+        display: block;
+        margin-top: 8px;
+        font-size: 1.85rem;
+      }
+
+      .report-section {
+        padding: 22px;
+        display: grid;
+        gap: 16px;
+      }
+
+      .section-note {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      .report-section--collapsible {
+        gap: 0;
+      }
+
+      .report-section--collapsible[open] {
+        gap: 16px;
+      }
+
+      .section-heading {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 16px;
+      }
+
+      .section-heading--summary {
+        cursor: pointer;
+        list-style: none;
+        user-select: none;
+        position: relative;
+        padding-right: 42px;
+      }
+
+      .section-heading--summary::-webkit-details-marker,
+      .lesson-card__summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .section-heading--summary::after,
+      .lesson-card__summary::after {
+        content: "";
+        position: absolute;
+        right: 16px;
+        top: 50%;
+        width: 10px;
+        height: 10px;
+        border-right: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
+        transform: translateY(-65%) rotate(45deg);
+        transition: transform 180ms ease, opacity 180ms ease;
+        opacity: 0.72;
+      }
+
+      .report-section--collapsible[open] > .section-heading--summary::after,
+      .lesson-card[open] > .lesson-card__summary::after {
+        transform: translateY(-35%) rotate(225deg);
+        opacity: 1;
+      }
+
+      .section-heading h2 {
+        margin: 0;
+        font-size: 1.3rem;
+      }
+
+      .section-heading span {
+        min-width: 40px;
+        padding: 6px 10px;
+        border-radius: 3px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        text-align: center;
+        font-weight: 700;
+      }
+
+      .lesson-list {
+        display: grid;
+        gap: 12px;
+      }
+
+      .lesson-card,
+      .source-card {
+        background: var(--surface-strong);
+        border: 1px solid var(--line);
+        border-radius: 3px;
+      }
+
+      .lesson-card {
+        overflow: hidden;
+      }
+
+      .lesson-card__summary {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: center;
+        position: relative;
+        cursor: pointer;
+        padding: 18px 48px 18px 18px;
+      }
+
+      .lesson-card__summary h2,
+      .source-card h3 {
+        margin: 6px 0 0;
+        font-size: 1.2rem;
+        line-height: 1.2;
+      }
+
+      .lesson-card__toggle {
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+
+      .lesson-card__body {
+        padding: 18px;
+        border-top: 1px solid var(--line);
+        display: grid;
+        gap: 14px;
+      }
+
+      .lesson-field {
+        display: grid;
+        gap: 8px;
+      }
+
+      .lesson-field h4 {
+        margin: 0;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+      }
+
+      .lesson-field p,
+      .lesson-field ul {
+        margin: 0;
+        line-height: 1.65;
+      }
+
+      .lesson-field ul {
+        padding-left: 18px;
+      }
+
+      .source-links {
+        overflow-wrap: anywhere;
+      }
+
+      .lesson-field a,
+      .source-card a {
+        color: var(--accent);
+      }
+
+      .lesson-field code {
+        background: rgba(32, 37, 33, 0.06);
+        padding: 2px 6px;
+        border-radius: 3px;
+      }
+
+      .lesson-field--code pre {
+        margin: 0;
+        padding: 14px;
+        overflow-x: auto;
+        background: #17211d;
+        color: #f4f1ea;
+        border-radius: 3px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .lesson-field__header {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .copy-button {
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.72);
+        border-radius: 3px;
+        padding: 8px 12px;
+        font: inherit;
+        cursor: pointer;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .done-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .done-row label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 600;
+      }
+
+      .source-grid {
+        display: grid;
+        gap: 12px;
+      }
+
+      .source-card {
+        padding: 14px;
+        display: grid;
+        gap: 8px;
+      }
+
+      .source-card__meta,
+      .eyebrow {
+        margin: 0;
+        color: var(--highlight);
+        font-size: 0.8rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .source-card__status {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 3px;
+        padding: 6px 10px;
+        font-size: 0.82rem;
+        font-weight: 800;
+      }
+
+      .status-pill--ingested {
+        background: rgba(46, 107, 91, 0.1);
+        color: var(--accent);
+      }
+
+      .status-pill--fail {
+        background: rgba(185, 115, 56, 0.12);
+        color: var(--highlight);
+      }
+
+      .empty-state {
+        padding: 22px;
+        border: 1px dashed var(--line);
+        border-radius: 3px;
+        color: var(--muted);
+      }
+
+      @media (max-width: 860px) {
+        .stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 640px) {
+        main {
+          width: min(100% - 18px, 100%);
+          margin: 18px auto 40px;
+        }
+
+        .hero,
+        .report-section,
+        .meta-panel {
+          padding: 16px;
+        }
+
+        .stats {
+          grid-template-columns: 1fr;
+        }
+
+        .lesson-card__summary {
+          padding: 16px 40px 16px 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Daily Front-End Study Guide</p>
+          <h1>Four front-end lessons</h1>
+        </div>
+        <p>
+          Generated Thursday, March 26, 2026 at 10:24 PM EDT using <code>codex:app</code>. This page is standalone, mobile-friendly, and saves lesson completion state locally in the browser.
+        </p>
+        <div class="hero-actions">
+          <button class="copy-button" type="button" data-expand-all>Expand all lessons</button>
+          <button class="copy-button" type="button" data-collapse-all>Collapse all lessons</button>
+        </div>
+      </section>
+
+      <section class="stats">
+        <div class="meta-panel">
+          <span>Lessons</span>
+          <strong>4</strong>
+        </div>
+        <div class="meta-panel">
+          <span>Curated Signals</span>
+          <strong>33</strong>
+        </div>
+        <div class="meta-panel">
+          <span>Raw Signals</span>
+          <strong>37</strong>
+        </div>
+      </section>
+
+      <details class="report-section report-section--collapsible">
+        <summary class="section-heading section-heading--summary">
+          <span>4</span>
+          <h2>Today's lessons</h2>
+        </summary>
+        <div class="lesson-list">
+          
+    <details class="lesson-card" data-lesson-key="javascript-core">
+      <summary class="lesson-card__summary">
+        <div>
+          <p class="lesson-card__eyebrow">javascript-core</p>
+          <h2>ESLint 10 flat-config migration without breaking older tooling</h2>
+        </div>
+        <span class="lesson-card__toggle">Open</span>
+      </summary>
+
+      <div class="lesson-card__body">
+        
+    <section class="lesson-field">
+      <h4>Why this matters</h4>
+      <p>Lint config drift wastes time during upgrades. A clean flat-config migration keeps editor diagnostics, CI, and shared package scripts aligned.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>ELI5</h4>
+      <p>Think of flat config as one clear checklist for the whole project instead of a pile of nested rule folders.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>When you&#39;d use it</h4>
+      <p>Use this when a JavaScript or TypeScript codebase is upgrading its lint stack and the team needs one stable config path for local dev and CI.</p>
+    </section>
+  
+
+        <section class="lesson-field lesson-field--code">
+          <div class="lesson-field__header">
+            <h4>Code example</h4>
+            <button class="copy-button" type="button" data-copy-code="javascript-core">Copy</button>
+          </div>
+          <pre><code id="code-javascript-core" class="language-js">import js from &quot;@eslint/js&quot;;
+
+export default [
+  js.configs.recommended,
+  {
+    files: [&quot;src/**/*.js&quot;],
+    rules: {
+      &quot;no-console&quot;: &quot;warn&quot;,
+    },
+  },
+];</code></pre>
+        </section>
+
+        
+    <section class="lesson-field">
+      <h4>Common mistake</h4>
+      <p>Keeping old <code>.eslintrc</code> files active while also adding flat config, which makes the final rule set hard to predict.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>Modern best practice</h4>
+      <p>Move shared defaults into one top-level flat config and keep package-specific overrides narrow and explicit.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>Industry signal</h4>
+      <p>JavaScript Weekly highlighted current TypeScript and tooling movement that makes config upgrades worth revisiting: https://javascriptweekly.com/issues/776</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>Source links</h4>
+      <ul class="source-links">
+        
+              <li><a href="https://javascriptweekly.com/issues/776">https://javascriptweekly.com/issues/776</a></li>
+            
+      </ul>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>Connections</h4>
+      <p>This pairs with build tooling upgrades because lint config changes often surface TypeScript, bundler, and test-runner assumptions.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>Practice task</h4>
+      <p>Convert one legacy <code>.eslintrc</code> file into flat config and verify that the same warnings appear in the terminal and your editor.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>One-sentence takeaway</h4>
+      <p>Flat config reduces upgrade friction when the whole project uses one explicit lint entry point.</p>
+    </section>
+  
+
+        <section class="lesson-field lesson-field--done">
+          <div class="done-row">
+            <label>
+              <input type="checkbox" data-done-key="javascript-core" />
+              Mark as done
+            </label>
+          </div>
+        </section>
+      </div>
+    </details>
+  
+
+    <details class="lesson-card" data-lesson-key="react-ui">
+      <summary class="lesson-card__summary">
+        <div>
+          <p class="lesson-card__eyebrow">react-ui</p>
+          <h2>useEffectEvent for stable React event logic without stale closures</h2>
+        </div>
+        <span class="lesson-card__toggle">Open</span>
+      </summary>
+
+      <div class="lesson-card__body">
+        
+    <section class="lesson-field">
+      <h4>Why this matters</h4>
+      <p>React UI bugs often come from effects that capture old values. Stable event logic reduces subtle rerender and subscription bugs.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>ELI5</h4>
+      <p>It lets you keep the latest behavior without constantly rebuilding the whole effect.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>When you&#39;d use it</h4>
+      <p>Use it when an effect needs stable setup and teardown, but the callback inside that effect still needs fresh props or state.</p>
+    </section>
+  
+
+        <section class="lesson-field lesson-field--code">
+          <div class="lesson-field__header">
+            <h4>Code example</h4>
+            <button class="copy-button" type="button" data-copy-code="react-ui">Copy</button>
+          </div>
+          <pre><code id="code-react-ui" class="language-jsx">import { useEffect, useEffectEvent } from &quot;react&quot;;
+
+function ChatRoom({ roomId, onConnected }) {
+  const handleConnected = useEffectEvent(() =&gt; {
+    onConnected(roomId);
+  });
+
+  useEffect(() =&gt; {
+    const connection = createConnection(roomId);
+    connection.on(&quot;connected&quot;, handleConnected);
+    connection.connect();
+    return () =&gt; connection.disconnect();
+  }, [roomId]);
+}</code></pre>
+        </section>
+
+        
+    <section class="lesson-field">
+      <h4>Common mistake</h4>
+      <p>Putting every changing value in the effect dependency list and accidentally reconnecting more often than intended.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>Modern best practice</h4>
+      <p>Keep the effect responsible for lifecycle setup and use a stable effect event for logic that must stay fresh.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>Industry signal</h4>
+      <p>This Week in React kept surfacing async React and framework guidance that depends on stable event logic: https://thisweekinreact.com/newsletter/273</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>Source links</h4>
+      <ul class="source-links">
+        
+              <li><a href="https://thisweekinreact.com/newsletter/273">https://thisweekinreact.com/newsletter/273</a></li>
+            
+      </ul>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>Connections</h4>
+      <p>This works well with memoized UI boundaries and data fetching code that should not resubscribe on every unrelated render.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>Practice task</h4>
+      <p>Refactor one effect that reconnects too often so the setup stays stable while the callback still reads fresh state.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>One-sentence takeaway</h4>
+      <p><code>useEffectEvent</code> helps separate effect lifecycle from live event logic.</p>
+    </section>
+  
+
+        <section class="lesson-field lesson-field--done">
+          <div class="done-row">
+            <label>
+              <input type="checkbox" data-done-key="react-ui" />
+              Mark as done
+            </label>
+          </div>
+        </section>
+      </div>
+    </details>
+  
+
+    <details class="lesson-card" data-lesson-key="async-data">
+      <summary class="lesson-card__summary">
+        <div>
+          <p class="lesson-card__eyebrow">async-data</p>
+          <h2>AbortSignal timeouts for fetch flows that fail fast instead of hanging</h2>
+        </div>
+        <span class="lesson-card__toggle">Open</span>
+      </summary>
+
+      <div class="lesson-card__body">
+        
+    <section class="lesson-field">
+      <h4>Why this matters</h4>
+      <p>Async UI feels broken when requests hang forever. Explicit timeouts make errors visible and recovery paths testable.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>ELI5</h4>
+      <p>It gives your request an alarm clock so it stops waiting forever.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>When you&#39;d use it</h4>
+      <p>Use this when frontend code calls APIs that may be slow, flaky, or cancelled by navigation.</p>
+    </section>
+  
+
+        <section class="lesson-field lesson-field--code">
+          <div class="lesson-field__header">
+            <h4>Code example</h4>
+            <button class="copy-button" type="button" data-copy-code="async-data">Copy</button>
+          </div>
+          <pre><code id="code-async-data" class="language-js">async function loadProfile() {
+  const signal = AbortSignal.timeout(5000);
+  const response = await fetch(&quot;/api/profile&quot;, { signal });
+  if (!response.ok) throw new Error(&quot;Profile load failed&quot;);
+  return response.json();
+}</code></pre>
+        </section>
+
+        
+    <section class="lesson-field">
+      <h4>Common mistake</h4>
+      <p>Adding timeout wrappers that reject promises but never actually cancel the underlying fetch.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>Modern best practice</h4>
+      <p>Use platform abort primitives directly and surface timeout-specific errors in the UI or telemetry.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>Industry signal</h4>
+      <p>web.dev&#39;s February platform roundup is a good reminder that modern fetch and cancellation primitives are now normal platform expectations: https://web.dev/blog/web-platform-02-2026?hl=en</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>Source links</h4>
+      <ul class="source-links">
+        
+              <li><a href="https://web.dev/blog/web-platform-02-2026?hl=en">https://web.dev/blog/web-platform-02-2026?hl=en</a></li>
+            
+              <li><a href="https://web.dev/blog/web-platform-01-2026?hl=en">https://web.dev/blog/web-platform-01-2026?hl=en</a></li>
+            
+      </ul>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>Connections</h4>
+      <p>This pairs with retry policy, optimistic UI rollback, and route-level loaders where cancellation should be normal.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>Practice task</h4>
+      <p>Wrap one existing fetch call with <code>AbortSignal.timeout</code>, log timeout failures separately, and verify the request is actually aborted.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>One-sentence takeaway</h4>
+      <p>Timeouts should cancel the real request, not just the promise you are awaiting.</p>
+    </section>
+  
+
+        <section class="lesson-field lesson-field--done">
+          <div class="done-row">
+            <label>
+              <input type="checkbox" data-done-key="async-data" />
+              Mark as done
+            </label>
+          </div>
+        </section>
+      </div>
+    </details>
+  
+
+    <details class="lesson-card" data-lesson-key="web-platform">
+      <summary class="lesson-card__summary">
+        <div>
+          <p class="lesson-card__eyebrow">web-platform</p>
+          <h2>CSS view transitions for route changes that stay in the platform</h2>
+        </div>
+        <span class="lesson-card__toggle">Open</span>
+      </summary>
+
+      <div class="lesson-card__body">
+        
+    <section class="lesson-field">
+      <h4>Why this matters</h4>
+      <p>UI polish often gets pushed into heavy animation libraries. Native transitions can improve continuity with less custom code.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>ELI5</h4>
+      <p>The browser helps animate one screen into the next instead of making you fake it all yourself.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>When you&#39;d use it</h4>
+      <p>Use this when route changes or state swaps need continuity but you want to stay close to browser primitives.</p>
+    </section>
+  
+
+        <section class="lesson-field lesson-field--code">
+          <div class="lesson-field__header">
+            <h4>Code example</h4>
+            <button class="copy-button" type="button" data-copy-code="web-platform">Copy</button>
+          </div>
+          <pre><code id="code-web-platform" class="language-js">async function navigate(nextUrl) {
+  if (!document.startViewTransition) {
+    window.location.href = nextUrl;
+    return;
+  }
+
+  document.startViewTransition(() =&gt; {
+    window.location.href = nextUrl;
+  });
+}</code></pre>
+        </section>
+
+        
+    <section class="lesson-field">
+      <h4>Common mistake</h4>
+      <p>Assuming transitions exist everywhere and skipping the no-support fallback.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>Modern best practice</h4>
+      <p>Feature-detect the API, keep the fallback path clean, and treat transitions as progressive enhancement.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>Industry signal</h4>
+      <p>MDN&#39;s view transitions guide shows the platform is mature enough for progressive enhancement in real UI flows: https://developer.mozilla.org/en-US/blog/view-transitions-beginner-guide/</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>Source links</h4>
+      <ul class="source-links">
+        
+              <li><a href="https://developer.mozilla.org/en-US/blog/view-transitions-beginner-guide/">https://developer.mozilla.org/en-US/blog/view-transitions-beginner-guide/</a></li>
+            
+      </ul>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>Connections</h4>
+      <p>This connects to navigation UX, skeleton states, and accessibility because the fallback path still needs to feel complete.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>Practice task</h4>
+      <p>Prototype a small route change with feature detection and confirm the no-support path still works without animation.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>One-sentence takeaway</h4>
+      <p>View transitions are most useful when they enhance routing without becoming a hard dependency.</p>
+    </section>
+  
+
+        <section class="lesson-field lesson-field--done">
+          <div class="done-row">
+            <label>
+              <input type="checkbox" data-done-key="web-platform" />
+              Mark as done
+            </label>
+          </div>
+        </section>
+      </div>
+    </details>
+  
+        </div>
+      </details>
+
+      
+    <details class="report-section report-section--collapsible">
+      <summary class="section-heading section-heading--summary">
+        <span>33</span>
+        <h2>Retrieved study signals</h2>
+      </summary>
+      <p class="section-note">Curated signals: 33. Raw collected items before duplicate collapse: 37.</p>
+      <div class="source-grid">
+        
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">React GitHub Releases</p>
+                  <span class="status-pill status-pill--ingested">Score 100</span>
+                </div>
+                <h3><a href="https://github.com/facebook/react/releases/tag/v19.2.4">19.2.4 (January 26th, 2026)</a></h3>
+                <p class="source-card__meta">Monday, January 26, 2026 at 1:29 PM EST</p>
+                <p><strong>Primary source:</strong> react_releases</p>
+                <p><strong>Merged coverage:</strong> 1 item(s)</p>
+                <p>## React Server Components - Add more DoS mitigations to Server Actions, and harden Server Components ([#35632](https://github.com/facebook/react/pull/35632) by @gnoff, @lubieowoce, @sebmarkbage, @unstubbable)</p>
+                <details>
+                  <summary>Why this signal was kept</summary>
+                  <ul><li>official source</li><li>high-trust source</li><li>release or changelog signal</li><li>concrete API or platform change</li><li>matches foundational backlog topics</li><li>has enough detail to teach from</li><li>collapsed duplicate coverage</li></ul>
+                </details>
+                <details>
+                  <summary>Retrieved links</summary>
+                  <ul class="source-links">
+                    <li><a href="https://github.com/facebook/react/releases/tag/v19.2.4">https://github.com/facebook/react/releases/tag/v19.2.4</a></li><li><a href="https://github.com/facebook/react/releases/tag/v19.1.5">https://github.com/facebook/react/releases/tag/v19.1.5</a></li><li><a href="https://github.com/facebook/react/releases/tag/v19.0.4">https://github.com/facebook/react/releases/tag/v19.0.4</a></li>
+                  </ul>
+                </details>
+              </article>
+            
+
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">React GitHub Releases</p>
+                  <span class="status-pill status-pill--ingested">Score 100</span>
+                </div>
+                <h3><a href="https://github.com/facebook/react/releases/tag/v19.0.3">19.0.3 (December 11th, 2025)</a></h3>
+                <p class="source-card__meta">Thursday, December 11, 2025 at 7:12 PM EST</p>
+                <p><strong>Primary source:</strong> react_releases</p>
+                <p><strong>Merged coverage:</strong> 1 item(s)</p>
+                <p>## React Server Components - Add extra loop protection to React Server Functions (@sebmarkbage [#35351](https://github.com/facebook/react/pull/35351))</p>
+                <details>
+                  <summary>Why this signal was kept</summary>
+                  <ul><li>official source</li><li>high-trust source</li><li>release or changelog signal</li><li>concrete API or platform change</li><li>matches foundational backlog topics</li><li>has enough detail to teach from</li><li>collapsed duplicate coverage</li></ul>
+                </details>
+                <details>
+                  <summary>Retrieved links</summary>
+                  <ul class="source-links">
+                    <li><a href="https://github.com/facebook/react/releases/tag/v19.0.3">https://github.com/facebook/react/releases/tag/v19.0.3</a></li><li><a href="https://github.com/facebook/react/releases/tag/v19.1.4">https://github.com/facebook/react/releases/tag/v19.1.4</a></li>
+                  </ul>
+                </details>
+              </article>
+            
+
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">web.dev</p>
+                  <span class="status-pill status-pill--ingested">Score 94</span>
+                </div>
+                <h3><a href="https://web.dev/blog/web-platform-02-2026?hl=en">New to the web platform in February</a></h3>
+                <p class="source-card__meta">Thursday, February 26, 2026 at 3:00 AM EST</p>
+                <p><strong>Primary source:</strong> web_dev</p>
+                <p><strong>Merged coverage:</strong> 1 item(s)</p>
+                <p>Discover some of the interesting features that have landed in stable and beta web browsers during February 2026.</p>
+                <details>
+                  <summary>Why this signal was kept</summary>
+                  <ul><li>official source</li><li>high-trust source</li><li>docs or platform post</li><li>concrete API or platform change</li><li>matches foundational backlog topics</li><li>has enough detail to teach from</li><li>collapsed duplicate coverage</li></ul>
+                </details>
+                <details>
+                  <summary>Retrieved links</summary>
+                  <ul class="source-links">
+                    <li><a href="https://web.dev/blog/web-platform-02-2026?hl=en">https://web.dev/blog/web-platform-02-2026?hl=en</a></li><li><a href="https://web.dev/blog/web-platform-01-2026?hl=en">https://web.dev/blog/web-platform-01-2026?hl=en</a></li>
+                  </ul>
+                </details>
+              </article>
+            
+
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">MDN Blog</p>
+                  <span class="status-pill status-pill--ingested">Score 90</span>
+                </div>
+                <h3><a href="https://developer.mozilla.org/en-US/blog/view-transitions-beginner-guide/">A beginner-friendly guide to view transitions in CSS</a></h3>
+                <p class="source-card__meta">Wednesday, October 8, 2025 at 8:00 PM EDT</p>
+                <p><strong>Primary source:</strong> mdn_blog</p>
+                <p><strong>Merged coverage:</strong> 1 item(s)</p>
+                <p>Learn how to bring smooth, animated navigation to multi-page apps with view transitions. With just one line of CSS, you can enable seamless transitions between pages.</p>
+                <details>
+                  <summary>Why this signal was kept</summary>
+                  <ul><li>official source</li><li>high-trust source</li><li>docs or platform post</li><li>concrete API or platform change</li><li>matches foundational backlog topics</li><li>has enough detail to teach from</li></ul>
+                </details>
+                <details>
+                  <summary>Retrieved links</summary>
+                  <ul class="source-links">
+                    <li><a href="https://developer.mozilla.org/en-US/blog/view-transitions-beginner-guide/">https://developer.mozilla.org/en-US/blog/view-transitions-beginner-guide/</a></li>
+                  </ul>
+                </details>
+              </article>
+            
+
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">React Blog</p>
+                  <span class="status-pill status-pill--ingested">Score 86</span>
+                </div>
+                <h3><a href="https://react.dev/blog/2026/02/24/the-react-foundation">React Blog</a></h3>
+                <p class="source-card__meta">No publish date</p>
+                <p><strong>Primary source:</strong> react_blog</p>
+                <p><strong>Merged coverage:</strong> 1 item(s)</p>
+                <p>This blog is the official source for the updates from the React team. Anything important, including release notes or deprecation notices, will be posted here first. You can also follow the @react.dev account on Bluesky, or @reactjs account on Twitter, but you won’t miss anything…</p>
+                <details>
+                  <summary>Why this signal was kept</summary>
+                  <ul><li>official source</li><li>high-trust source</li><li>docs or platform post</li><li>concrete API or platform change</li><li>matches foundational backlog topics</li><li>has enough detail to teach from</li></ul>
+                </details>
+                <details>
+                  <summary>Retrieved links</summary>
+                  <ul class="source-links">
+                    <li><a href="https://react.dev/blog/2026/02/24/the-react-foundation">https://react.dev/blog/2026/02/24/the-react-foundation</a></li>
+                  </ul>
+                </details>
+              </article>
+            
+
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">Chrome for Developers</p>
+                  <span class="status-pill status-pill--ingested">Score 82</span>
+                </div>
+                <h3><a href="https://developer.chrome.com/blog/chrome-147-beta?hl=en">Chrome 147 beta</a></h3>
+                <p class="source-card__meta">Wednesday, March 11, 2026 at 3:00 AM EDT</p>
+                <p><strong>Primary source:</strong> chrome_for_developers</p>
+                <p><strong>Merged coverage:</strong> 1 item(s)</p>
+                <p>Get a preview of the next Chrome release with this post detailing the features in the current beta.</p>
+                <details>
+                  <summary>Why this signal was kept</summary>
+                  <ul><li>official source</li><li>high-trust source</li><li>docs or platform post</li><li>concrete API or platform change</li><li>matches foundational backlog topics</li><li>has enough detail to teach from</li></ul>
+                </details>
+                <details>
+                  <summary>Retrieved links</summary>
+                  <ul class="source-links">
+                    <li><a href="https://developer.chrome.com/blog/chrome-147-beta?hl=en">https://developer.chrome.com/blog/chrome-147-beta?hl=en</a></li>
+                  </ul>
+                </details>
+              </article>
+            
+
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">Chrome for Developers</p>
+                  <span class="status-pill status-pill--ingested">Score 78</span>
+                </div>
+                <h3><a href="https://developer.chrome.com/blog/new-in-chrome-146?hl=en">New in Chrome 146</a></h3>
+                <p class="source-card__meta">Tuesday, March 10, 2026 at 3:00 AM EDT</p>
+                <p><strong>Primary source:</strong> chrome_for_developers</p>
+                <p><strong>Merged coverage:</strong> 1 item(s)</p>
+                <p>Scroll-triggered animations, Scoped custom element registries, Sanitizer API, and more.</p>
+                <details>
+                  <summary>Why this signal was kept</summary>
+                  <ul><li>official source</li><li>high-trust source</li><li>docs or platform post</li><li>concrete API or platform change</li><li>matches foundational backlog topics</li></ul>
+                </details>
+                <details>
+                  <summary>Retrieved links</summary>
+                  <ul class="source-links">
+                    <li><a href="https://developer.chrome.com/blog/new-in-chrome-146?hl=en">https://developer.chrome.com/blog/new-in-chrome-146?hl=en</a></li>
+                  </ul>
+                </details>
+              </article>
+            
+
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">web.dev</p>
+                  <span class="status-pill status-pill--ingested">Score 78</span>
+                </div>
+                <h3><a href="https://web.dev/blog/baseline-navigation-api?hl=en">Navigation API - a better way to navigate, is now Baseline Newly Available</a></h3>
+                <p class="source-card__meta">Tuesday, February 17, 2026 at 3:00 AM EST</p>
+                <p><strong>Primary source:</strong> web_dev</p>
+                <p><strong>Merged coverage:</strong> 1 item(s)</p>
+                <p>The Navigation API is now Baseline Newly available, providing a better way to handle navigation in single-page applications.</p>
+                <details>
+                  <summary>Why this signal was kept</summary>
+                  <ul><li>official source</li><li>high-trust source</li><li>docs or platform post</li><li>concrete API or platform change</li><li>has enough detail to teach from</li></ul>
+                </details>
+                <details>
+                  <summary>Retrieved links</summary>
+                  <ul class="source-links">
+                    <li><a href="https://web.dev/blog/baseline-navigation-api?hl=en">https://web.dev/blog/baseline-navigation-api?hl=en</a></li>
+                  </ul>
+                </details>
+              </article>
+            
+
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">MDN Blog</p>
+                  <span class="status-pill status-pill--ingested">Score 76</span>
+                </div>
+                <h3><a href="https://developer.mozilla.org/en-US/blog/color-models-humans-devices/">Image formats: Color models for humans and devices</a></h3>
+                <p class="source-card__meta">Monday, May 5, 2025 at 8:00 PM EDT</p>
+                <p><strong>Primary source:</strong> mdn_blog</p>
+                <p><strong>Merged coverage:</strong> 1 item(s)</p>
+                <p>Images help bring more color and life to the web. This post describes how images are represented by humans and on different devices, with details about color spaces and vision theory.</p>
+                <details>
+                  <summary>Why this signal was kept</summary>
+                  <ul><li>official source</li><li>high-trust source</li><li>docs or platform post</li><li>matches foundational backlog topics</li><li>has enough detail to teach from</li></ul>
+                </details>
+                <details>
+                  <summary>Retrieved links</summary>
+                  <ul class="source-links">
+                    <li><a href="https://developer.mozilla.org/en-US/blog/color-models-humans-devices/">https://developer.mozilla.org/en-US/blog/color-models-humans-devices/</a></li>
+                  </ul>
+                </details>
+              </article>
+            
+
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">web.dev</p>
+                  <span class="status-pill status-pill--ingested">Score 74</span>
+                </div>
+                <h3><a href="https://web.dev/blog/baseline-digest-jan-2026?hl=en">January 2026 Baseline monthly digest</a></h3>
+                <p class="source-card__meta">Monday, March 2, 2026 at 3:00 AM EST</p>
+                <p><strong>Primary source:</strong> web_dev</p>
+                <p><strong>Merged coverage:</strong> 1 item(s)</p>
+                <p>Read about various happenings with Baseline during January 2026</p>
+                <details>
+                  <summary>Why this signal was kept</summary>
+                  <ul><li>official source</li><li>high-trust source</li><li>docs or platform post</li><li>concrete API or platform change</li></ul>
+                </details>
+                <details>
+                  <summary>Retrieved links</summary>
+                  <ul class="source-links">
+                    <li><a href="https://web.dev/blog/baseline-digest-jan-2026?hl=en">https://web.dev/blog/baseline-digest-jan-2026?hl=en</a></li>
+                  </ul>
+                </details>
+              </article>
+            
+
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">MDN Blog</p>
+                  <span class="status-pill status-pill--ingested">Score 72</span>
+                </div>
+                <h3><a href="https://developer.mozilla.org/en-US/blog/image-formats-pixels-graphics/">Image formats: Pixel data from encoders to decoders</a></h3>
+                <p class="source-card__meta">Sunday, August 3, 2025 at 8:00 PM EDT</p>
+                <p><strong>Primary source:</strong> mdn_blog</p>
+                <p><strong>Merged coverage:</strong> 1 item(s)</p>
+                <p>From individual pixels to fully decoded images on your screen, raw pixel data gets transformed, compressed, and efficiently delivered. Learn about the techniques and optimizations that shrink image information without any perceivable loss in quality.</p>
+                <details>
+                  <summary>Why this signal was kept</summary>
+                  <ul><li>official source</li><li>high-trust source</li><li>docs or platform post</li><li>matches foundational backlog topics</li><li>has enough detail to teach from</li></ul>
+                </details>
+                <details>
+                  <summary>Retrieved links</summary>
+                  <ul class="source-links">
+                    <li><a href="https://developer.mozilla.org/en-US/blog/image-formats-pixels-graphics/">https://developer.mozilla.org/en-US/blog/image-formats-pixels-graphics/</a></li>
+                  </ul>
+                </details>
+              </article>
+            
+
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">Chrome for Developers</p>
+                  <span class="status-pill status-pill--ingested">Score 68</span>
+                </div>
+                <h3><a href="https://developer.chrome.com/blog/webmcp-mcp-usage?hl=en">When to use WebMCP and MCP</a></h3>
+                <p class="source-card__meta">Wednesday, March 11, 2026 at 3:00 AM EDT</p>
+                <p><strong>Primary source:</strong> chrome_for_developers</p>
+                <p><strong>Merged coverage:</strong> 1 item(s)</p>
+                <p>Learn the different purposes of WebMCP and MCP, and how to use them together for agentic experiences.</p>
+                <details>
+                  <summary>Why this signal was kept</summary>
+                  <ul><li>official source</li><li>high-trust source</li><li>docs or platform post</li><li>matches foundational backlog topics</li><li>has enough detail to teach from</li></ul>
+                </details>
+                <details>
+                  <summary>Retrieved links</summary>
+                  <ul class="source-links">
+                    <li><a href="https://developer.chrome.com/blog/webmcp-mcp-usage?hl=en">https://developer.chrome.com/blog/webmcp-mcp-usage?hl=en</a></li>
+                  </ul>
+                </details>
+              </article>
+            
+
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">MDN Blog</p>
+                  <span class="status-pill status-pill--ingested">Score 68</span>
+                </div>
+                <h3><a href="https://developer.mozilla.org/en-US/blog/image-formats-codecs-compression-tools/">Image formats: Codecs and compression tools</a></h3>
+                <p class="source-card__meta">Tuesday, November 4, 2025 at 7:00 PM EST</p>
+                <p><strong>Primary source:</strong> mdn_blog</p>
+                <p><strong>Merged coverage:</strong> 1 item(s)</p>
+                <p>Image compression involves countless trade-offs between quality, size, and speed. In this final part of the series, we experiment with codecs, metrics, and tools to find practical ways to balance efficiency and visual fidelity.</p>
+                <details>
+                  <summary>Why this signal was kept</summary>
+                  <ul><li>official source</li><li>high-trust source</li><li>docs or platform post</li><li>matches foundational backlog topics</li><li>has enough detail to teach from</li></ul>
+                </details>
+                <details>
+                  <summary>Retrieved links</summary>
+                  <ul class="source-links">
+                    <li><a href="https://developer.mozilla.org/en-US/blog/image-formats-codecs-compression-tools/">https://developer.mozilla.org/en-US/blog/image-formats-codecs-compression-tools/</a></li>
+                  </ul>
+                </details>
+              </article>
+            
+
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">MDN Blog</p>
+                  <span class="status-pill status-pill--ingested">Score 68</span>
+                </div>
+                <h3><a href="https://developer.mozilla.org/en-US/blog/mdn-turns-20/">Celebrating 20 years of MDN</a></h3>
+                <p class="source-card__meta">Tuesday, July 22, 2025 at 8:00 PM EDT</p>
+                <p><strong>Primary source:</strong> mdn_blog</p>
+                <p><strong>Merged coverage:</strong> 1 item(s)</p>
+                <p>MDN turns 20! Let&#39;s look at how we started, how MDN became the most trusted resource for web developers, the impact it&#39;s had on the open web, and yes, there&#39;s cake, too.</p>
+                <details>
+                  <summary>Why this signal was kept</summary>
+                  <ul><li>official source</li><li>high-trust source</li><li>docs or platform post</li><li>matches foundational backlog topics</li><li>has enough detail to teach from</li></ul>
+                </details>
+                <details>
+                  <summary>Retrieved links</summary>
+                  <ul class="source-links">
+                    <li><a href="https://developer.mozilla.org/en-US/blog/mdn-turns-20/">https://developer.mozilla.org/en-US/blog/mdn-turns-20/</a></li>
+                  </ul>
+                </details>
+              </article>
+            
+
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">Chrome for Developers</p>
+                  <span class="status-pill status-pill--ingested">Score 64</span>
+                </div>
+                <h3><a href="https://developer.chrome.com/blog/automatic-picture-in-picture-initiated-by-the-browser?hl=en">Enter video Picture-in-Picture automatically on more sites</a></h3>
+                <p class="source-card__meta">Wednesday, March 18, 2026 at 3:00 AM EDT</p>
+                <p><strong>Primary source:</strong> chrome_for_developers</p>
+                <p><strong>Merged coverage:</strong> 1 item(s)</p>
+                <p>Chrome automatically opens a video PiP window for sites that have not registered a media session action handler.</p>
+                <details>
+                  <summary>Why this signal was kept</summary>
+                  <ul><li>official source</li><li>high-trust source</li><li>docs or platform post</li><li>has enough detail to teach from</li></ul>
+                </details>
+                <details>
+                  <summary>Retrieved links</summary>
+                  <ul class="source-links">
+                    <li><a href="https://developer.chrome.com/blog/automatic-picture-in-picture-initiated-by-the-browser?hl=en">https://developer.chrome.com/blog/automatic-picture-in-picture-initiated-by-the-browser?hl=en</a></li>
+                  </ul>
+                </details>
+              </article>
+            
+
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">Chrome for Developers</p>
+                  <span class="status-pill status-pill--ingested">Score 64</span>
+                </div>
+                <h3><a href="https://developer.chrome.com/blog/new-in-devtools-146?hl=en">What&#39;s new in DevTools (Chrome 146)</a></h3>
+                <p class="source-card__meta">Tuesday, March 10, 2026 at 3:00 AM EDT</p>
+                <p><strong>Primary source:</strong> chrome_for_developers</p>
+                <p><strong>Merged coverage:</strong> 1 item(s)</p>
+                <p>Adopted Style Sheets, Console history, and DevTools MCP with --slim mode, memory snapshots, and new A11y/LCP skills.</p>
+                <details>
+                  <summary>Why this signal was kept</summary>
+                  <ul><li>official source</li><li>high-trust source</li><li>docs or platform post</li><li>has enough detail to teach from</li></ul>
+                </details>
+                <details>
+                  <summary>Retrieved links</summary>
+                  <ul class="source-links">
+                    <li><a href="https://developer.chrome.com/blog/new-in-devtools-146?hl=en">https://developer.chrome.com/blog/new-in-devtools-146?hl=en</a></li>
+                  </ul>
+                </details>
+              </article>
+            
+
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">Chrome for Developers</p>
+                  <span class="status-pill status-pill--ingested">Score 64</span>
+                </div>
+                <h3><a href="https://developer.chrome.com/blog/scoped-registries?hl=en">Make custom elements behave with scoped registries</a></h3>
+                <p class="source-card__meta">Monday, March 9, 2026 at 3:00 AM EDT</p>
+                <p><strong>Primary source:</strong> chrome_for_developers</p>
+                <p><strong>Merged coverage:</strong> 1 item(s)</p>
+                <p>You can now encapsulate custom elements.</p>
+                <details>
+                  <summary>Why this signal was kept</summary>
+                  <ul><li>official source</li><li>high-trust source</li><li>docs or platform post</li><li>matches foundational backlog topics</li></ul>
+                </details>
+                <details>
+                  <summary>Retrieved links</summary>
+                  <ul class="source-links">
+                    <li><a href="https://developer.chrome.com/blog/scoped-registries?hl=en">https://developer.chrome.com/blog/scoped-registries?hl=en</a></li>
+                  </ul>
+                </details>
+              </article>
+            
+
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">web.dev</p>
+                  <span class="status-pill status-pill--ingested">Score 64</span>
+                </div>
+                <h3><a href="https://web.dev/blog/interop-2026?hl=en">Interop 2026: Continuing to improve the web for developers</a></h3>
+                <p class="source-card__meta">Thursday, February 12, 2026 at 3:00 AM EST</p>
+                <p><strong>Primary source:</strong> web_dev</p>
+                <p><strong>Merged coverage:</strong> 1 item(s)</p>
+                <p>Learn about the features included in Interop 2026.</p>
+                <details>
+                  <summary>Why this signal was kept</summary>
+                  <ul><li>official source</li><li>high-trust source</li><li>docs or platform post</li><li>matches foundational backlog topics</li></ul>
+                </details>
+                <details>
+                  <summary>Retrieved links</summary>
+                  <ul class="source-links">
+                    <li><a href="https://web.dev/blog/interop-2026?hl=en">https://web.dev/blog/interop-2026?hl=en</a></li>
+                  </ul>
+                </details>
+              </article>
+            
+
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">web.dev</p>
+                  <span class="status-pill status-pill--ingested">Score 64</span>
+                </div>
+                <h3><a href="https://web.dev/blog/learn-ai-launch?hl=en">Start our latest course, Learn AI!</a></h3>
+                <p class="source-card__meta">Thursday, February 5, 2026 at 3:00 AM EST</p>
+                <p><strong>Primary source:</strong> web_dev</p>
+                <p><strong>Merged coverage:</strong> 1 item(s)</p>
+                <p>Learn how to build a responsible AI system for your website or web application.</p>
+                <details>
+                  <summary>Why this signal was kept</summary>
+                  <ul><li>official source</li><li>high-trust source</li><li>docs or platform post</li><li>matches foundational backlog topics</li></ul>
+                </details>
+                <details>
+                  <summary>Retrieved links</summary>
+                  <ul class="source-links">
+                    <li><a href="https://web.dev/blog/learn-ai-launch?hl=en">https://web.dev/blog/learn-ai-launch?hl=en</a></li>
+                  </ul>
+                </details>
+              </article>
+            
+
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">MDN Blog</p>
+                  <span class="status-pill status-pill--ingested">Score 64</span>
+                </div>
+                <h3><a href="https://developer.mozilla.org/en-US/blog/launching-new-front-end/">Launching MDN&#39;s new front end</a></h3>
+                <p class="source-card__meta">Monday, August 18, 2025 at 8:00 PM EDT</p>
+                <p><strong>Primary source:</strong> mdn_blog</p>
+                <p><strong>Merged coverage:</strong> 1 item(s)</p>
+                <p>MDN is getting a facelift 🎉. Discover what&#39;s changed, what&#39;s improved, and how navigating the site just got smoother.</p>
+                <details>
+                  <summary>Why this signal was kept</summary>
+                  <ul><li>official source</li><li>high-trust source</li><li>docs or platform post</li><li>has enough detail to teach from</li></ul>
+                </details>
+                <details>
+                  <summary>Retrieved links</summary>
+                  <ul class="source-links">
+                    <li><a href="https://developer.mozilla.org/en-US/blog/launching-new-front-end/">https://developer.mozilla.org/en-US/blog/launching-new-front-end/</a></li>
+                  </ul>
+                </details>
+              </article>
+            
+
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">Frontend Focus</p>
+                  <span class="status-pill status-pill--ingested">Score 54</span>
+                </div>
+                <h3><a href="https://frontendfoc.us/issues/734">The Great CSS Expansion: Replacing JS with native features</a></h3>
+                <p class="source-card__meta">Tuesday, March 24, 2026 at 8:00 PM EDT</p>
+                <p><strong>Primary source:</strong> frontend_focus</p>
+                <p><strong>Merged coverage:</strong> 1 item(s)</p>
+                <p>🚀 Frontend Focus #​734 — March 25, 2026 | Read on the web The Great CSS Expansion — A well-organized walkthrough of how modern CSS can replace many of the features we once relied on JavaScript for, along with what CSS is still yet to solve. A solid look at the native features w…</p>
+                <details>
+                  <summary>Why this signal was kept</summary>
+                  <ul><li>newsletter signal</li><li>high-trust source</li><li>concrete API or platform change</li><li>matches foundational backlog topics</li><li>has enough detail to teach from</li></ul>
+                </details>
+                <details>
+                  <summary>Retrieved links</summary>
+                  <ul class="source-links">
+                    <li><a href="https://frontendfoc.us/issues/734">https://frontendfoc.us/issues/734</a></li>
+                  </ul>
+                </details>
+              </article>
+            
+
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">JavaScript Weekly</p>
+                  <span class="status-pill status-pill--ingested">Score 54</span>
+                </div>
+                <h3><a href="https://javascriptweekly.com/issues/776">TypeScript 6.0 RC and Solid 2.0 beta arrive</a></h3>
+                <p class="source-card__meta">Monday, March 9, 2026 at 8:00 PM EDT</p>
+                <p><strong>Primary source:</strong> javascript_weekly</p>
+                <p><strong>Merged coverage:</strong> 1 item(s)</p>
+                <p>#​776 — March 10, 2026 Read on the Web JavaScript Weekly Solid v2.0.0 Beta: The is Over — After a long experimental phase, Solid 2.0’s first beta lands with first-class async support where computations can return Promises or async iterables, and the reactive graph suspends and r…</p>
+                <details>
+                  <summary>Why this signal was kept</summary>
+                  <ul><li>newsletter signal</li><li>high-trust source</li><li>concrete API or platform change</li><li>matches foundational backlog topics</li><li>has enough detail to teach from</li></ul>
+                </details>
+                <details>
+                  <summary>Retrieved links</summary>
+                  <ul class="source-links">
+                    <li><a href="https://javascriptweekly.com/issues/776">https://javascriptweekly.com/issues/776</a></li>
+                  </ul>
+                </details>
+              </article>
+            
+
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">This Week In React</p>
+                  <span class="status-pill status-pill--ingested">Score 52</span>
+                </div>
+                <h3><a href="https://thisweekinreact.com/newsletter/273">This Week In React #273: ⚛️ RedwoodSDK, Next.js, TanStack, RSC, Async React, SSR, Base UI, AI | 📱 Expo UI, Ease, Expo APIs, Keyboard, Flow, DnD, AI | 🔀 TC39, Temporal, Vite, Vite+, Vitest, Oxlint, Node.js, Bun</a></h3>
+                <p class="source-card__meta">Tuesday, March 17, 2026 at 8:00 PM EDT</p>
+                <p><strong>Primary source:</strong> this_week_in_react</p>
+                <p><strong>Merged coverage:</strong> 1 item(s)</p>
+                <p>Hi everyone, Seb and Jan here 👋!</p>
+                <details>
+                  <summary>Why this signal was kept</summary>
+                  <ul><li>newsletter signal</li><li>high-trust source</li><li>concrete API or platform change</li><li>matches foundational backlog topics</li></ul>
+                </details>
+                <details>
+                  <summary>Retrieved links</summary>
+                  <ul class="source-links">
+                    <li><a href="https://thisweekinreact.com/newsletter/273">https://thisweekinreact.com/newsletter/273</a></li>
+                  </ul>
+                </details>
+              </article>
+            
+
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">JavaScript Weekly</p>
+                  <span class="status-pill status-pill--ingested">Score 50</span>
+                </div>
+                <h3><a href="https://javascriptweekly.com/issues/778">TypeScript 6.0, Next.js 16.2, and a new Node.js runtime</a></h3>
+                <p class="source-card__meta">Monday, March 23, 2026 at 8:00 PM EDT</p>
+                <p><strong>Primary source:</strong> javascript_weekly</p>
+                <p><strong>Merged coverage:</strong> 1 item(s)</p>
+                <p>#​778 — March 24, 2026 Read on the Web JavaScript Weekly Announcing TypeScript 6.0 — Over six months in the making, TypeScript 6.0 is designed to bridge the gap between its self-hosted compiler and the (almost ready) Go-powered native compiler of TypeScript 7.0 . There are new f…</p>
+                <details>
+                  <summary>Why this signal was kept</summary>
+                  <ul><li>newsletter signal</li><li>high-trust source</li><li>concrete API or platform change</li><li>matches foundational backlog topics</li><li>has enough detail to teach from</li></ul>
+                </details>
+                <details>
+                  <summary>Retrieved links</summary>
+                  <ul class="source-links">
+                    <li><a href="https://javascriptweekly.com/issues/778">https://javascriptweekly.com/issues/778</a></li>
+                  </ul>
+                </details>
+              </article>
+            
+
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">Frontend Focus</p>
+                  <span class="status-pill status-pill--ingested">Score 50</span>
+                </div>
+                <h3><a href="https://frontendfoc.us/issues/733">A new tool to improve load performance</a></h3>
+                <p class="source-card__meta">Tuesday, March 17, 2026 at 8:00 PM EDT</p>
+                <p><strong>Primary source:</strong> frontend_focus</p>
+                <p><strong>Merged coverage:</strong> 1 item(s)</p>
+                <p>🚀 Frontend Focus #​733 — March 18, 2026 | Read on the web JPEG Compression — A highly technical breakdown that looks at the underlying mechanics of JPEG compression and file size reduction and how the techniques behind it all lean on the bias of human vision and perception. Sop…</p>
+                <details>
+                  <summary>Why this signal was kept</summary>
+                  <ul><li>newsletter signal</li><li>high-trust source</li><li>concrete API or platform change</li><li>matches foundational backlog topics</li><li>has enough detail to teach from</li></ul>
+                </details>
+                <details>
+                  <summary>Retrieved links</summary>
+                  <ul class="source-links">
+                    <li><a href="https://frontendfoc.us/issues/733">https://frontendfoc.us/issues/733</a></li>
+                  </ul>
+                </details>
+              </article>
+            
+
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">Frontend Focus</p>
+                  <span class="status-pill status-pill--ingested">Score 50</span>
+                </div>
+                <h3><a href="https://frontendfoc.us/issues/732">11ty goes Awesome, but not everyone is feeling the awe...</a></h3>
+                <p class="source-card__meta">Tuesday, March 10, 2026 at 8:00 PM EDT</p>
+                <p><strong>Primary source:</strong> frontend_focus</p>
+                <p><strong>Merged coverage:</strong> 1 item(s)</p>
+                <p>🚀 Frontend Focus #​732 — March 11, 2026 | Read on the web Using CSS Animations as State Machines — Patrick, of Microsoft’s Edge team, was inspired by the new focusgroup feature to come up with a way to style an element depending on whether it had ever been focused before using…</p>
+                <details>
+                  <summary>Why this signal was kept</summary>
+                  <ul><li>newsletter signal</li><li>high-trust source</li><li>concrete API or platform change</li><li>matches foundational backlog topics</li><li>has enough detail to teach from</li></ul>
+                </details>
+                <details>
+                  <summary>Retrieved links</summary>
+                  <ul class="source-links">
+                    <li><a href="https://frontendfoc.us/issues/732">https://frontendfoc.us/issues/732</a></li>
+                  </ul>
+                </details>
+              </article>
+            
+
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">This Week In React</p>
+                  <span class="status-pill status-pill--ingested">Score 50</span>
+                </div>
+                <h3><a href="https://thisweekinreact.com/newsletter/270">This Week In React #270: Next.js, React Router, TanStack, Ink, Async, AI | Hermes, React Navigation, CSS Grid, Maestro, QuickPush, Screens, Expo Skills, Async Storage | Node, Oxfmt, TypeScript, Border Shape, Sprites</a></h3>
+                <p class="source-card__meta">Tuesday, February 24, 2026 at 7:00 PM EST</p>
+                <p><strong>Primary source:</strong> this_week_in_react</p>
+                <p><strong>Merged coverage:</strong> 1 item(s)</p>
+                <p>Hello everyone, Krzysztof and Kacper from Software Mansion here 👋</p>
+                <details>
+                  <summary>Why this signal was kept</summary>
+                  <ul><li>newsletter signal</li><li>high-trust source</li><li>concrete API or platform change</li><li>matches foundational backlog topics</li></ul>
+                </details>
+                <details>
+                  <summary>Retrieved links</summary>
+                  <ul class="source-links">
+                    <li><a href="https://thisweekinreact.com/newsletter/270">https://thisweekinreact.com/newsletter/270</a></li>
+                  </ul>
+                </details>
+              </article>
+            
+
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">JavaScript Weekly</p>
+                  <span class="status-pill status-pill--ingested">Score 46</span>
+                </div>
+                <h3><a href="https://javascriptweekly.com/issues/775">External import maps, a big Bun release, and Node.js schedule changes</a></h3>
+                <p class="source-card__meta">Monday, March 2, 2026 at 7:00 PM EST</p>
+                <p><strong>Primary source:</strong> javascript_weekly</p>
+                <p><strong>Merged coverage:</strong> 1 item(s)</p>
+                <p>#​775 — March 3, 2026 Read on the Web JavaScript Weekly Bun v1.3.10 Released: A Surprisingly Big Update — Bun’s REPL has been completely rewritten with many improvements (both practical and cosmetic), there&#39;s a --compile --target=browser option for building self-contained HTML f…</p>
+                <details>
+                  <summary>Why this signal was kept</summary>
+                  <ul><li>newsletter signal</li><li>high-trust source</li><li>concrete API or platform change</li><li>matches foundational backlog topics</li><li>has enough detail to teach from</li></ul>
+                </details>
+                <details>
+                  <summary>Retrieved links</summary>
+                  <ul class="source-links">
+                    <li><a href="https://javascriptweekly.com/issues/775">https://javascriptweekly.com/issues/775</a></li>
+                  </ul>
+                </details>
+              </article>
+            
+
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">This Week In React</p>
+                  <span class="status-pill status-pill--ingested">Score 42</span>
+                </div>
+                <h3><a href="https://thisweekinreact.com/newsletter/274">This Week In React #274: ⚛️ Next.js, React Router, Storybook, HeroUI, Remotion, Lucide, useEffect | 📱 Reanimated, Worklets, Nitro Fetch, Navigation, Rozenite, MMKV, Windows, Swift | 🔀 TypeScript, Signals, Zero, Valibot</a></h3>
+                <p class="source-card__meta">Tuesday, March 24, 2026 at 8:00 PM EDT</p>
+                <p><strong>Primary source:</strong> this_week_in_react</p>
+                <p><strong>Merged coverage:</strong> 1 item(s)</p>
+                <p>Hi everyone, Seb here 👋\!</p>
+                <details>
+                  <summary>Why this signal was kept</summary>
+                  <ul><li>newsletter signal</li><li>high-trust source</li><li>concrete API or platform change</li><li>matches foundational backlog topics</li></ul>
+                </details>
+                <details>
+                  <summary>Retrieved links</summary>
+                  <ul class="source-links">
+                    <li><a href="https://thisweekinreact.com/newsletter/274">https://thisweekinreact.com/newsletter/274</a></li>
+                  </ul>
+                </details>
+              </article>
+            
+
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">This Week In React</p>
+                  <span class="status-pill status-pill--ingested">Score 42</span>
+                </div>
+                <h3><a href="https://thisweekinreact.com/newsletter/272">This Week In React #272: Astro, Compiler, Next.js, shadcn, Aria, Helmet, Preact | Navigation, Expo Agent, Observe, Widgets, Activity, Evals, MMKV, Hermes | Node.js, Source Maps, TanStack Intent, TypeGPU, TypeScript</a></h3>
+                <p class="source-card__meta">Tuesday, March 10, 2026 at 8:00 PM EDT</p>
+                <p><strong>Primary source:</strong> this_week_in_react</p>
+                <p><strong>Merged coverage:</strong> 1 item(s)</p>
+                <p>Hi everyone\! Filip and Tymek from Software Mansion here\! 👋</p>
+                <details>
+                  <summary>Why this signal was kept</summary>
+                  <ul><li>newsletter signal</li><li>high-trust source</li><li>concrete API or platform change</li><li>matches foundational backlog topics</li></ul>
+                </details>
+                <details>
+                  <summary>Retrieved links</summary>
+                  <ul class="source-links">
+                    <li><a href="https://thisweekinreact.com/newsletter/272">https://thisweekinreact.com/newsletter/272</a></li>
+                  </ul>
+                </details>
+              </article>
+            
+
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">JavaScript Weekly</p>
+                  <span class="status-pill status-pill--ingested">Score 32</span>
+                </div>
+                <h3><a href="https://javascriptweekly.com/issues/777">It’s about time: Temporal advances, Vite accelerates</a></h3>
+                <p class="source-card__meta">Monday, March 16, 2026 at 8:00 PM EDT</p>
+                <p><strong>Primary source:</strong> javascript_weekly</p>
+                <p><strong>Merged coverage:</strong> 1 item(s)</p>
+                <p>#​777 — March 17, 2026 Read on the Web JavaScript Weekly Temporal: The 9-Year Journey to Fix Time in JavaScript — JavaScript’s date/time handling is notoriously messy and libraries like Moment.js became popular as a way to work around it. In 2017, Maggie Johnson-Pint, a maintain…</p>
+                <details>
+                  <summary>Why this signal was kept</summary>
+                  <ul><li>newsletter signal</li><li>high-trust source</li><li>matches foundational backlog topics</li><li>has enough detail to teach from</li></ul>
+                </details>
+                <details>
+                  <summary>Retrieved links</summary>
+                  <ul class="source-links">
+                    <li><a href="https://javascriptweekly.com/issues/777">https://javascriptweekly.com/issues/777</a></li>
+                  </ul>
+                </details>
+              </article>
+            
+
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">Frontend Focus</p>
+                  <span class="status-pill status-pill--ingested">Score 32</span>
+                </div>
+                <h3><a href="https://frontendfoc.us/issues/731">Is this the most seen UI on the web?</a></h3>
+                <p class="source-card__meta">Tuesday, March 3, 2026 at 7:00 PM EST</p>
+                <p><strong>Primary source:</strong> frontend_focus</p>
+                <p><strong>Merged coverage:</strong> 1 item(s)</p>
+                <p>🚀 Frontend Focus #​731 — March 4, 2026 | Read on the web The Most-Seen UI on the Internet? Redesigning Turnstile and Challenge Pages — We’ve all seen Cloudflare’s verification widget, or challenge pages — heck, you may well have seen them already today. Cloudflare serves these…</p>
+                <details>
+                  <summary>Why this signal was kept</summary>
+                  <ul><li>newsletter signal</li><li>high-trust source</li><li>matches foundational backlog topics</li><li>has enough detail to teach from</li></ul>
+                </details>
+                <details>
+                  <summary>Retrieved links</summary>
+                  <ul class="source-links">
+                    <li><a href="https://frontendfoc.us/issues/731">https://frontendfoc.us/issues/731</a></li>
+                  </ul>
+                </details>
+              </article>
+            
+
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">This Week In React</p>
+                  <span class="status-pill status-pill--ingested">Score 32</span>
+                </div>
+                <h3><a href="https://thisweekinreact.com/newsletter/271">This Week In React #271: Vinext, RSC, Activity, Async React, Next.js, TanStack | Expo 55, Router, Survey, Enriched, Maestro, Metro, Sparkling, Grab, Brownfield | TC39, Temporal, Navigation, npmx, Bun, Deno, Solid</a></h3>
+                <p class="source-card__meta">Tuesday, March 3, 2026 at 7:00 PM EST</p>
+                <p><strong>Primary source:</strong> this_week_in_react</p>
+                <p><strong>Merged coverage:</strong> 1 item(s)</p>
+                <p>Hi everyone\!</p>
+                <details>
+                  <summary>Why this signal was kept</summary>
+                  <ul><li>newsletter signal</li><li>high-trust source</li><li>matches foundational backlog topics</li></ul>
+                </details>
+                <details>
+                  <summary>Retrieved links</summary>
+                  <ul class="source-links">
+                    <li><a href="https://thisweekinreact.com/newsletter/271">https://thisweekinreact.com/newsletter/271</a></li>
+                  </ul>
+                </details>
+              </article>
+            
+      </div>
+    </details>
+  
+      
+    <details class="report-section report-section--collapsible">
+      <summary class="section-heading section-heading--summary">
+        <span>8</span>
+        <h2>Source health</h2>
+      </summary>
+      <div class="source-grid">
+        
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">javascript_weekly</p>
+                  <span class="status-pill status-pill--ingested">OK</span>
+                </div>
+                <p>JavaScript Weekly</p>
+                <a href="https://cprss.s3.amazonaws.com/javascriptweekly.com.xml">https://cprss.s3.amazonaws.com/javascriptweekly.com.xml</a>
+              </article>
+            
+
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">frontend_focus</p>
+                  <span class="status-pill status-pill--ingested">OK</span>
+                </div>
+                <p>Frontend Focus</p>
+                <a href="https://cprss.s3.amazonaws.com/frontendfoc.us.xml">https://cprss.s3.amazonaws.com/frontendfoc.us.xml</a>
+              </article>
+            
+
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">this_week_in_react</p>
+                  <span class="status-pill status-pill--ingested">OK</span>
+                </div>
+                <p>This Week In React - Newsletter</p>
+                <a href="https://thisweekinreact.com/newsletter/rss.xml">https://thisweekinreact.com/newsletter/rss.xml</a>
+              </article>
+            
+
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">mdn_blog</p>
+                  <span class="status-pill status-pill--ingested">OK</span>
+                </div>
+                <p>MDN Blog</p>
+                <a href="https://developer.mozilla.org/en-US/blog/rss.xml">https://developer.mozilla.org/en-US/blog/rss.xml</a>
+              </article>
+            
+
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">chrome_for_developers</p>
+                  <span class="status-pill status-pill--ingested">OK</span>
+                </div>
+                <p>developer.chrome.com: Blog</p>
+                <a href="https://developer.chrome.com/blog/feed.xml">https://developer.chrome.com/blog/feed.xml</a>
+              </article>
+            
+
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">web_dev</p>
+                  <span class="status-pill status-pill--ingested">OK</span>
+                </div>
+                <p>web.dev: Blog</p>
+                <a href="https://web.dev/static/blog/feed.xml">https://web.dev/static/blog/feed.xml</a>
+              </article>
+            
+
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">react_releases</p>
+                  <span class="status-pill status-pill--ingested">OK</span>
+                </div>
+                <p>React GitHub Releases</p>
+                <a href="https://api.github.com/repos/facebook/react/releases">https://api.github.com/repos/facebook/react/releases</a>
+              </article>
+            
+
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">react_blog</p>
+                  <span class="status-pill status-pill--ingested">OK</span>
+                </div>
+                <p>React Blog – React</p>
+                <a href="https://react.dev/blog">https://react.dev/blog</a>
+              </article>
+            
+      </div>
+    </details>
+  
+    </main>
+
+    <script>
+      const storagePrefix = 'daily-frontend-study-guide:2026-03-26:';
+
+      document.querySelectorAll('[data-copy-code]').forEach((button) => {
+        button.addEventListener('click', async () => {
+          const key = button.getAttribute('data-copy-code');
+          const code = document.getElementById('code-' + key);
+          if (!code) {
+            return;
+          }
+
+          try {
+            await navigator.clipboard.writeText(code.textContent || '');
+            const original = button.textContent;
+            button.textContent = 'Copied';
+            setTimeout(() => {
+              button.textContent = original;
+            }, 1200);
+          } catch (error) {
+            console.error(error);
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-done-key]').forEach((element) => {
+        const key = storagePrefix + 'done:' + element.getAttribute('data-done-key');
+        const saved = localStorage.getItem(key);
+        if (saved === 'true') {
+          element.checked = true;
+        }
+
+        element.addEventListener('change', () => {
+          localStorage.setItem(key, element.checked ? 'true' : 'false');
+        });
+      });
+
+      const lessonCards = [...document.querySelectorAll('[data-lesson-key]')];
+
+      lessonCards.forEach((element) => {
+        const toggleLabel = () => {
+          const label = element.querySelector('.lesson-card__toggle');
+          if (label) {
+            label.textContent = element.open ? 'Open' : 'Closed';
+          }
+        };
+
+        toggleLabel();
+        element.addEventListener('toggle', toggleLabel);
+      });
+
+      const setOpenStateForAll = (isOpen) => {
+        lessonCards.forEach((element) => {
+          element.open = isOpen;
+        });
+      };
+
+      document.querySelector('[data-expand-all]')?.addEventListener('click', () => {
+        setOpenStateForAll(true);
+      });
+
+      document.querySelector('[data-collapse-all]')?.addEventListener('click', () => {
+        setOpenStateForAll(false);
+      });
+    </script>
+  </body>
+</html>

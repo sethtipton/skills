@@ -1,0 +1,869 @@
+defaults:
+  verification_required: true
+  normalize_company: true
+  canonicalize_company: true
+  aggregator_requires_canonical_target: true
+  user_agent: "Mozilla/5.0 (compatible; job-watch/1.0)"
+
+sources:
+  - id: builtin_frontend_remote
+    name: Built In Remote Front End Search
+    enabled: true
+    kind: aggregator
+    trust_tier: medium
+    official: false
+    fetch_mode: http
+    parser: html_list
+    run_modes:
+      - daily
+      - deep
+    rate_limit_per_minute: 8
+    verification_required: true
+    requires_live_verification: true
+    dedupe_priority: 40
+    collection_policy: public_html
+    automation_policy: scheduled_safe
+    risk_tier: medium
+    notes: "Discovery source. Prefer canonical company apply pages for final reporting."
+    url: "https://builtin.com/jobs/remote/senior/expert-leader?search=front+end&city=Kent&state=Ohio&country=USA&allLocations=true"
+
+  - id: himalayas_worldwide_web
+    name: Himalayas Worldwide Web Search
+    enabled: true
+    kind: aggregator
+    trust_tier: medium
+    official: false
+    fetch_mode: http
+    parser: rss_feed
+    run_modes:
+      - daily
+      - deep
+    rate_limit_per_minute: 8
+    verification_required: true
+    requires_live_verification: true
+    dedupe_priority: 45
+    collection_policy: public_html
+    automation_policy: scheduled_safe
+    risk_tier: low
+    notes: "Deterministic RSS collector supported. Use the public Himalayas jobs feed and filter for relevant frontend roles."
+    url: "https://himalayas.app/jobs/worldwide/web?experience=mid-level%2Csenior&salary=130000%2C200000&type=full-time&sort=recent"
+
+  - id: nodesk_us_frontend
+    name: NoDesk US Front End Search
+    enabled: false
+    kind: aggregator
+    trust_tier: medium
+    official: false
+    fetch_mode: http
+    parser: html_list
+    run_modes:
+      - daily
+      - deep
+    rate_limit_per_minute: 8
+    verification_required: true
+    requires_live_verification: true
+    dedupe_priority: 35
+    notes: "Disabled from the unattended catalog until a deterministic collector exists."
+    url: "https://nodesk.co/remote-jobs/us/?query=front%20end"
+
+  - id: weworkremotely_frontend_us
+    name: We Work Remotely Front End US Search
+    enabled: true
+    kind: aggregator
+    trust_tier: medium
+    official: false
+    fetch_mode: http
+    parser: rss_feed
+    run_modes:
+      - daily
+      - deep
+    rate_limit_per_minute: 8
+    verification_required: true
+    requires_live_verification: true
+    dedupe_priority: 35
+    collection_policy: public_html
+    automation_policy: scheduled_safe
+    risk_tier: low
+    notes: "Deterministic RSS collector supported via the public Front-End Programming category feed."
+    url: "https://weworkremotely.com/categories/remote-front-end-programming-jobs"
+
+  - id: remoteok_frontpage
+    name: Remote OK Front Page
+    enabled: true
+    kind: aggregator
+    trust_tier: low
+    official: false
+    fetch_mode: http
+    parser: json_feed
+    run_modes:
+      - daily
+      - deep
+    rate_limit_per_minute: 8
+    verification_required: true
+    requires_live_verification: true
+    dedupe_priority: 20
+    collection_policy: public_html
+    automation_policy: scheduled_safe
+    risk_tier: medium
+    notes: "Deterministic JSON collector supported via the public Remote OK API. Apply stricter frontend filtering because tags can be noisy."
+    url: "https://remoteok.com/"
+
+  - id: authenticjobs_frontpage
+    name: Authentic Jobs Front Page
+    enabled: false
+    kind: recruiter
+    trust_tier: medium
+    official: false
+    fetch_mode: http
+    parser: html_list
+    run_modes:
+      - daily
+      - deep
+    rate_limit_per_minute: 8
+    verification_required: true
+    requires_live_verification: true
+    dedupe_priority: 30
+    notes: "Disabled from the unattended catalog until a deterministic collector exists."
+    url: "https://authenticjobs.com/"
+
+  - id: linkedin_frontend_search
+    name: LinkedIn Frontend Engineer Search
+    enabled: true
+    kind: aggregator
+    trust_tier: medium
+    official: false
+    fetch_mode: browser_login
+    parser: browser_list
+    run_modes:
+      - deep
+    rate_limit_per_minute: 4
+    verification_required: true
+    requires_live_verification: true
+    dedupe_priority: 25
+    collection_policy: manual_browser
+    automation_policy: manual_only
+    risk_tier: high
+    notes: "Broad signed-in LinkedIn query for frontend engineer roles across remote, hybrid, and onsite results in the United States. Prefer canonical company or ATS apply URLs over LinkedIn mirrors."
+    url: "https://www.linkedin.com/jobs/search/?keywords=frontend%20engineer&location=United%20States"
+
+  - id: linkedin_senior_frontend_search
+    name: LinkedIn Senior Frontend Engineer Search
+    enabled: true
+    kind: aggregator
+    trust_tier: medium
+    official: false
+    fetch_mode: browser_login
+    parser: browser_list
+    run_modes:
+      - deep
+    rate_limit_per_minute: 4
+    verification_required: true
+    requires_live_verification: true
+    dedupe_priority: 25
+    collection_policy: manual_browser
+    automation_policy: manual_only
+    risk_tier: high
+    notes: "Signed-in LinkedIn query for senior frontend engineer roles without a remote-only filter."
+    url: "https://www.linkedin.com/jobs/search/?keywords=senior%20frontend%20engineer&location=United%20States"
+
+  - id: linkedin_frontend_software_search
+    name: LinkedIn Frontend Software Engineer Search
+    enabled: true
+    kind: aggregator
+    trust_tier: medium
+    official: false
+    fetch_mode: browser_login
+    parser: browser_list
+    run_modes:
+      - deep
+    rate_limit_per_minute: 4
+    verification_required: true
+    requires_live_verification: true
+    dedupe_priority: 25
+    collection_policy: manual_browser
+    automation_policy: manual_only
+    risk_tier: high
+    notes: "Signed-in LinkedIn query for senior software engineer frontend variants that do not always appear under strict frontend engineer searches."
+    url: "https://www.linkedin.com/jobs/search/?keywords=senior%20software%20engineer%20frontend&location=United%20States"
+
+  - id: linkedin_staff_frontend_search
+    name: LinkedIn Staff Frontend Engineer Search
+    enabled: true
+    kind: aggregator
+    trust_tier: medium
+    official: false
+    fetch_mode: browser_login
+    parser: browser_list
+    run_modes:
+      - deep
+    rate_limit_per_minute: 4
+    verification_required: true
+    requires_live_verification: true
+    dedupe_priority: 25
+    collection_policy: manual_browser
+    automation_policy: manual_only
+    risk_tier: high
+    notes: "Signed-in LinkedIn query for staff-level frontend engineering roles."
+    url: "https://www.linkedin.com/jobs/search/?keywords=staff%20frontend%20engineer&location=United%20States"
+
+  - id: linkedin_ui_engineer_search
+    name: LinkedIn UI Engineer Search
+    enabled: true
+    kind: aggregator
+    trust_tier: medium
+    official: false
+    fetch_mode: browser_login
+    parser: browser_list
+    run_modes:
+      - deep
+    rate_limit_per_minute: 4
+    verification_required: true
+    requires_live_verification: true
+    dedupe_priority: 25
+    collection_policy: manual_browser
+    automation_policy: manual_only
+    risk_tier: high
+    notes: "Signed-in LinkedIn query for UI engineer roles that often miss strict frontend title searches."
+    url: "https://www.linkedin.com/jobs/search/?keywords=ui%20engineer&location=United%20States"
+
+  - id: linkedin_product_ui_search
+    name: LinkedIn Product UI Engineer Search
+    enabled: true
+    kind: aggregator
+    trust_tier: medium
+    official: false
+    fetch_mode: browser_login
+    parser: browser_list
+    run_modes:
+      - deep
+    rate_limit_per_minute: 4
+    verification_required: true
+    requires_live_verification: true
+    dedupe_priority: 25
+    collection_policy: manual_browser
+    automation_policy: manual_only
+    risk_tier: high
+    notes: "Signed-in LinkedIn query for product UI and interaction-heavy frontend roles."
+    url: "https://www.linkedin.com/jobs/search/?keywords=product%20ui%20engineer&location=United%20States"
+
+  - id: linkedin_design_systems_search
+    name: LinkedIn Design Systems Engineer Search
+    enabled: true
+    kind: aggregator
+    trust_tier: medium
+    official: false
+    fetch_mode: browser_login
+    parser: browser_list
+    run_modes:
+      - deep
+    rate_limit_per_minute: 4
+    verification_required: true
+    requires_live_verification: true
+    dedupe_priority: 25
+    collection_policy: manual_browser
+    automation_policy: manual_only
+    risk_tier: high
+    notes: "Signed-in LinkedIn query for design systems and component library roles."
+    url: "https://www.linkedin.com/jobs/search/?keywords=design%20systems%20engineer&location=United%20States"
+
+  - id: linkedin_frontend_platform_search
+    name: LinkedIn Frontend Platform Engineer Search
+    enabled: true
+    kind: aggregator
+    trust_tier: medium
+    official: false
+    fetch_mode: browser_login
+    parser: browser_list
+    run_modes:
+      - deep
+    rate_limit_per_minute: 4
+    verification_required: true
+    requires_live_verification: true
+    dedupe_priority: 25
+    collection_policy: manual_browser
+    automation_policy: manual_only
+    risk_tier: high
+    notes: "Signed-in LinkedIn query for frontend platform and developer-experience roles."
+    url: "https://www.linkedin.com/jobs/search/?keywords=frontend%20platform%20engineer&location=United%20States"
+
+  - id: linkedin_frontend_remote_search
+    name: LinkedIn Remote Frontend Engineer Search
+    enabled: true
+    kind: aggregator
+    trust_tier: medium
+    official: false
+    fetch_mode: browser_login
+    parser: browser_list
+    run_modes:
+      - deep
+    rate_limit_per_minute: 4
+    verification_required: true
+    requires_live_verification: true
+    dedupe_priority: 25
+    collection_policy: manual_browser
+    automation_policy: manual_only
+    risk_tier: high
+    notes: "Signed-in LinkedIn query that explicitly targets remote-friendly frontend engineer roles."
+    url: "https://www.linkedin.com/jobs/search/?keywords=remote%20frontend%20engineer&location=United%20States"
+
+  - id: usajobs_federal
+    name: USAJOBS Federal
+    enabled: true
+    kind: government
+    trust_tier: high
+    official: true
+    fetch_mode: http
+    parser: html_list
+    run_modes:
+      - daily
+      - deep
+    rate_limit_per_minute: 6
+    verification_required: true
+    requires_live_verification: true
+    dedupe_priority: 60
+    connector: usajobs
+    collection_policy: official_api
+    automation_policy: scheduled_safe
+    risk_tier: low
+    notes: "Primary federal job board. Search frontend developer, software developer, web developer, or IT specialist and prefer remote-safe filters when available."
+    url: "https://www.usajobs.gov/"
+
+  - id: usajobs_tech_portal
+    name: USAJOBS Tech Portal
+    enabled: true
+    kind: government
+    trust_tier: high
+    official: true
+    fetch_mode: http
+    parser: html_list
+    run_modes:
+      - daily
+      - deep
+    rate_limit_per_minute: 6
+    verification_required: true
+    requires_live_verification: true
+    dedupe_priority: 58
+    connector: usajobs
+    collection_policy: official_api
+    automation_policy: scheduled_safe
+    risk_tier: low
+    notes: "Federal technology hiring portal. Useful for engineering and platform-focused public sector roles."
+    url: "https://tech.usajobs.gov/"
+
+  - id: clearancejobs_frontend
+    name: ClearanceJobs Contractor Search
+    enabled: true
+    kind: government
+    trust_tier: medium
+    official: false
+    fetch_mode: browser
+    parser: browser_list
+    run_modes:
+      - deep
+    rate_limit_per_minute: 4
+    verification_required: true
+    requires_live_verification: true
+    dedupe_priority: 30
+    notes: "Government contractor board. Deep-only because many roles are clearance-gated and the site may require browser interaction."
+    url: "https://www.clearancejobs.com/"
+
+  - id: governmentjobs_public_sector
+    name: GovernmentJobs Public Sector Board
+    enabled: false
+    kind: government
+    trust_tier: medium
+    official: false
+    fetch_mode: http
+    parser: html_list
+    run_modes:
+      - daily
+      - deep
+    rate_limit_per_minute: 6
+    verification_required: true
+    requires_live_verification: true
+    dedupe_priority: 48
+    notes: "Disabled from the unattended catalog until a deterministic collector exists."
+    url: "https://www.governmentjobs.com/"
+
+  - id: ohio_state_it_taleo
+    name: Ohio State IT Jobs Taleo
+    enabled: true
+    kind: government
+    trust_tier: high
+    official: true
+    fetch_mode: http
+    parser: html_list
+    run_modes:
+      - daily
+      - deep
+    rate_limit_per_minute: 6
+    verification_required: true
+    requires_live_verification: true
+    dedupe_priority: 55
+    collection_policy: public_html
+    automation_policy: scheduled_safe
+    risk_tier: medium
+    notes: "Active Ohio state jobs endpoint collected through the Taleo job-board JSON API. Useful for state and public-sector coverage."
+    url: "https://dasstateoh.taleo.net/careersection/oh_ext/jobsearch.ftl?lang=en"
+
+  - id: ohiomeansjobs
+    name: OhioMeansJobs
+    enabled: false
+    kind: government
+    trust_tier: high
+    official: true
+    fetch_mode: http
+    parser: html_list
+    run_modes:
+      - daily
+      - deep
+    rate_limit_per_minute: 6
+    verification_required: true
+    requires_live_verification: true
+    dedupe_priority: 50
+    notes: "Disabled from the unattended catalog until a deterministic collector exists."
+    url: "https://jobs.ohiomeansjobs.monster.com/Search.aspx?pg=1&rad=20&rad_units=miles&sid=68&q=web+developer"
+
+  - id: remotive_remote_jobs
+    name: Remotive Remote Jobs
+    enabled: true
+    kind: aggregator
+    trust_tier: medium
+    official: false
+    fetch_mode: http
+    parser: html_list
+    run_modes:
+      - daily
+      - deep
+    rate_limit_per_minute: 8
+    verification_required: true
+    requires_live_verification: true
+    dedupe_priority: 42
+    collection_policy: public_html
+    automation_policy: scheduled_safe
+    risk_tier: low
+    notes: "Remote-focused board with strong tech coverage and useful filters."
+    url: "https://remotive.com/remote-jobs"
+
+  - id: justremote_remote_jobs
+    name: JustRemote
+    enabled: false
+    kind: aggregator
+    trust_tier: medium
+    official: false
+    fetch_mode: http
+    parser: html_list
+    run_modes:
+      - daily
+      - deep
+    rate_limit_per_minute: 8
+    verification_required: true
+    requires_live_verification: true
+    dedupe_priority: 36
+    notes: "Disabled from the unattended catalog until a deterministic collector exists."
+    url: "https://justremote.co/remote-jobs"
+
+  - id: workingnomads_jobs
+    name: Working Nomads
+    enabled: false
+    kind: aggregator
+    trust_tier: medium
+    official: false
+    fetch_mode: http
+    parser: html_list
+    run_modes:
+      - daily
+      - deep
+    rate_limit_per_minute: 8
+    verification_required: true
+    requires_live_verification: true
+    dedupe_priority: 38
+    notes: "Disabled from the unattended catalog until a deterministic collector exists."
+    url: "https://www.workingnomads.com/jobs"
+
+  - id: jobspresso_remote_software
+    name: Jobspresso Remote Software Jobs
+    enabled: false
+    kind: aggregator
+    trust_tier: medium
+    official: false
+    fetch_mode: http
+    parser: html_list
+    run_modes:
+      - daily
+      - deep
+    rate_limit_per_minute: 8
+    verification_required: true
+    requires_live_verification: true
+    dedupe_priority: 36
+    notes: "Disabled from the unattended catalog until a deterministic collector exists."
+    url: "https://jobspresso.co/remote-software-jobs"
+
+  - id: hiring_cafe
+    name: HiringCafe
+    enabled: true
+    kind: aggregator
+    trust_tier: medium
+    official: false
+    fetch_mode: browser
+    parser: browser_list
+    run_modes:
+      - deep
+    rate_limit_per_minute: 4
+    verification_required: true
+    requires_live_verification: true
+    dedupe_priority: 34
+    notes: "Use browser mode. Playwright reached the real app successfully, while plain HTTP requests still hit Cloudflare."
+    url: "https://hiring.cafe/"
+
+  - id: remoterocketship_us
+    name: Remote Rocketship US
+    enabled: true
+    kind: aggregator
+    trust_tier: medium
+    official: false
+    fetch_mode: browser
+    parser: browser_list
+    run_modes:
+      - deep
+    rate_limit_per_minute: 8
+    verification_required: true
+    requires_live_verification: true
+    dedupe_priority: 35
+    notes: "Use browser mode because HTTP requests are challenged. The targeted TypeScript page currently returns relevant frontend-leaning listings."
+    url: "https://www.remoterocketship.com/us/jobs/typescript/"
+
+  - id: dailyremote_jobs
+    name: DailyRemote
+    enabled: false
+    kind: aggregator
+    trust_tier: medium
+    official: false
+    fetch_mode: http
+    parser: html_list
+    run_modes:
+      - daily
+      - deep
+    rate_limit_per_minute: 8
+    verification_required: true
+    requires_live_verification: true
+    dedupe_priority: 35
+    notes: "Disabled from the unattended catalog until a deterministic collector exists."
+    url: "https://dailyremote.com/"
+
+  - id: remote100k_jobs
+    name: Remote100K
+    enabled: false
+    kind: aggregator
+    trust_tier: medium
+    official: false
+    fetch_mode: http
+    parser: html_list
+    run_modes:
+      - daily
+      - deep
+    rate_limit_per_minute: 8
+    verification_required: true
+    requires_live_verification: true
+    dedupe_priority: 40
+    notes: "Disabled from the unattended catalog until a deterministic collector exists."
+    url: "https://remote100k.com/"
+
+  - id: arc_dev_jobs
+    name: Arc.dev Jobs
+    enabled: true
+    kind: aggregator
+    trust_tier: medium
+    official: false
+    fetch_mode: browser
+    parser: browser_list
+    run_modes:
+      - deep
+    rate_limit_per_minute: 4
+    verification_required: true
+    requires_live_verification: true
+    dedupe_priority: 32
+    notes: "Developer-focused board that may require browser rendering for reliable results."
+    url: "https://arc.dev/"
+
+  - id: wellfound_jobs
+    name: Wellfound Jobs
+    enabled: true
+    kind: aggregator
+    trust_tier: medium
+    official: false
+    fetch_mode: browser
+    parser: browser_list
+    run_modes:
+      - deep
+    rate_limit_per_minute: 4
+    verification_required: true
+    requires_live_verification: true
+    dedupe_priority: 34
+    notes: "Startup job board. Deep-only because remote filters and listing details are often browser-rendered."
+    url: "https://wellfound.com/jobs"
+
+  - id: remote_frontend_jobs
+    name: Remote Frontend Jobs
+    enabled: true
+    kind: aggregator
+    trust_tier: medium
+    official: false
+    fetch_mode: http
+    parser: html_list
+    run_modes:
+      - daily
+      - deep
+    rate_limit_per_minute: 8
+    verification_required: true
+    requires_live_verification: true
+    dedupe_priority: 44
+    collection_policy: public_html
+    automation_policy: scheduled_safe
+    risk_tier: low
+    notes: "Deterministic collector parses the public Next.js payload for targeted frontend roles."
+    url: "https://www.remotefrontendjobs.com/"
+
+  - id: fourdayweek_frontend_remote
+    name: 4 Day Week Frontend Remote Jobs
+    enabled: true
+    kind: aggregator
+    trust_tier: medium
+    official: false
+    fetch_mode: http
+    parser: html_list
+    run_modes:
+      - daily
+      - deep
+    rate_limit_per_minute: 8
+    verification_required: true
+    requires_live_verification: true
+    dedupe_priority: 38
+    collection_policy: public_html
+    automation_policy: scheduled_safe
+    risk_tier: low
+    notes: "Remote-focused board with compressed-week and frontend filters."
+    url: "https://4dayweek.io/remote-jobs/frontend-engineer"
+
+  - id: ycombinator_jobs
+    name: Y Combinator Jobs
+    enabled: true
+    kind: aggregator
+    trust_tier: medium
+    official: false
+    fetch_mode: http
+    parser: html_list
+    run_modes:
+      - daily
+      - deep
+    rate_limit_per_minute: 8
+    verification_required: true
+    requires_live_verification: true
+    dedupe_priority: 46
+    collection_policy: public_html
+    automation_policy: scheduled_safe
+    risk_tier: medium
+    notes: "Deterministic collector parses the public work-at-a-startup landing payload and enriches matched roles with public detail pages."
+    url: "https://www.ycombinator.com/jobs"
+
+  - id: dice_frontend_remote
+    name: Dice Tech Jobs
+    enabled: true
+    kind: aggregator
+    trust_tier: medium
+    official: false
+    fetch_mode: http
+    parser: html_list
+    run_modes:
+      - daily
+      - deep
+    rate_limit_per_minute: 8
+    verification_required: true
+    requires_live_verification: true
+    dedupe_priority: 34
+    collection_policy: public_html
+    automation_policy: scheduled_safe
+    risk_tier: medium
+    notes: "Deterministic HTML collector supported. Use a targeted senior frontend remote query instead of the generic homepage."
+    url: "https://www.dice.com/jobs?q=senior%20frontend%20engineer&location=Remote%2C%20US"
+
+  - id: stackoverflow_jobs
+    name: Stack Overflow Jobs
+    enabled: false
+    kind: aggregator
+    trust_tier: low
+    official: false
+    fetch_mode: browser
+    parser: browser_list
+    run_modes:
+      - deep
+    rate_limit_per_minute: 4
+    verification_required: true
+    requires_live_verification: true
+    dedupe_priority: 22
+    notes: "Current stackoverflowjobs.com appears to be an Indeed-backed third-party board and plain HTTP requests hit an Indeed security check. Reconsider only if a stable collector path exists."
+    url: "https://stackoverflowjobs.com/?q=frontend+developer&l=remote&remotejob=1"
+
+  - id: hackernews_who_is_hiring_march_2026
+    name: Hacker News Who Is Hiring March 2026
+    enabled: true
+    kind: aggregator
+    trust_tier: medium
+    official: false
+    fetch_mode: http
+    parser: html_list
+    run_modes:
+      - deep
+    rate_limit_per_minute: 6
+    verification_required: true
+    requires_live_verification: true
+    dedupe_priority: 28
+    notes: "Monthly hiring thread. The March 2026 thread explicitly asks posters to label REMOTE, REMOTE (US), or ONSITE. Rotate this URL when the month changes."
+    url: "https://news.ycombinator.com/item?id=47219668"
+
+  - id: powertofly_jobs
+    name: PowerToFly Jobs
+    enabled: false
+    kind: aggregator
+    trust_tier: medium
+    official: false
+    fetch_mode: http
+    parser: html_list
+    run_modes:
+      - daily
+      - deep
+    rate_limit_per_minute: 8
+    verification_required: true
+    requires_live_verification: true
+    dedupe_priority: 37
+    notes: "Disabled from the unattended catalog until a deterministic collector exists."
+    url: "https://powertofly.com/jobs/?keywords=frontend"
+
+  - id: devitjobs_us
+    name: DevITJobs US
+    enabled: true
+    kind: aggregator
+    trust_tier: medium
+    official: false
+    fetch_mode: browser
+    parser: browser_list
+    run_modes:
+      - deep
+    rate_limit_per_minute: 4
+    verification_required: true
+    requires_live_verification: true
+    dedupe_priority: 36
+    notes: "Use browser mode because the static HTML is mostly a shell. Browser rendering exposes salary, stack, and remote filters directly in listings."
+    url: "https://devitjobs.com/"
+
+  - id: ventureloop_jobs
+    name: VentureLoop Startup Jobs
+    enabled: false
+    kind: aggregator
+    trust_tier: medium
+    official: false
+    fetch_mode: http
+    parser: html_list
+    run_modes:
+      - daily
+      - deep
+    rate_limit_per_minute: 8
+    verification_required: true
+    requires_live_verification: true
+    dedupe_priority: 35
+    notes: "Disabled from the unattended catalog until a deterministic collector exists."
+    url: "https://www.ventureloop.com/ventureloop/home.php"
+
+  - id: levelsfyi_jobs
+    name: Levels.fyi Jobs
+    enabled: false
+    kind: aggregator
+    trust_tier: medium
+    official: false
+    fetch_mode: http
+    parser: html_list
+    run_modes:
+      - daily
+      - deep
+    rate_limit_per_minute: 8
+    verification_required: true
+    requires_live_verification: true
+    dedupe_priority: 38
+    notes: "Disabled from the unattended catalog until a deterministic collector exists."
+    url: "https://www.levels.fyi/jobs"
+
+  - id: adzuna_remote_frontend
+    name: Adzuna Remote Frontend Search
+    enabled: true
+    kind: aggregator
+    trust_tier: medium
+    official: false
+    fetch_mode: http
+    parser: html_list
+    run_modes:
+      - daily
+      - deep
+    rate_limit_per_minute: 8
+    verification_required: true
+    requires_live_verification: true
+    dedupe_priority: 30
+    connector: adzuna
+    collection_policy: official_api
+    automation_policy: scheduled_safe
+    risk_tier: low
+    notes: "Public aggregator that catches roles missed by niche boards. Use the targeted remote frontend query landing page."
+    url: "https://www.adzuna.com/search?q=frontend+developer&w=remote"
+
+  - id: wordpress_jobs
+    name: WordPress Jobs
+    enabled: false
+    kind: recruiter
+    trust_tier: high
+    official: true
+    fetch_mode: http
+    parser: html_list
+    run_modes:
+      - daily
+      - deep
+    rate_limit_per_minute: 8
+    verification_required: true
+    requires_live_verification: true
+    dedupe_priority: 48
+    notes: "Disabled from the unattended catalog until a deterministic collector exists."
+    url: "https://jobs.wordpress.net/"
+
+  - id: poststatus_jobs
+    name: Post Status Jobs
+    enabled: false
+    kind: recruiter
+    trust_tier: medium
+    official: false
+    fetch_mode: http
+    parser: html_list
+    run_modes:
+      - daily
+      - deep
+    rate_limit_per_minute: 8
+    verification_required: true
+    requires_live_verification: true
+    dedupe_priority: 42
+    notes: "Disabled from the unattended catalog until a deterministic collector exists."
+    url: "https://poststatus.com/jobs/"
+
+  - id: landing_jobs_remote
+    name: Landing.Jobs
+    enabled: false
+    kind: aggregator
+    trust_tier: medium
+    official: false
+    fetch_mode: http
+    parser: html_list
+    run_modes:
+      - daily
+      - deep
+    rate_limit_per_minute: 8
+    verification_required: true
+    requires_live_verification: true
+    dedupe_priority: 36
+    notes: "Disabled from the unattended catalog until a deterministic collector exists."
+    url: "https://landing.jobs/"

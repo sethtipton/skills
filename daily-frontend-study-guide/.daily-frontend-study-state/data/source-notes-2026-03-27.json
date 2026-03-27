@@ -1,0 +1,117 @@
+{
+  "generated_at": "2026-03-27T14:15:00.000Z",
+  "signal_count": 4,
+  "sources": [
+    {
+      "id": "mdn_blog",
+      "name": "MDN Blog",
+      "url": "https://developer.mozilla.org/en-US/blog/rss.xml",
+      "parser": "rss",
+      "item_count": 1
+    },
+    {
+      "id": "chrome_for_developers",
+      "name": "Chrome for Developers",
+      "url": "https://developer.chrome.com/blog/feed.xml",
+      "parser": "rss",
+      "item_count": 1
+    },
+    {
+      "id": "react_releases",
+      "name": "React GitHub Releases",
+      "url": "https://api.github.com/repos/facebook/react/releases",
+      "parser": "github_releases",
+      "item_count": 1
+    },
+    {
+      "id": "react_blog",
+      "name": "React Blog",
+      "url": "https://react.dev/blog",
+      "parser": "react_blog_html",
+      "item_count": 1
+    }
+  ],
+  "raw_signals": [],
+  "signals": [
+    {
+      "id": "mdn-resource-management-using-disposablestack",
+      "source_id": "mdn_blog",
+      "source_name": "MDN Blog",
+      "source_kind": "docs_blog",
+      "title": "JavaScript resource management with using and DisposableStack",
+      "summary": "MDN's JavaScript resource management guide frames disposal as a correctness feature, not an optimization. It highlights using and await using declarations, Symbol.dispose and Symbol.asyncDispose, and DisposableStack or AsyncDisposableStack for cases where cleanup needs to be coordinated manually.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Resource_management",
+      "published_at": "2026-03-27T14:15:00.000Z",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "javascript-resource-management-using-disposablestack",
+      "signal_score": 94,
+      "score_reasons": [
+        "official source",
+        "docs or platform post",
+        "concrete API or platform change",
+        "has enough detail to teach from"
+      ]
+    },
+    {
+      "id": "chrome-focusgroup-rfc",
+      "source_id": "chrome_for_developers",
+      "source_name": "Chrome for Developers",
+      "source_kind": "docs_blog",
+      "title": "focusgroup for arrow-key navigation without roving tabindex",
+      "summary": "Chrome's focusgroup proposal gives composite widgets native arrow-key navigation, a single Tab stop, and last-focused memory without custom roving-tabindex code. It is a strong accessibility and component API signal for teams building menus, tablists, toolbars, and listboxes.",
+      "url": "https://developer.chrome.com/blog/focusgroup-rfc?hl=en",
+      "published_at": "2026-03-27T14:15:00.000Z",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "focusgroup-arrow-key-navigation-without-roving-tabindex",
+      "signal_score": 93,
+      "score_reasons": [
+        "official source",
+        "docs or platform post",
+        "concrete API or platform change",
+        "has enough detail to teach from"
+      ]
+    },
+    {
+      "id": "react-releases-19-2-cache-signal",
+      "source_id": "react_releases",
+      "source_name": "React GitHub Releases",
+      "source_kind": "release_api",
+      "title": "React 19.2 release notes: cacheSignal for request cancellation",
+      "summary": "The React 19.2 release notes introduce cacheSignal as a way to know when a cache lifetime is over so in-flight work can be aborted when a render completes, aborts, or fails. It is an official async-data signal for React Server Components and cached fetch flows.",
+      "url": "https://github.com/facebook/react/releases/tag/v19.2.0",
+      "published_at": "2025-10-01T21:50:00.000Z",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "react-19-2-cache-signal-request-cancellation",
+      "signal_score": 96,
+      "score_reasons": [
+        "official source",
+        "release or changelog signal",
+        "concrete API or platform change",
+        "has enough detail to teach from"
+      ]
+    },
+    {
+      "id": "react-activity-hidden-state",
+      "source_id": "react_blog",
+      "source_name": "React Blog",
+      "source_kind": "docs_blog",
+      "title": "React Activity boundaries for hidden UI with preserved state",
+      "summary": "React 19.2 introduces Activity as a way to hide UI with display none, clean up effects while hidden, keep rendering hidden children at lower priority, and restore prior state when visible again. It gives teams a stable primitive for pre-rendering likely-next views without discarding local UI state.",
+      "url": "https://react.dev/reference/react/Activity",
+      "published_at": "2026-03-27T14:15:00.000Z",
+      "official": true,
+      "trust_tier": "high",
+      "normalized_title": "react-activity-boundaries-hidden-ui-preserved-state",
+      "signal_score": 95,
+      "score_reasons": [
+        "official source",
+        "docs or platform post",
+        "concrete API or platform change",
+        "has enough detail to teach from"
+      ]
+    }
+  ]
+}

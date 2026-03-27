@@ -1,0 +1,11 @@
+version = 1
+id = "daily-frontend-study"
+kind = "cron"
+name = "Daily Frontend Study"
+prompt = "Use [$daily-frontend-study-guide](/Users/sethtipton/Documents/Sites/skills/daily-frontend-study-guide/SKILL.md) to run today's study workflow. Use the active writable study state root automatically. Run the staged local pipeline for today's date, generate exactly five lessons for javascript-core, typescript, react-ui, async-data, and web-platform, and treat success as writing the dated source notes, generation brief, lesson JSON, lesson markdown, and standalone HTML report. Return a compact summary with the report path and lesson titles. Browser opening is optional best effort only."
+status = "ACTIVE"
+rrule = "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR,SA,SU;BYHOUR=8;BYMINUTE=0"
+model = "gpt-5.4"
+reasoning_effort = "medium"
+execution_environment = "local"
+cwds = ["/Users/sethtipton/Documents/Sites/skills/daily-frontend-study-guide"]

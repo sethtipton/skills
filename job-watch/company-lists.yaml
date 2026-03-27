@@ -1,0 +1,14 @@
+companies:
+  priority: []
+  blocked: []
+
+recruiters:
+  allowed: []
+  blocked: []
+
+patterns:
+  blocked_company_substrings: []
+  blocked_recruiter_substrings:
+    - staffing
+    - talent solutions
+    - recruiting services

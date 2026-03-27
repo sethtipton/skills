@@ -1,0 +1,42 @@
+titles:
+  - canonical: Senior Front-End Engineer
+    role_family: frontend_platform
+    seniority: senior
+    aliases:
+      - Senior Frontend Engineer
+      - Senior Front-End Developer
+      - Senior UI Engineer
+      - Senior UI Developer
+      - Senior Web UI Engineer
+
+  - canonical: Frontend Platform Engineer
+    role_family: frontend_platform
+    seniority: senior
+    aliases:
+      - Web Platform Engineer
+      - UI Platform Engineer
+      - Front-End Platform Engineer
+
+  - canonical: Design Systems Engineer
+    role_family: design_systems
+    seniority: senior
+    aliases:
+      - Design System Engineer
+      - Frontend Design Systems Engineer
+      - UI Systems Engineer
+
+  - canonical: Product UI Engineer
+    role_family: product_ui
+    seniority: senior
+    aliases:
+      - Frontend Product Engineer
+      - User Interface Engineer
+      - Product Frontend Engineer
+
+  - canonical: Staff Frontend Engineer
+    role_family: frontend_platform
+    seniority: staff
+    aliases:
+      - Staff Front-End Engineer
+      - Principal Frontend Engineer
+      - Staff UI Engineer

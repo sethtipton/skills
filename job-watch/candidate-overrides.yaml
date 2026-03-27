@@ -1,0 +1,34 @@
+candidate:
+  preferred_titles:
+    - Senior Front-End Engineer
+    - Senior Frontend Engineer
+    - Frontend Platform Engineer
+    - Design Systems Engineer
+    - Product UI Engineer
+  adjacent_titles:
+    - UI Engineer
+    - UI Developer
+    - Senior UI Engineer
+    - Staff Frontend Engineer
+    - Principal Frontend Engineer
+  target_seniority:
+    - senior
+    - lead
+    - staff
+  stretch_role_tolerance: moderate
+  preferred_industries:
+    - developer_tools
+    - enterprise_software
+    - design_systems
+    - product_saas
+  avoided_industries: []
+  hard_requirements:
+    remote_preference: remote_first
+    usa_only: true
+  absolute_exclusions:
+    - clearance_required
+    - relocation_required
+    - commission_heavy
+  companies:
+    priority: []
+    avoid: []

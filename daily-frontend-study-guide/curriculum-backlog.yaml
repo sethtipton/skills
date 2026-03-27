@@ -1,0 +1,55 @@
+categories:
+  - id: javascript-core
+    summary: "Language fundamentals, mental models, and everyday debugging patterns."
+    concepts:
+      - "Closures and lexical scope"
+      - "Array iteration and transformation"
+      - "Objects, references, and mutation"
+      - "Modules and dependency boundaries"
+      - "Error handling and stack traces"
+      - "Equality, coercion, and truthiness"
+      - "Functions as values"
+
+  - id: typescript
+    summary: "Type modeling, inference, narrowing, and maintainable patterns in production TypeScript."
+    concepts:
+      - "Type narrowing and control flow analysis"
+      - "Generics and reusable utility types"
+      - "Discriminated unions"
+      - "Type-safe API response modeling"
+      - "Inferring props and function signatures"
+      - "Avoiding any with unknown and narrowing"
+      - "tsconfig choices that affect app behavior"
+
+  - id: react-ui
+    summary: "Component design, rendering behavior, forms, and composition in modern React."
+    concepts:
+      - "Controlled vs uncontrolled inputs"
+      - "Component composition and slots"
+      - "Rendering lists with stable keys"
+      - "State ownership and lifting state"
+      - "Server and client component boundaries"
+      - "Transitions and perceived responsiveness"
+      - "Accessibility in component APIs"
+
+  - id: async-data
+    summary: "Networking, async control flow, server state, and resilience in production UIs."
+    concepts:
+      - "fetch and Response handling"
+      - "AbortController and request cancellation"
+      - "Loading, error, and empty states"
+      - "Optimistic updates"
+      - "Caching and revalidation"
+      - "Race conditions in UI data flows"
+      - "Streaming and incremental rendering"
+
+  - id: web-platform
+    summary: "Browser APIs, performance, accessibility, tooling, and standards."
+    concepts:
+      - "IntersectionObserver"
+      - "View transitions"
+      - "Form semantics and native validation"
+      - "Core Web Vitals"
+      - "CSS nesting and cascade layers"
+      - "Progressive enhancement"
+      - "Web components interoperability"

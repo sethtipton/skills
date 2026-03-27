@@ -1,0 +1,26 @@
+thresholds:
+  minimum_total_score: 56
+  strong_match_score: 85
+  stretch_match_score: 72
+  quick_look_score: 56
+  minimum_confidence: 0.6
+
+weights:
+  title_fit: 18
+  seniority_fit: 12
+  skill_fit: 22
+  domain_fit: 8
+  location_fit: 12
+  compensation_fit: 10
+  source_trust: 8
+  freshness: 5
+  stretch_bonus: 5
+
+confidence:
+  official_ats_bonus: 0.2
+  company_careers_bonus: 0.15
+  live_verification_bonus: 0.15
+  aggregator_penalty: 0.1
+  missing_salary_penalty: 0.05
+  missing_company_penalty: 0.25
+  missing_title_penalty: 0.25

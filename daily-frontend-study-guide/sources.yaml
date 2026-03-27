@@ -1,0 +1,103 @@
+defaults:
+  user_agent: "Mozilla/5.0 (compatible; daily-frontend-study-guide/1.0)"
+  request_timeout_ms: 20000
+  rss_item_limit: 8
+  github_release_limit: 5
+  html_item_limit: 5
+
+sources:
+  - id: javascript_weekly
+    name: JavaScript Weekly
+    enabled: true
+    kind: newsletter
+    trust_tier: high
+    official: false
+    fetch_mode: http
+    parser: rss
+    run_modes: [deep]
+    items_limit: 8
+    url: https://javascriptweekly.com/rss
+
+  - id: frontend_focus
+    name: Frontend Focus
+    enabled: true
+    kind: newsletter
+    trust_tier: high
+    official: false
+    fetch_mode: http
+    parser: rss
+    run_modes: [deep]
+    items_limit: 8
+    url: https://frontendfoc.us/rss
+
+  - id: this_week_in_react
+    name: This Week In React
+    enabled: true
+    kind: newsletter
+    trust_tier: high
+    official: false
+    fetch_mode: http
+    parser: rss
+    run_modes: [deep]
+    items_limit: 8
+    url: https://thisweekinreact.com/newsletter/rss.xml
+
+  - id: mdn_blog
+    name: MDN Blog
+    enabled: true
+    kind: docs_blog
+    trust_tier: high
+    official: true
+    fetch_mode: http
+    parser: rss
+    run_modes: [deep]
+    items_limit: 6
+    url: https://developer.mozilla.org/en-US/blog/rss.xml
+
+  - id: chrome_for_developers
+    name: Chrome for Developers
+    enabled: true
+    kind: docs_blog
+    trust_tier: high
+    official: true
+    fetch_mode: http
+    parser: rss
+    run_modes: [deep]
+    items_limit: 6
+    url: https://developer.chrome.com/blog/feed.xml
+
+  - id: web_dev
+    name: web.dev
+    enabled: true
+    kind: docs_blog
+    trust_tier: high
+    official: true
+    fetch_mode: http
+    parser: rss
+    run_modes: [deep]
+    items_limit: 6
+    url: https://web.dev/feed.xml
+
+  - id: react_releases
+    name: React GitHub Releases
+    enabled: true
+    kind: release_api
+    trust_tier: high
+    official: true
+    fetch_mode: http
+    parser: github_releases
+    run_modes: [deep]
+    items_limit: 5
+    url: https://api.github.com/repos/facebook/react/releases
+
+  - id: react_blog
+    name: React Blog
+    enabled: true
+    kind: docs_blog
+    trust_tier: high
+    official: true
+    fetch_mode: http
+    parser: react_blog_html
+    run_modes: [deep]
+    items_limit: 5
+    url: https://react.dev/blog

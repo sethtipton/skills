@@ -1,0 +1,189 @@
+{
+  "generated_at": "2026-03-27T12:03:00.460Z",
+  "source": "local_resume",
+  "resume_path": "/Users/sethtipton/Documents/Sites/sethtipton.github.io/src/content/resume/seth-tipton.md",
+  "name": "Seth Tipton",
+  "current_role": "Senior Front-End Engineer",
+  "location": "Kent, OH",
+  "summary": "Senior Front-End Engineer with 15+ years of experience building design systems, accessible interfaces, and performant front ends. I create scalable UI architecture and front-end standards that improve consistency, maintainability, and delivery speed.",
+  "years_experience": 15,
+  "skill_inventory": [
+    "React",
+    "TypeScript",
+    "JavaScript (ES6+)",
+    "HTML",
+    "CSS",
+    "SCSS / Sass",
+    "Tailwind",
+    "Angular",
+    "Web Components",
+    "Next.js",
+    "Astro",
+    "Core Web Vitals",
+    "Performance profiling and optimization",
+    "Asset loading strategies",
+    "React Compiler",
+    "Lighthouse",
+    "WCAG 2.2 AA",
+    "Semantic HTML",
+    "ARIA",
+    "Axe DevTools",
+    "VoiceOver",
+    "Playwright",
+    "Jest",
+    "Vitest",
+    "React Testing Library",
+    "Git / GitHub / GitHub Actions",
+    "Vite",
+    "Webpack",
+    "Node.js",
+    "Docker",
+    "CI/CD",
+    "ESLint",
+    "Prettier",
+    "Husky",
+    "REST APIs",
+    "GraphQL",
+    "Tanstack Query",
+    "Sentry",
+    "Figma",
+    "Jira",
+    "Storybook",
+    "Design tokens",
+    "Component Libraries"
+  ],
+  "skill_categories": {
+    "Front-End Engineering": [
+      "React",
+      "TypeScript",
+      "JavaScript (ES6+)",
+      "HTML",
+      "CSS",
+      "SCSS / Sass",
+      "Tailwind",
+      "Angular",
+      "Web Components"
+    ],
+    "Frameworks & UI Systems": [
+      "Next.js",
+      "Astro"
+    ],
+    "Performance": [
+      "Core Web Vitals",
+      "Performance profiling and optimization",
+      "Asset loading strategies",
+      "React Compiler",
+      "Lighthouse"
+    ],
+    "Accessibility": [
+      "WCAG 2.2 AA",
+      "Semantic HTML",
+      "ARIA",
+      "Axe DevTools",
+      "VoiceOver"
+    ],
+    "Testing": [
+      "Playwright",
+      "Jest",
+      "Vitest",
+      "React Testing Library"
+    ],
+    "Tooling & Dev Workflow": [
+      "Git / GitHub / GitHub Actions",
+      "Vite",
+      "Webpack",
+      "Node.js",
+      "Docker",
+      "CI/CD",
+      "ESLint",
+      "Prettier",
+      "Husky"
+    ],
+    "APIs & Data": [
+      "REST APIs",
+      "GraphQL",
+      "Tanstack Query"
+    ],
+    "Monitoring & Observability": [
+      "Sentry"
+    ],
+    "Design Systems & Collaboration": [
+      "Figma",
+      "Jira",
+      "Storybook",
+      "Design tokens",
+      "Component Libraries"
+    ]
+  },
+  "experience_titles": [
+    "Senior Front-End Developer",
+    "Lead Front-End Developer",
+    "Web Designer/Developer"
+  ],
+  "experience_companies": [
+    "Oracle",
+    "Boondock Walker",
+    "Amtrust",
+    "Page One",
+    "WKSU"
+  ],
+  "evidence": [
+    "Led front-end architecture and delivery for core Oracle.com experiences, including global navigation, search, and 200+ shared components supporting a large-scale enterprise platform.",
+    "Modernized component patterns, engineering standards, and team workflows, keeping Oracle.com aligned with evolving best practices in accessibility, performance, and maintainability.",
+    "Built scalable UI systems and AI-assisted development workflows that improved reuse, accelerated delivery, and reduced cross-team maintenance by ~20%.",
+    "Drove accessibility as a default engineering practice, advancing WCAG 2.2 AA compliance, resolving ~50 issues, and validating behavior through screen reader and keyboard testing.",
+    "Improved Core Web Vitals by refining rendering strategy, asset loading, and front-end architecture, reducing page load time by ~15%.",
+    "Mentored engineers through code reviews, documentation, and shared standards, reducing regressions in shared libraries by ~25%.",
+    "Built responsive websites for healthcare, retail, and professional-services clients.",
+    "Translated design mockups into polished, cross-browser interfaces using HTML, CSS, and JavaScript.",
+    "Unified content management and custom back-end functionality to improve client workflows and support flexible site architecture.",
+    "Led a front-end modernization effort, creating flexible, composable UI components and documenting standards to improve maintainability.",
+    "Built reusable UI components and integrated APIs with back-end systems, improving efficiency and consistency.",
+    "Led front-end delivery for custom small-business websites, balancing visual quality, usability, performance, and SEO.",
+    "Developed responsive interfaces with HTML, CSS, and vanilla JavaScript, creating fast, maintainable sites tailored to client needs.",
+    "Maintained WKSU and Folk Alley WordPress sites, building interactive features that showcased stories and improved fundraising outcomes.",
+    "Senior Front-End Engineer with 15+ years of experience building design systems, accessible interfaces, and performant front ends. I create scalable UI architecture and front-end standards that improve consistency, maintainability, and delivery speed."
+  ],
+  "overrides": {
+    "preferred_titles": [
+      "Senior Front-End Engineer",
+      "Senior Frontend Engineer",
+      "Frontend Platform Engineer",
+      "Design Systems Engineer",
+      "Product UI Engineer"
+    ],
+    "adjacent_titles": [
+      "UI Engineer",
+      "UI Developer",
+      "Senior UI Engineer",
+      "Staff Frontend Engineer",
+      "Principal Frontend Engineer"
+    ],
+    "target_seniority": [
+      "senior",
+      "lead",
+      "staff"
+    ],
+    "stretch_role_tolerance": "moderate",
+    "preferred_industries": [
+      "developer_tools",
+      "enterprise_software",
+      "design_systems",
+      "product_saas"
+    ],
+    "avoided_industries": [],
+    "hard_requirements": {
+      "remote_preference": "remote_first",
+      "usa_only": true
+    },
+    "absolute_exclusions": [
+      "clearance_required",
+      "relocation_required",
+      "commission_heavy"
+    ],
+    "companies": {
+      "priority": [],
+      "avoid": []
+    }
+  }
+}

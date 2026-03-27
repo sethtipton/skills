@@ -1,0 +1,318 @@
+{
+  "generated_at": "2026-03-27T12:03:00.624Z",
+  "execution_policy": "scheduled_safe",
+  "sources": {
+    "builtin_frontend_remote": {
+      "raw_count": 0,
+      "completeness": {
+        "company": 0,
+        "summary": 0,
+        "canonical_url": 0,
+        "posted_at": 0,
+        "external_job_id": 0
+      },
+      "expected_completeness": {
+        "company": 0.8,
+        "summary": 0.65,
+        "canonical_url": 0.9,
+        "posted_at": 0.4,
+        "external_job_id": 0.55
+      },
+      "recent_average_raw_count": 4.8,
+      "recent_nonzero_runs": 1,
+      "yield_trend": "down",
+      "warnings": [
+        "Shell network access is disabled in this Codex runtime. The deterministic scheduled-safe workflow requires shell network access."
+      ],
+      "alerts": []
+    },
+    "himalayas_worldwide_web": {
+      "raw_count": 0,
+      "completeness": {
+        "company": 0,
+        "summary": 0,
+        "canonical_url": 0,
+        "posted_at": 0,
+        "external_job_id": 0
+      },
+      "expected_completeness": {
+        "company": 0.8,
+        "summary": 0.65,
+        "canonical_url": 0.9,
+        "posted_at": 0.4,
+        "external_job_id": 0.55
+      },
+      "recent_average_raw_count": 0,
+      "recent_nonzero_runs": 0,
+      "yield_trend": "up",
+      "warnings": [
+        "Shell network access is disabled in this Codex runtime. The deterministic scheduled-safe workflow requires shell network access."
+      ],
+      "alerts": []
+    },
+    "weworkremotely_frontend_us": {
+      "raw_count": 0,
+      "completeness": {
+        "company": 0,
+        "summary": 0,
+        "canonical_url": 0,
+        "posted_at": 0,
+        "external_job_id": 0
+      },
+      "expected_completeness": {
+        "company": 0.8,
+        "summary": 0.65,
+        "canonical_url": 0.9,
+        "posted_at": 0.4,
+        "external_job_id": 0.55
+      },
+      "recent_average_raw_count": null,
+      "recent_nonzero_runs": 0,
+      "yield_trend": "insufficient_history",
+      "warnings": [
+        "Shell network access is disabled in this Codex runtime. The deterministic scheduled-safe workflow requires shell network access."
+      ],
+      "alerts": []
+    },
+    "remoteok_frontpage": {
+      "raw_count": 0,
+      "completeness": {
+        "company": 0,
+        "summary": 0,
+        "canonical_url": 0,
+        "posted_at": 0,
+        "external_job_id": 0
+      },
+      "expected_completeness": {
+        "company": 0.8,
+        "summary": 0.65,
+        "canonical_url": 0.9,
+        "posted_at": 0.4,
+        "external_job_id": 0.55
+      },
+      "recent_average_raw_count": 0,
+      "recent_nonzero_runs": 0,
+      "yield_trend": "up",
+      "warnings": [
+        "Shell network access is disabled in this Codex runtime. The deterministic scheduled-safe workflow requires shell network access."
+      ],
+      "alerts": []
+    },
+    "usajobs_federal": {
+      "raw_count": 0,
+      "completeness": {
+        "company": 0,
+        "summary": 0,
+        "canonical_url": 0,
+        "posted_at": 0,
+        "external_job_id": 0
+      },
+      "expected_completeness": {
+        "company": 0.95,
+        "summary": 0.85,
+        "canonical_url": 1,
+        "posted_at": 0.9,
+        "external_job_id": 0.9
+      },
+      "recent_average_raw_count": 0,
+      "recent_nonzero_runs": 0,
+      "yield_trend": "up",
+      "warnings": [
+        "Shell network access is disabled in this Codex runtime. The deterministic scheduled-safe workflow requires shell network access."
+      ],
+      "alerts": []
+    },
+    "usajobs_tech_portal": {
+      "raw_count": 0,
+      "completeness": {
+        "company": 0,
+        "summary": 0,
+        "canonical_url": 0,
+        "posted_at": 0,
+        "external_job_id": 0
+      },
+      "expected_completeness": {
+        "company": 0.95,
+        "summary": 0.85,
+        "canonical_url": 1,
+        "posted_at": 0.9,
+        "external_job_id": 0.9
+      },
+      "recent_average_raw_count": 0,
+      "recent_nonzero_runs": 0,
+      "yield_trend": "up",
+      "warnings": [
+        "Shell network access is disabled in this Codex runtime. The deterministic scheduled-safe workflow requires shell network access."
+      ],
+      "alerts": []
+    },
+    "ohio_state_it_taleo": {
+      "raw_count": 0,
+      "completeness": {
+        "company": 0,
+        "summary": 0,
+        "canonical_url": 0,
+        "posted_at": 0,
+        "external_job_id": 0
+      },
+      "expected_completeness": {
+        "company": 0.8,
+        "summary": 0.65,
+        "canonical_url": 0.9,
+        "posted_at": 0.4,
+        "external_job_id": 0.55
+      },
+      "recent_average_raw_count": 0,
+      "recent_nonzero_runs": 0,
+      "yield_trend": "up",
+      "warnings": [
+        "Shell network access is disabled in this Codex runtime. The deterministic scheduled-safe workflow requires shell network access."
+      ],
+      "alerts": []
+    },
+    "remotive_remote_jobs": {
+      "raw_count": 0,
+      "completeness": {
+        "company": 0,
+        "summary": 0,
+        "canonical_url": 0,
+        "posted_at": 0,
+        "external_job_id": 0
+      },
+      "expected_completeness": {
+        "company": 0.8,
+        "summary": 0.65,
+        "canonical_url": 0.9,
+        "posted_at": 0.4,
+        "external_job_id": 0.55
+      },
+      "recent_average_raw_count": 0.2,
+      "recent_nonzero_runs": 1,
+      "yield_trend": "down",
+      "warnings": [
+        "Shell network access is disabled in this Codex runtime. The deterministic scheduled-safe workflow requires shell network access."
+      ],
+      "alerts": []
+    },
+    "remote_frontend_jobs": {
+      "raw_count": 0,
+      "completeness": {
+        "company": 0,
+        "summary": 0,
+        "canonical_url": 0,
+        "posted_at": 0,
+        "external_job_id": 0
+      },
+      "expected_completeness": {
+        "company": 0.8,
+        "summary": 0.65,
+        "canonical_url": 0.9,
+        "posted_at": 0.4,
+        "external_job_id": 0.55
+      },
+      "recent_average_raw_count": 0,
+      "recent_nonzero_runs": 0,
+      "yield_trend": "up",
+      "warnings": [
+        "Shell network access is disabled in this Codex runtime. The deterministic scheduled-safe workflow requires shell network access."
+      ],
+      "alerts": []
+    },
+    "fourdayweek_frontend_remote": {
+      "raw_count": 0,
+      "completeness": {
+        "company": 0,
+        "summary": 0,
+        "canonical_url": 0,
+        "posted_at": 0,
+        "external_job_id": 0
+      },
+      "expected_completeness": {
+        "company": 0.8,
+        "summary": 0.65,
+        "canonical_url": 0.9,
+        "posted_at": 0.4,
+        "external_job_id": 0.55
+      },
+      "recent_average_raw_count": 0.2,
+      "recent_nonzero_runs": 1,
+      "yield_trend": "down",
+      "warnings": [
+        "Shell network access is disabled in this Codex runtime. The deterministic scheduled-safe workflow requires shell network access."
+      ],
+      "alerts": []
+    },
+    "ycombinator_jobs": {
+      "raw_count": 0,
+      "completeness": {
+        "company": 0,
+        "summary": 0,
+        "canonical_url": 0,
+        "posted_at": 0,
+        "external_job_id": 0
+      },
+      "expected_completeness": {
+        "company": 0.8,
+        "summary": 0.65,
+        "canonical_url": 0.9,
+        "posted_at": 0.4,
+        "external_job_id": 0.55
+      },
+      "recent_average_raw_count": 0,
+      "recent_nonzero_runs": 0,
+      "yield_trend": "up",
+      "warnings": [
+        "Shell network access is disabled in this Codex runtime. The deterministic scheduled-safe workflow requires shell network access."
+      ],
+      "alerts": []
+    },
+    "dice_frontend_remote": {
+      "raw_count": 0,
+      "completeness": {
+        "company": 0,
+        "summary": 0,
+        "canonical_url": 0,
+        "posted_at": 0,
+        "external_job_id": 0
+      },
+      "expected_completeness": {
+        "company": 0.8,
+        "summary": 0.65,
+        "canonical_url": 0.9,
+        "posted_at": 0.4,
+        "external_job_id": 0.55
+      },
+      "recent_average_raw_count": 18,
+      "recent_nonzero_runs": 1,
+      "yield_trend": "insufficient_history",
+      "warnings": [
+        "Shell network access is disabled in this Codex runtime. The deterministic scheduled-safe workflow requires shell network access."
+      ],
+      "alerts": []
+    },
+    "adzuna_remote_frontend": {
+      "raw_count": 0,
+      "completeness": {
+        "company": 0,
+        "summary": 0,
+        "canonical_url": 0,
+        "posted_at": 0,
+        "external_job_id": 0
+      },
+      "expected_completeness": {
+        "company": 0.95,
+        "summary": 0.85,
+        "canonical_url": 1,
+        "posted_at": 0.9,
+        "external_job_id": 0.9
+      },
+      "recent_average_raw_count": 0,
+      "recent_nonzero_runs": 0,
+      "yield_trend": "up",
+      "warnings": [
+        "Shell network access is disabled in this Codex runtime. The deterministic scheduled-safe workflow requires shell network access."
+      ],
+      "alerts": []
+    }
+  }
+}

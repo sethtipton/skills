@@ -1,24 +1,129 @@
 # Skills
 
-This repo currently contains `capture-website-assets`, a Codex skill for creating portfolio-ready website screenshots in a **fresh headless Chromium browser**.
+This repo contains three active Codex workspaces:
 
-It does **not** use your normal browser session, cookies, or logged-in profile.
+- `/Users/sethtipton/Documents/Sites/skills/capture-website-assets`
+- `/Users/sethtipton/Documents/Sites/skills/daily-frontend-study-guide`
+- `/Users/sethtipton/Documents/Sites/skills/job-watch`
 
-It also includes a local command builder page at [`index.html`](/Users/sethtipton/Documents/Sites/skills/index.html) that generates the exact `npm run capture -- ...` command from form inputs.
+The automation-heavy workspaces are repo-first. Their scripts, prompts, skills, config, and versioned automation files live here and should stay aligned with the live Codex app automation files in `~/.codex/automations/`.
 
 ## Repo Layout
 
 ```text
 skills/
+├── AGENTS.md
 ├── capture-website-assets/
-│   ├── SKILL.md
-│   ├── package.json
-│   ├── scripts/
-│   │   └── capture-website-assets.mjs
-│   └── references/
-│       └── capture-config.md
-└── README.md
+├── daily-frontend-study-guide/
+└── job-watch/
 ```
+
+## Daily Frontend Study Guide
+
+Purpose:
+
+- collect fresh front-end signals
+- build a dated brief
+- generate exactly four lessons
+- validate and persist the lesson outputs
+- write a standalone dated HTML report
+
+Scheduled behavior:
+
+- unattended
+- deterministic collection only
+- no Playwright, DevTools, browser fallback, or report-opening dependency
+
+Primary docs:
+
+- [daily study README](/Users/sethtipton/Documents/Sites/skills/daily-frontend-study-guide/README.md)
+- [daily study skill](/Users/sethtipton/Documents/Sites/skills/daily-frontend-study-guide/SKILL.md)
+- [daily study automation template](/Users/sethtipton/Documents/Sites/skills/daily-frontend-study-guide/automation/daily-frontend-study-guide.toml)
+
+## Job Watch
+
+Purpose:
+
+- build a candidate profile
+- fetch broadly from deterministic allowed sources
+- verify, hard-gate, score, and report jobs
+- keep dated artifacts that make unattended auditing possible
+
+Two modes:
+
+- scheduled-safe deterministic workflow for the 8 AM unattended run
+- separate manual browser-assisted enrichment workflow for repair or extra coverage
+
+Primary docs:
+
+- [job watch README](/Users/sethtipton/Documents/Sites/skills/job-watch/README.md)
+- [job watch skill](/Users/sethtipton/Documents/Sites/skills/job-watch/SKILL.md)
+- [job watch automation template](/Users/sethtipton/Documents/Sites/skills/job-watch/automation/job-watch.toml)
+
+## Live Automation Sync
+
+Repo versions to keep current:
+
+- [daily study automation template](/Users/sethtipton/Documents/Sites/skills/daily-frontend-study-guide/automation/daily-frontend-study-guide.toml)
+- [job watch automation template](/Users/sethtipton/Documents/Sites/skills/job-watch/automation/job-watch.toml)
+
+Live app-managed files:
+
+- [/Users/sethtipton/.codex/automations/daily-frontend-study/automation.toml](/Users/sethtipton/.codex/automations/daily-frontend-study/automation.toml)
+- [/Users/sethtipton/.codex/automations/job-watch/automation.toml](/Users/sethtipton/.codex/automations/job-watch/automation.toml)
+
+## Manual Testing
+
+Daily study:
+
+```bash
+cd /Users/sethtipton/Documents/Sites/skills/daily-frontend-study-guide
+npm install
+npm run study-collect -- --date YYYY-MM-DD
+npm run study-brief -- --date YYYY-MM-DD
+npm run daily-study -- --date YYYY-MM-DD --input-markdown-file /absolute/path/to/draft.md
+```
+
+In the Codex app, `Run now` should execute the same deterministic daily-study path and write the same dated artifacts.
+
+Daily thread command:
+
+- `Run the daily front-end study workflow using daily-frontend-study-guide/prompts/deep.md`
+
+Job watch scheduled-safe:
+
+```bash
+cd /Users/sethtipton/Documents/Sites/skills/job-watch
+npm install
+JOB_WATCH_EXECUTION_POLICY=scheduled_safe npm run job-watch
+```
+
+In the Codex app, `Run now` should execute the same scheduled-safe deterministic path, not the manual browser-assisted one.
+
+Job watch manual browser-assisted enrichment:
+
+```bash
+cd /Users/sethtipton/Documents/Sites/skills/job-watch
+npm run browser:codex-profile
+npm run job-import -- --input /absolute/path/to/import.json
+npm run job-evaluate
+npm run job-report
+```
+
+Before that manual enrichment run:
+
+- sign into LinkedIn in the dedicated browser window opened by `npm run browser:codex-profile`
+- keep that browser window open while Codex uses the manual browser-assisted prompt
+
+Daily thread commands:
+
+- `Run the job watch using job-watch/prompts/deep.md`
+- `Run the manual browser-assisted job-watch enrichment using job-watch/prompts/manual-browser-assist.md`
+
+Credential-dependent scheduled-safe sources:
+
+- USAJOBS needs `USAJOBS_API_KEY` plus `USAJOBS_USER_AGENT` or `JOB_WATCH_CONTACT_EMAIL`
+- Adzuna needs `ADZUNA_APP_ID` and `ADZUNA_APP_KEY`
 
 ## What `capture-website-assets` Does
 
@@ -86,13 +191,15 @@ Use these flags:
 
 - `--browser-width <px>`: viewport width before capture
 - `--browser-height <px>`: viewport height before capture
+- `--theme <mode>`: browser color scheme for sites that respond to `prefers-color-scheme`; use `light`, `dark`, or `auto`
 
 Example:
 
 ```bash
 npm run capture -- "https://example.com" \
   --browser-width 1440 \
-  --browser-height 1100
+  --browser-height 1100 \
+  --theme dark
 ```
 
 Use `--browser-width` to control the layout breakpoint. This is the main setting for how the site renders.
@@ -116,6 +223,7 @@ Example for a top `1000px` crop:
 npm run capture -- "https://example.com" \
   --browser-width 1440 \
   --browser-height 1100 \
+  --theme dark \
   --top-height 1000
 ```
 
@@ -125,6 +233,7 @@ Example for a taller hero crop:
 npm run capture -- "https://example.com" \
   --browser-width 1600 \
   --browser-height 1200 \
+  --theme light \
   --top-height 1400
 ```
 
@@ -271,6 +380,7 @@ See also:
 npm run capture -- "<url>" \
   --browser-width <px> \
   --browser-height <px> \
+  --theme <light|dark|auto> \
   --top-height <px> \
   --output-width <px> \
   --full-output-width <px> \

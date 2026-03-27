@@ -73,6 +73,7 @@ function printUsage() {
 Options:
   --browser-width <px>      Browser viewport width before capture (default: 1440)
   --browser-height <px>     Browser viewport height before capture (default: 1100)
+  --theme <mode>            Browser color scheme: light, dark, or auto (default: light)
   --output-dir <path>       Directory for generated files (default: ./screenshots/<slug>)
   --slug <value>            Output slug override
   --top-height <px>         Crop height for the top-section image (default: 1000)
@@ -92,6 +93,13 @@ function parseNumber(value, flagName) {
     throw new Error(`Invalid value for ${flagName}: ${value}`);
   }
   return parsed;
+}
+
+function parseTheme(value, flagName) {
+  if (value === 'light' || value === 'dark' || value === 'auto') {
+    return value;
+  }
+  throw new Error(`Invalid value for ${flagName}: ${value}`);
 }
 
 function slugifyUrl(input) {
@@ -114,6 +122,7 @@ function resolveCliArgs(argv) {
   const options = {
     browserWidth: 1440,
     browserHeight: 1100,
+    theme: 'light',
     topHeight: 1000,
     outputWidth: 1200,
     fullOutputWidth: null,
@@ -151,6 +160,9 @@ function resolveCliArgs(argv) {
         break;
       case '--browser-height':
         options.browserHeight = parseNumber(nextValue, token);
+        break;
+      case '--theme':
+        options.theme = parseTheme(nextValue, token);
         break;
       case '--width':
         options.browserWidth = parseNumber(nextValue, token);
@@ -361,7 +373,7 @@ async function main() {
       width: options.browserWidth,
       height: options.browserHeight,
     },
-    colorScheme: 'light',
+    ...(options.theme === 'auto' ? {} : { colorScheme: options.theme }),
     reducedMotion: 'reduce',
     javaScriptEnabled: true,
     serviceWorkers: 'block',
@@ -439,6 +451,7 @@ async function main() {
     ]);
 
     console.log(`Viewport: ${options.browserWidth}x${options.browserHeight}`);
+    console.log(`Theme: ${options.theme}`);
     console.log(`Full: ${fullInfo.filePath} (${fullInfo.width}x${fullInfo.height}, ${formatBytes(fullInfo.bytes)})`);
     console.log(`Top: ${topInfo.filePath} (${topInfo.width}x${topInfo.height}, ${formatBytes(topInfo.bytes)})`);
   } finally {

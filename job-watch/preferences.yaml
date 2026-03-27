@@ -1,0 +1,35 @@
+preferences:
+  remote_policy: remote_first
+  preferred_timezones:
+    - America/New_York
+    - America/Chicago
+    - America/Denver
+    - America/Los_Angeles
+  allowed_countries:
+    - USA
+  hybrid_radius_miles: 50
+  salary_floor_base_usd: 130000
+  salary_floor_contract_usd: 140000
+  employment_types:
+    - full_time
+    - contract
+  minimum_confidence_for_report: 0.6
+  minimum_source_trust_for_report: medium
+  require_live_verification_for_report: true
+  require_company_name_for_report: true
+  require_apply_url_for_report: true
+  include_stretch_matches: true
+  max_report_items:
+    strong_matches: 8
+    stretch_matches: 5
+    quick_look: 6
+  report_sections:
+    - strong_matches
+    - stretch_matches
+    - quick_look
+    - rejected_summary
+    - source_issues
+  browser_collection:
+    allow_linkedin: true
+    allow_challenge_pages_via_browser: true
+    require_isolated_context: true

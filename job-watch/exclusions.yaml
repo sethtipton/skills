@@ -1,0 +1,34 @@
+hard_negative_rules:
+  title_patterns:
+    - "\\bjunior\\b"
+    - "\\bmid[- ]level\\b"
+    - "\\bwordpress\\b"
+    - "\\bphp\\b"
+    - "\\bqa\\b"
+    - "\\bdata scientist\\b"
+    - "\\bembedded\\b"
+    - "\\bmobile ios\\b"
+    - "\\bandroid\\b"
+
+  description_patterns:
+    - "TS/SCI"
+    - "security clearance required"
+    - "must relocate"
+    - "daily travel required"
+    - "commission only"
+
+  company_patterns:
+    - "staffing"
+    - "recruiting"
+    - "talent solutions"
+
+  reasons:
+    wordpress_only: "WordPress-heavy role outside target scope"
+    php_only: "PHP-focused role outside target scope"
+    backend_heavy: "Backend-heavy role outside target scope"
+    mobile_native: "Mobile-native role outside target scope"
+    data_science: "Data-science role outside target scope"
+    qa_only: "QA-only role outside target scope"
+    clearance_required: "Security clearance requirement"
+    relocation_required: "Relocation requirement"
+    commission_heavy: "Compensation structure outside target preference"

@@ -1,0 +1,110 @@
+profiles:
+  - id: frontend_platform
+    enabled: true
+    role_family: frontend_platform
+    target_titles:
+      - Senior Front-End Engineer
+      - Senior Frontend Engineer
+      - Senior Front-End Developer
+      - Frontend Platform Engineer
+      - Design Systems Engineer
+      - Product UI Engineer
+    adjacent_titles:
+      - UI Engineer
+      - UI Developer
+      - Frontend Engineer
+      - Lead Frontend Engineer
+      - Lead Front-End Engineer
+      - Senior Software Engineer, Frontend
+      - Software Engineer, Frontend
+      - Staff Frontend Engineer
+      - Staff Front-End Engineer
+      - Principal Frontend Engineer
+      - Design System Engineer
+      - Web Platform Engineer
+      - UI Platform Engineer
+      - Senior Product Engineer
+    search_terms:
+      - front end
+      - frontend
+      - react typescript
+      - software engineer frontend
+      - frontend platform
+      - design systems
+      - design tokens
+      - component library
+      - storybook
+      - accessibility
+      - web performance
+      - react testing library
+      - product ui
+    minimum_seniority: senior
+    allowed_seniority:
+      - senior
+      - lead
+      - staff
+      - principal
+    must_have_skill_clusters:
+      - frontend_core
+    nice_to_have_skill_clusters:
+      - design_systems
+      - accessibility
+      - performance
+      - testing
+      - frontend_platform
+    hard_exclusions:
+      - wordpress_only
+      - php_only
+      - backend_heavy
+      - embedded
+    stretch_mode: moderate
+    max_stretch_gap: 1
+
+  - id: product_ui_systems
+    enabled: true
+    role_family: product_ui
+    target_titles:
+      - Product UI Engineer
+      - Senior UI Engineer
+      - Senior Frontend Engineer
+      - Design Systems Engineer
+      - User Interface Engineer
+    adjacent_titles:
+      - UI Developer
+      - Web UI Engineer
+      - Senior Product Engineer
+      - Frontend Product Engineer
+      - Staff UI Engineer
+      - Lead UI Engineer
+      - Lead Frontend Engineer
+      - Senior Software Engineer, Frontend
+      - Software Engineer, Frontend
+    search_terms:
+      - ui engineer
+      - product ui
+      - design system
+      - component library
+      - design tokens
+      - storybook
+      - accessibility react
+      - software engineer frontend
+      - react typescript
+      - web performance
+    minimum_seniority: senior
+    allowed_seniority:
+      - senior
+      - lead
+      - staff
+    must_have_skill_clusters:
+      - frontend_core
+    nice_to_have_skill_clusters:
+      - design_systems
+      - accessibility
+      - collaboration
+      - testing
+    hard_exclusions:
+      - mobile_native
+      - data_science
+      - qa_only
+    stretch_mode: moderate
+    max_stretch_gap: 1

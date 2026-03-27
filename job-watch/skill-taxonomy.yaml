@@ -1,0 +1,84 @@
+skill_clusters:
+  frontend_core:
+    aliases:
+      - React
+      - Next.js
+      - NextJS
+      - TypeScript
+      - JavaScript
+      - HTML
+      - CSS
+      - SCSS
+      - Sass
+      - Tailwind
+      - Redux
+      - GraphQL
+      - TanStack Query
+      - Vite
+      - Web Components
+
+  design_systems:
+    aliases:
+      - design systems
+      - component libraries
+      - component library
+      - Storybook
+      - design tokens
+      - shared components
+      - component API design
+      - visual regression
+      - reusable primitives
+
+  accessibility:
+    aliases:
+      - accessibility
+      - WCAG
+      - WCAG 2.2 AA
+      - semantic HTML
+      - ARIA
+      - screen reader
+      - keyboard testing
+
+  performance:
+    aliases:
+      - performance
+      - Core Web Vitals
+      - Lighthouse
+      - rendering strategy
+      - asset loading
+      - performance profiling
+      - bundle optimization
+      - code splitting
+      - lazy loading
+
+  testing:
+    aliases:
+      - Playwright
+      - Cypress
+      - Jest
+      - Vitest
+      - React Testing Library
+      - testing
+
+  frontend_platform:
+    aliases:
+      - front-end architecture
+      - frontend architecture
+      - engineering standards
+      - reusable UI
+      - shared components
+      - platform
+      - monorepo
+      - turborepo
+      - pnpm
+      - developer experience
+      - internal tooling
+
+  collaboration:
+    aliases:
+      - Figma
+      - Jira
+      - mentorship
+      - code reviews
+      - documentation
+      - cross-team collaboration

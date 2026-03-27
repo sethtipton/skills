@@ -1,0 +1,11 @@
+version = 1
+id = "job-watch"
+kind = "cron"
+name = "Job Watch"
+prompt = "Use [$job-watch](/Users/sethtipton/Documents/Sites/skills/job-watch/SKILL.md) to run today's scheduled-safe job-watch workflow. Set JOB_WATCH_EXECUTION_POLICY=scheduled_safe, use the active writable state root automatically, stay inside deterministic supported scheduled-safe sources only, fetch broadly until those sources are exhausted, and treat success as writing coherent raw, evaluated, rejected, source-health, source-QA, markdown, and standalone HTML artifacts plus a dated run bundle. Return a compact summary with the report path, surfaced counts, and any source failures. Browser opening is optional best effort only."
+status = "ACTIVE"
+rrule = "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR,SA,SU;BYHOUR=8;BYMINUTE=0"
+model = "gpt-5.4"
+reasoning_effort = "medium"
+execution_environment = "local"
+cwds = ["/Users/sethtipton/Documents/Sites/skills/job-watch"]

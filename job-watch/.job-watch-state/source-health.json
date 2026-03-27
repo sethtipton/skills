@@ -1,0 +1,93 @@
+{
+  "builtin_frontend_remote": {
+    "last_checked_at": "2026-03-27T12:03:00.630Z",
+    "ok": false,
+    "source_url": "https://builtin.com/jobs/remote/senior/expert-leader?search=front+end&city=Kent&state=Ohio&country=USA&allLocations=true",
+    "mode": "http",
+    "note": "Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection."
+  },
+  "usajobs_federal": {
+    "last_checked_at": "2026-03-27T12:03:00.630Z",
+    "ok": false,
+    "source_url": "https://www.usajobs.gov/",
+    "mode": "http",
+    "note": "Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection."
+  },
+  "usajobs_tech_portal": {
+    "last_checked_at": "2026-03-27T12:03:00.630Z",
+    "ok": false,
+    "source_url": "https://tech.usajobs.gov/",
+    "mode": "http",
+    "note": "Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection."
+  },
+  "remotive_remote_jobs": {
+    "last_checked_at": "2026-03-27T12:03:00.630Z",
+    "ok": false,
+    "source_url": "https://remotive.com/remote-jobs",
+    "mode": "http",
+    "note": "Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection."
+  },
+  "fourdayweek_frontend_remote": {
+    "last_checked_at": "2026-03-27T12:03:00.630Z",
+    "ok": false,
+    "source_url": "https://4dayweek.io/remote-jobs/frontend-engineer",
+    "mode": "http",
+    "note": "Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection."
+  },
+  "dice_frontend_remote": {
+    "last_checked_at": "2026-03-27T12:03:00.630Z",
+    "ok": false,
+    "source_url": "https://www.dice.com/jobs?q=senior%20frontend%20engineer&location=Remote%2C%20US",
+    "mode": "http",
+    "note": "Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection."
+  },
+  "adzuna_remote_frontend": {
+    "last_checked_at": "2026-03-27T12:03:00.630Z",
+    "ok": false,
+    "source_url": "https://www.adzuna.com/search?q=frontend+developer&w=remote",
+    "mode": "http",
+    "note": "Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection."
+  },
+  "himalayas_worldwide_web": {
+    "last_checked_at": "2026-03-27T12:03:00.630Z",
+    "ok": false,
+    "source_url": "https://himalayas.app/jobs/worldwide/web?experience=mid-level%2Csenior&salary=130000%2C200000&type=full-time&sort=recent",
+    "mode": "http",
+    "note": "Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection."
+  },
+  "weworkremotely_frontend_us": {
+    "last_checked_at": "2026-03-27T12:03:00.630Z",
+    "ok": false,
+    "source_url": "https://weworkremotely.com/categories/remote-front-end-programming-jobs",
+    "mode": "http",
+    "note": "Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection."
+  },
+  "remoteok_frontpage": {
+    "last_checked_at": "2026-03-27T12:03:00.630Z",
+    "ok": false,
+    "source_url": "https://remoteok.com/",
+    "mode": "http",
+    "note": "Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection."
+  },
+  "ohio_state_it_taleo": {
+    "last_checked_at": "2026-03-27T12:03:00.630Z",
+    "ok": false,
+    "source_url": "https://dasstateoh.taleo.net/careersection/oh_ext/jobsearch.ftl?lang=en",
+    "mode": "http",
+    "note": "Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection."
+  },
+  "remote_frontend_jobs": {
+    "last_checked_at": "2026-03-27T12:03:00.630Z",
+    "ok": false,
+    "source_url": "https://www.remotefrontendjobs.com/",
+    "mode": "http",
+    "note": "Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection."
+  },
+  "ycombinator_jobs": {
+    "last_checked_at": "2026-03-27T12:03:00.630Z",
+    "ok": false,
+    "source_url": "https://www.ycombinator.com/jobs",
+    "mode": "http",
+    "note": "Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection."
+  }
+}

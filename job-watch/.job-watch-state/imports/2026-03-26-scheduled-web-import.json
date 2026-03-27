@@ -1,0 +1,125 @@
+[
+  {
+    "source_id": "builtin_frontend_remote",
+    "title": "Staff Frontend Software Engineer",
+    "company": "Bestow",
+    "location": "Remote or Hybrid, US",
+    "employment_type": "full_time",
+    "compensation": "$202,000-$238,000 + equity",
+    "url": "https://www.builtincolorado.com/job/staff-frontend-software-engineer/8293470",
+    "canonical_url": "https://jobs.ashbyhq.com/bestow/92bcb601-4ad7-418d-b416-e37f2c33e376",
+    "external_job_id": "8293470",
+    "posted_at": "2026-03-20T00:00:00Z",
+    "remote_policy": "remote_or_hybrid",
+    "summary": "Staff frontend platform role for a remote-or-hybrid US team focused on complex UI architecture, performance, testing, and mentorship.",
+    "raw_text": "Bestow is hiring a Staff Frontend Software Engineer. The Built In listing says the role is remote or hybrid in the US with compensation of $202,000-$238,000. The work centers on evolving the frontend platform, architecting complex UIs, mentoring engineers, and driving performance and testing improvements.",
+    "verification": {
+      "ok": true,
+      "method": "web",
+      "checked_at": "2026-03-26T18:02:02Z",
+      "final_url": "https://www.builtincolorado.com/job/staff-frontend-software-engineer/8293470"
+    }
+  },
+  {
+    "source_id": "builtin_frontend_remote",
+    "title": "Senior Frontend Platform Engineer, App Platform",
+    "company": "Calendly",
+    "location": "Remote - US",
+    "employment_type": "full_time",
+    "compensation": "$224,400-$283,800",
+    "url": "https://builtin.com/job/senior-frontend-platform-engineer-app-platform/8608476",
+    "canonical_url": "https://job-boards.greenhouse.io/calendly/jobs/8440796002?gh_jid=8440796002",
+    "external_job_id": "8608476",
+    "posted_at": "2026-03-23T00:00:00Z",
+    "remote_policy": "remote",
+    "summary": "Senior frontend platform role building shared React architecture, real-time UX infrastructure, package ecosystems, and developer tooling for Calendly's product platform.",
+    "raw_text": "Calendly is hiring a Senior Frontend Platform Engineer, App Platform, remotely in the United States. The role emphasizes React, TypeScript, Webpack, shared frontend packages, architecture, real-time UX infrastructure, migrations, CI/CD, Storybook, and platform-level engineering leadership. Compensation is listed at $224,400-$283,800 annually.",
+    "verification": {
+      "ok": true,
+      "method": "web",
+      "checked_at": "2026-03-26T18:02:02Z",
+      "final_url": "https://job-boards.greenhouse.io/calendly/jobs/8440796002?gh_jid=8440796002"
+    }
+  },
+  {
+    "source_id": "remotive_remote_jobs",
+    "title": "Senior Frontend Engineer, Design System",
+    "company": "Upstart",
+    "location": "Remote, United States",
+    "employment_type": "full_time",
+    "compensation": "$163,600-$226,400 + bonus + equity",
+    "url": "https://remotive.com/remote/jobs/software-dev/senior-frontend-engineer-2573879",
+    "canonical_url": "https://careers.upstart.com/jobs/senior-frontend-engineer",
+    "external_job_id": "2573879",
+    "remote_policy": "remote",
+    "summary": "Senior frontend role on Upstart's frontend platform team focused on design systems, accessible components, TypeScript, Storybook, and design-engineering collaboration.",
+    "raw_text": "Upstart is hiring a Senior Frontend Engineer, Design System, for a Remote-United States position. The role covers design system evolution, accessible and performant UI components, TypeScript, semantic HTML/CSS, Storybook, testing frameworks, and collaboration across frontend platform work. The salary range is $163,600-$226,400 and the company notes most employees can work anywhere in the US, including Ohio.",
+    "verification": {
+      "ok": true,
+      "method": "web",
+      "checked_at": "2026-03-26T18:02:02Z",
+      "final_url": "https://careers.upstart.com/jobs/senior-frontend-engineer"
+    }
+  },
+  {
+    "source_id": "himalayas_worldwide_web",
+    "title": "Staff Frontend Web Application Engineer",
+    "company": "TeamSnap",
+    "location": "Remote, USA",
+    "employment_type": "full_time",
+    "compensation": "$200,000",
+    "url": "https://himalayas.app/companies/teamsnap/jobs/staff-frontend-web-application-engineer/",
+    "canonical_url": "https://jobs.lever.co/teamsnap/3764fbea-ddec-4d92-a673-2c2bd1737bde",
+    "external_job_id": "3764fbea-ddec-4d92-a673-2c2bd1737bde",
+    "remote_policy": "remote",
+    "summary": "Staff frontend web application role for a fully remote US team building TypeScript and React SPAs, design systems, performance improvements, and test infrastructure.",
+    "raw_text": "TeamSnap is hiring a Staff Frontend Web Application Engineer for a fully remote US team. The role focuses on production-scale TypeScript and React SPAs, reusable and accessible design-system components, REST APIs, performance optimization, CI/CD, testing, mentoring, and staff-level technical leadership. The listing excludes some states, but Ohio is not in the excluded set and compensation is $200,000 inclusive of base and bonus.",
+    "verification": {
+      "ok": true,
+      "method": "web",
+      "checked_at": "2026-03-26T18:02:02Z",
+      "final_url": "https://himalayas.app/companies/teamsnap/jobs/staff-frontend-web-application-engineer/"
+    }
+  },
+  {
+    "source_id": "weworkremotely_frontend_us",
+    "title": "Senior Frontend Engineer",
+    "company": "Level",
+    "location": "Fully remote, worldwide with 5 hours overlap with US Eastern time",
+    "employment_type": "full_time",
+    "compensation": "$180,000 USD",
+    "url": "https://weworkremotely.com/remote-jobs/level-senior-frontend-engineer",
+    "canonical_url": "https://tally.so/r/ODAKrA",
+    "external_job_id": "level-senior-frontend-engineer",
+    "posted_at": "2026-03-03T00:00:00Z",
+    "remote_policy": "remote",
+    "summary": "Senior frontend role at a small remote team working on complex real-time device-management UI, TypeScript, React, Next.js, GraphQL, WebRTC, and large surface-area product ownership.",
+    "raw_text": "Level is hiring a Senior Frontend Engineer. The We Work Remotely listing describes complex real-time UI work across WebRTC remote control, automation workflows, AI-powered features, dashboards, and large-scale device management. The stack includes TypeScript, React, Next.js, and GraphQL. Compensation is $180,000 and the role requires at least five hours overlap with US Eastern time.",
+    "verification": {
+      "ok": true,
+      "method": "web",
+      "checked_at": "2026-03-26T18:02:02Z",
+      "final_url": "https://weworkremotely.com/remote-jobs/level-senior-frontend-engineer"
+    }
+  },
+  {
+    "source_id": "remotive_remote_jobs",
+    "title": "Senior Frontend Engineer",
+    "company": "EZ Texting",
+    "location": "Remote, USA",
+    "employment_type": "full_time",
+    "compensation": "$112,205-$198,009",
+    "url": "https://remotive.com/remote/jobs/software-development/senior-frontend-engineer-3541024",
+    "canonical_url": "https://remotive.com/remote/jobs/software-development/senior-frontend-engineer-3541024",
+    "external_job_id": "3541024",
+    "remote_policy": "remote",
+    "summary": "Senior frontend role using Angular and React, but the posting states the role is limited to a list of states that does not include Ohio.",
+    "raw_text": "EZ Texting is hiring a remote Senior Frontend Engineer with Angular and React experience. The listing says the role is currently only open to CA, NY, TX, MA, WA, GA, PA, FL, TN, DC, and MO, and cannot consider candidates outside those states. That excludes Ohio.",
+    "verification": {
+      "ok": true,
+      "method": "web",
+      "checked_at": "2026-03-26T18:02:02Z",
+      "final_url": "https://remotive.com/remote/jobs/software-development/senior-frontend-engineer-3541024"
+    }
+  }
+]

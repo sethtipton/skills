@@ -289,6 +289,14 @@
                 Browser height
                 <input id="browserHeight" name="browserHeight" type="number" min="1" step="1" />
               </label>
+              <label>
+                Theme
+                <select id="theme" name="theme">
+                  <option value="light">Light</option>
+                  <option value="dark">Dark</option>
+                  <option value="auto">Auto</option>
+                </select>
+              </label>
             </div>
           </div>
 
@@ -420,6 +428,7 @@
         url: "https://example.com",
         browserWidth: "1440",
         browserHeight: "1100",
+        theme: "light",
         topHeight: "1000",
         outputWidth: "1200",
         fullOutputWidth: "",
@@ -437,6 +446,7 @@
         url: document.getElementById("url"),
         browserWidth: document.getElementById("browserWidth"),
         browserHeight: document.getElementById("browserHeight"),
+        theme: document.getElementById("theme"),
         topHeight: document.getElementById("topHeight"),
         outputWidth: document.getElementById("outputWidth"),
         fullOutputWidth: document.getElementById("fullOutputWidth"),
@@ -492,6 +502,7 @@
         const orderedFlags = [
           ["browserWidth", "--browser-width"],
           ["browserHeight", "--browser-height"],
+          ["theme", "--theme"],
           ["topHeight", "--top-height"],
           ["outputWidth", "--output-width"],
           ["fullOutputWidth", "--full-output-width"],
@@ -522,6 +533,7 @@
         const topWidth = values.topOutputWidth || values.outputWidth || "default";
         notes.innerHTML = `
           <div>Browser viewport: <span class="mono">${values.browserWidth || "?"}x${values.browserHeight || "?"}</span></div>
+          <div>Browser theme: <span class="mono">${values.theme || "light"}</span></div>
           <div>Top crop height: <span class="mono">${values.topHeight || "?"}px</span></div>
           <div>Saved full-page width: <span class="mono">${fullWidth}px</span></div>
           <div>Saved top-image width: <span class="mono">${topWidth}px</span></div>

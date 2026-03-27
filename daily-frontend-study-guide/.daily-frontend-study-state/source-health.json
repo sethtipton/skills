@@ -1,0 +1,34 @@
+{
+  "mdn_blog": {
+    "last_checked_at": "2026-03-27T14:15:00.000Z",
+    "ok": true,
+    "source_url": "https://developer.mozilla.org/en-US/blog/rss.xml",
+    "final_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Resource_management",
+    "mode": "http",
+    "note": "Collected via Codex web access because shell network access was disabled."
+  },
+  "chrome_for_developers": {
+    "last_checked_at": "2026-03-27T14:15:00.000Z",
+    "ok": true,
+    "source_url": "https://developer.chrome.com/blog/feed.xml",
+    "final_url": "https://developer.chrome.com/blog/focusgroup-rfc?hl=en",
+    "mode": "http",
+    "note": "Collected via Codex web access because shell network access was disabled."
+  },
+  "react_releases": {
+    "last_checked_at": "2026-03-27T14:15:00.000Z",
+    "ok": true,
+    "source_url": "https://api.github.com/repos/facebook/react/releases",
+    "final_url": "https://github.com/facebook/react/releases/tag/v19.2.0",
+    "mode": "http",
+    "note": "Collected via Codex web access because shell network access was disabled."
+  },
+  "react_blog": {
+    "last_checked_at": "2026-03-27T14:15:00.000Z",
+    "ok": true,
+    "source_url": "https://react.dev/blog",
+    "final_url": "https://react.dev/reference/react/Activity",
+    "mode": "http",
+    "note": "Collected via Codex web access because shell network access was disabled."
+  }
+}

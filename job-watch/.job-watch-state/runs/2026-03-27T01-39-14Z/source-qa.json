@@ -1,0 +1,173 @@
+{
+  "generated_at": "2026-03-27T01:39:14.179Z",
+  "execution_policy": "scheduled_safe",
+  "sources": {
+    "builtin_frontend_remote": {
+      "raw_count": 24,
+      "completeness": {
+        "company": 1,
+        "summary": 1,
+        "canonical_url": 1,
+        "posted_at": 0,
+        "external_job_id": 1
+      },
+      "expected_completeness": {
+        "company": 0.8,
+        "summary": 0.65,
+        "canonical_url": 0.9,
+        "posted_at": 0.4,
+        "external_job_id": 0.55
+      },
+      "recent_average_raw_count": 0,
+      "recent_nonzero_runs": 0,
+      "yield_trend": "up",
+      "warnings": [],
+      "alerts": [
+        "Posted at completeness is 0% against expected 40% for this source."
+      ]
+    },
+    "usajobs_federal": {
+      "raw_count": 0,
+      "completeness": {
+        "company": 0,
+        "summary": 0,
+        "canonical_url": 0,
+        "posted_at": 0,
+        "external_job_id": 0
+      },
+      "expected_completeness": {
+        "company": 0.95,
+        "summary": 0.85,
+        "canonical_url": 1,
+        "posted_at": 0.9,
+        "external_job_id": 0.9
+      },
+      "recent_average_raw_count": 0,
+      "recent_nonzero_runs": 0,
+      "yield_trend": "up",
+      "warnings": [
+        "USAJOBS_API_KEY and USAJOBS_USER_AGENT or JOB_WATCH_CONTACT_EMAIL are required for the official USAJOBS connector."
+      ],
+      "alerts": []
+    },
+    "usajobs_tech_portal": {
+      "raw_count": 0,
+      "completeness": {
+        "company": 0,
+        "summary": 0,
+        "canonical_url": 0,
+        "posted_at": 0,
+        "external_job_id": 0
+      },
+      "expected_completeness": {
+        "company": 0.95,
+        "summary": 0.85,
+        "canonical_url": 1,
+        "posted_at": 0.9,
+        "external_job_id": 0.9
+      },
+      "recent_average_raw_count": 0,
+      "recent_nonzero_runs": 0,
+      "yield_trend": "up",
+      "warnings": [
+        "USAJOBS_API_KEY and USAJOBS_USER_AGENT or JOB_WATCH_CONTACT_EMAIL are required for the official USAJOBS connector."
+      ],
+      "alerts": []
+    },
+    "remotive_remote_jobs": {
+      "raw_count": 1,
+      "completeness": {
+        "company": 1,
+        "summary": 1,
+        "canonical_url": 1,
+        "posted_at": 1,
+        "external_job_id": 1
+      },
+      "expected_completeness": {
+        "company": 0.8,
+        "summary": 0.65,
+        "canonical_url": 0.9,
+        "posted_at": 0.4,
+        "external_job_id": 0.55
+      },
+      "recent_average_raw_count": 0,
+      "recent_nonzero_runs": 0,
+      "yield_trend": "up",
+      "warnings": [],
+      "alerts": []
+    },
+    "fourdayweek_frontend_remote": {
+      "raw_count": 1,
+      "completeness": {
+        "company": 1,
+        "summary": 1,
+        "canonical_url": 1,
+        "posted_at": 1,
+        "external_job_id": 0
+      },
+      "expected_completeness": {
+        "company": 0.8,
+        "summary": 0.65,
+        "canonical_url": 0.9,
+        "posted_at": 0.4,
+        "external_job_id": 0.55
+      },
+      "recent_average_raw_count": 0,
+      "recent_nonzero_runs": 0,
+      "yield_trend": "up",
+      "warnings": [],
+      "alerts": [
+        "External job id completeness is 0% against expected 55% for this source."
+      ]
+    },
+    "dice_frontend_remote": {
+      "raw_count": 18,
+      "completeness": {
+        "company": 1,
+        "summary": 1,
+        "canonical_url": 1,
+        "posted_at": 0,
+        "external_job_id": 0
+      },
+      "expected_completeness": {
+        "company": 0.8,
+        "summary": 0.65,
+        "canonical_url": 0.9,
+        "posted_at": 0.4,
+        "external_job_id": 0.55
+      },
+      "recent_average_raw_count": null,
+      "recent_nonzero_runs": 0,
+      "yield_trend": "insufficient_history",
+      "warnings": [],
+      "alerts": [
+        "Posted at completeness is 0% against expected 40% for this source.",
+        "External job id completeness is 0% against expected 55% for this source."
+      ]
+    },
+    "adzuna_remote_frontend": {
+      "raw_count": 0,
+      "completeness": {
+        "company": 0,
+        "summary": 0,
+        "canonical_url": 0,
+        "posted_at": 0,
+        "external_job_id": 0
+      },
+      "expected_completeness": {
+        "company": 0.95,
+        "summary": 0.85,
+        "canonical_url": 1,
+        "posted_at": 0.9,
+        "external_job_id": 0.9
+      },
+      "recent_average_raw_count": 0,
+      "recent_nonzero_runs": 0,
+      "yield_trend": "up",
+      "warnings": [
+        "ADZUNA_APP_ID and ADZUNA_APP_KEY are required for the official Adzuna connector."
+      ],
+      "alerts": []
+    }
+  }
+}

@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Daily Frontend Study Guide</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f5efe6;
+        --surface: rgba(255, 252, 248, 0.88);
+        --surface-strong: #fffaf2;
+        --ink: #1f2521;
+        --muted: #5d6a63;
+        --line: rgba(50, 63, 56, 0.14);
+        --accent: #2e6b5b;
+        --accent-soft: rgba(46, 107, 91, 0.12);
+        --highlight: #b97338;
+        --shadow: 0 24px 80px rgba(39, 46, 41, 0.12);
+        --radius: 3px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Avenir Next", "Segoe UI", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at top left, rgba(185, 115, 56, 0.14), transparent 30%),
+          radial-gradient(circle at top right, rgba(46, 107, 91, 0.16), transparent 26%),
+          linear-gradient(180deg, #f8f3ec 0%, #efe6d8 100%);
+      }
+
+      main {
+        width: min(1180px, calc(100% - 32px));
+        margin: 32px auto 64px;
+        display: grid;
+        gap: 12px;
+      }
+
+      .hero,
+      .report-section,
+      .report-nav {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(10px);
+      }
+
+      .hero {
+        padding: 30px;
+        display: grid;
+        gap: 18px;
+      }
+
+      .hero h1 {
+        margin: 0;
+        font-size: clamp(2.6rem, 6vw, 4.6rem);
+        line-height: 0.94;
+        letter-spacing: -0.05em;
+      }
+
+      .report-section {
+        padding: 22px;
+        display: grid;
+        gap: 16px;
+      }
+
+      .report-nav {
+        padding: 18px 22px;
+        display: grid;
+        grid-template-columns: 56px minmax(0, 1fr) 56px;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .report-nav__center {
+        display: grid;
+        gap: 10px;
+        justify-items: center;
+        text-align: center;
+      }
+
+      .report-nav__center h2 {
+        margin: 0;
+        font-size: 1.8rem;
+        line-height: 1;
+      }
+
+      .report-nav__arrow {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 56px;
+        height: 56px;
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        color: var(--ink);
+        text-decoration: none;
+        font-size: 1.8rem;
+        background: rgba(255, 255, 255, 0.72);
+      }
+
+      .report-nav__arrow--disabled {
+        color: rgba(31, 37, 33, 0.28);
+      }
+
+      .report-nav__recent {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .report-nav__chip {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 34px;
+        padding: 6px 12px;
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        color: var(--ink);
+        text-decoration: none;
+        background: var(--surface-strong);
+      }
+
+      .report-nav__chip--current {
+        border-color: rgba(46, 107, 91, 0.28);
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-weight: 700;
+      }
+
+      .section-note {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      .report-section--collapsible {
+        gap: 0;
+      }
+
+      .report-section--collapsible[open] {
+        gap: 16px;
+      }
+
+      .section-heading {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 16px;
+      }
+
+      .section-heading--summary {
+        cursor: pointer;
+        list-style: none;
+        user-select: none;
+        position: relative;
+        padding-right: 42px;
+      }
+
+      .section-heading--summary::-webkit-details-marker,
+      .lesson-card__summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .section-heading--summary::after,
+      .lesson-card__summary::after {
+        content: "";
+        position: absolute;
+        right: 16px;
+        top: 50%;
+        width: 10px;
+        height: 10px;
+        border-right: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
+        transform: translateY(-65%) rotate(45deg);
+        transition: transform 180ms ease, opacity 180ms ease;
+        opacity: 0.72;
+      }
+
+      .report-section--collapsible[open] > .section-heading--summary::after,
+      .lesson-card[open] > .lesson-card__summary::after {
+        transform: translateY(-35%) rotate(225deg);
+        opacity: 1;
+      }
+
+      .section-heading h2 {
+        margin: 0;
+        font-size: 1.3rem;
+      }
+
+      .section-heading span {
+        min-width: 40px;
+        padding: 6px 10px;
+        border-radius: 3px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        text-align: center;
+        font-weight: 700;
+      }
+
+      .lesson-list {
+        display: grid;
+        gap: 12px;
+      }
+
+      .lesson-card,
+      .source-card {
+        background: var(--surface-strong);
+        border: 1px solid var(--line);
+        border-radius: 3px;
+      }
+
+      .lesson-card {
+        overflow: hidden;
+      }
+
+      .lesson-card__summary {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: center;
+        position: relative;
+        cursor: pointer;
+        padding: 18px 48px 18px 18px;
+      }
+
+      .lesson-card__summary h2,
+      .source-card h3 {
+        margin: 6px 0 0;
+        font-size: 1.2rem;
+        line-height: 1.2;
+      }
+
+      .lesson-card__toggle {
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+
+      .lesson-card__body {
+        padding: 18px;
+        border-top: 1px solid var(--line);
+        display: grid;
+        gap: 14px;
+      }
+
+      .lesson-field {
+        display: grid;
+        gap: 8px;
+      }
+
+      .lesson-field h4 {
+        margin: 0;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+      }
+
+      .lesson-field p,
+      .lesson-field ul {
+        margin: 0;
+        line-height: 1.65;
+      }
+
+      .lesson-field ul {
+        padding-left: 18px;
+      }
+
+      .source-links {
+        overflow-wrap: anywhere;
+      }
+
+      .lesson-field a,
+      .source-card a {
+        color: var(--accent);
+      }
+
+      .lesson-field code {
+        background: rgba(32, 37, 33, 0.06);
+        padding: 2px 6px;
+        border-radius: 3px;
+      }
+
+      .lesson-field--code pre {
+        margin: 0;
+        padding: 14px;
+        overflow-x: auto;
+        background: #17211d;
+        color: #f4f1ea;
+        border-radius: 3px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .lesson-field__header {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .copy-button {
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.72);
+        border-radius: 3px;
+        padding: 8px 12px;
+        font: inherit;
+        cursor: pointer;
+      }
+
+      .source-grid {
+        display: grid;
+        gap: 12px;
+      }
+
+      .source-card {
+        padding: 14px;
+        display: grid;
+        gap: 8px;
+      }
+
+      .source-card__meta,
+      .eyebrow {
+        margin: 0;
+        color: var(--highlight);
+        font-size: 0.8rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .source-card__status {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 3px;
+        padding: 6px 10px;
+        font-size: 0.82rem;
+        font-weight: 800;
+      }
+
+      .status-pill--ingested {
+        background: rgba(46, 107, 91, 0.1);
+        color: var(--accent);
+      }
+
+      .status-pill--fail {
+        background: rgba(185, 115, 56, 0.12);
+        color: var(--highlight);
+      }
+
+      .empty-state {
+        padding: 22px;
+        border: 1px dashed var(--line);
+        border-radius: 3px;
+        color: var(--muted);
+      }
+
+      @media (max-width: 640px) {
+        main {
+          width: min(100% - 18px, 100%);
+          margin: 18px auto 40px;
+        }
+
+        .hero,
+        .report-section {
+          padding: 16px;
+        }
+
+        .lesson-card__summary {
+          padding: 16px 40px 16px 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Daily Front-End Study Guide</p>
+          <h1>Four front-end lessons</h1>
+        </div>
+      </section>
+
+      
+    <section class="report-nav">
+      <span class="report-nav__arrow report-nav__arrow--disabled" aria-hidden="true">&#8592;</span>
+      <div class="report-nav__center">
+        <p class="eyebrow">Viewing report</p>
+        <h2>2026-03-27</h2>
+        <div class="report-nav__recent">
+          <a class="report-nav__chip" href="file:///Users/sethtipton/Documents/Sites/skills/daily-frontend-study-guide/.daily-frontend-study-state/reports/daily-frontend-2026-03-26.html">2026-03-26</a>
+        </div>
+      </div>
+      <span class="report-nav__arrow report-nav__arrow--disabled" aria-hidden="true">&#8594;</span>
+    </section>
+  
+
+      <details class="report-section report-section--collapsible">
+        <summary class="section-heading section-heading--summary">
+          <span>4</span>
+          <h2>Today's lessons</h2>
+        </summary>
+        <div class="lesson-list">
+          
+    <details class="lesson-card" data-lesson-key="javascript-core">
+      <summary class="lesson-card__summary">
+        <div>
+          <p class="lesson-card__eyebrow">javascript-core</p>
+          <h2>ESLint 10 flat-config migration without breaking older tooling</h2>
+        </div>
+        <span class="lesson-card__toggle">Open</span>
+      </summary>
+
+      <div class="lesson-card__body">
+        
+    <section class="lesson-field">
+      <h4>Why this matters</h4>
+      <p>Lint config drift wastes time during upgrades. A clean flat-config migration keeps editor diagnostics, CI, and shared package scripts aligned.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>ELI5</h4>
+      <p>Think of flat config as one clear checklist for the whole project instead of a pile of nested rule folders.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>When you&#39;d use it</h4>
+      <p>Use this when a JavaScript or TypeScript codebase is upgrading its lint stack and the team needs one stable config path for local dev and CI.</p>
+    </section>
+  
+
+        <section class="lesson-field lesson-field--code">
+          <div class="lesson-field__header">
+            <h4>Code example</h4>
+            <button class="copy-button" type="button" data-copy-code="javascript-core">Copy</button>
+          </div>
+          <pre><code id="code-javascript-core" class="language-js">import js from &quot;@eslint/js&quot;;
+
+export default [
+  js.configs.recommended,
+  {
+    files: [&quot;src/**/*.js&quot;],
+    rules: {
+      &quot;no-console&quot;: &quot;warn&quot;,
+    },
+  },
+];</code></pre>
+        </section>
+
+        
+    <section class="lesson-field">
+      <h4>Common mistake</h4>
+      <p>Keeping old <code>.eslintrc</code> files active while also adding flat config, which makes the final rule set hard to predict.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>Modern best practice</h4>
+      <p>Move shared defaults into one top-level flat config and keep package-specific overrides narrow and explicit.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>Industry signal</h4>
+      <p>JavaScript Weekly highlighted current TypeScript and tooling movement that makes config upgrades worth revisiting: https://javascriptweekly.com/issues/776</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>Source links</h4>
+      <ul class="source-links">
+        
+              <li><a href="https://javascriptweekly.com/issues/776">https://javascriptweekly.com/issues/776</a></li>
+            
+      </ul>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>Connections</h4>
+      <p>This pairs with build tooling upgrades because lint config changes often surface TypeScript, bundler, and test-runner assumptions.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>Practice task</h4>
+      <p>Convert one legacy <code>.eslintrc</code> file into flat config and verify that the same warnings appear in the terminal and your editor.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>One-sentence takeaway</h4>
+      <p>Flat config reduces upgrade friction when the whole project uses one explicit lint entry point.</p>
+    </section>
+  
+      </div>
+    </details>
+  
+
+    <details class="lesson-card" data-lesson-key="react-ui">
+      <summary class="lesson-card__summary">
+        <div>
+          <p class="lesson-card__eyebrow">react-ui</p>
+          <h2>useEffectEvent for stable React event logic without stale closures</h2>
+        </div>
+        <span class="lesson-card__toggle">Open</span>
+      </summary>
+
+      <div class="lesson-card__body">
+        
+    <section class="lesson-field">
+      <h4>Why this matters</h4>
+      <p>React UI bugs often come from effects that capture old values. Stable event logic reduces subtle rerender and subscription bugs.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>ELI5</h4>
+      <p>It lets you keep the latest behavior without constantly rebuilding the whole effect.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>When you&#39;d use it</h4>
+      <p>Use it when an effect needs stable setup and teardown, but the callback inside that effect still needs fresh props or state.</p>
+    </section>
+  
+
+        <section class="lesson-field lesson-field--code">
+          <div class="lesson-field__header">
+            <h4>Code example</h4>
+            <button class="copy-button" type="button" data-copy-code="react-ui">Copy</button>
+          </div>
+          <pre><code id="code-react-ui" class="language-jsx">import { useEffect, useEffectEvent } from &quot;react&quot;;
+
+function ChatRoom({ roomId, onConnected }) {
+  const handleConnected = useEffectEvent(() =&gt; {
+    onConnected(roomId);
+  });
+
+  useEffect(() =&gt; {
+    const connection = createConnection(roomId);
+    connection.on(&quot;connected&quot;, handleConnected);
+    connection.connect();
+    return () =&gt; connection.disconnect();
+  }, [roomId]);
+}</code></pre>
+        </section>
+
+        
+    <section class="lesson-field">
+      <h4>Common mistake</h4>
+      <p>Putting every changing value in the effect dependency list and accidentally reconnecting more often than intended.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>Modern best practice</h4>
+      <p>Keep the effect responsible for lifecycle setup and use a stable effect event for logic that must stay fresh.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>Industry signal</h4>
+      <p>This Week in React kept surfacing async React and framework guidance that depends on stable event logic: https://thisweekinreact.com/newsletter/273</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>Source links</h4>
+      <ul class="source-links">
+        
+              <li><a href="https://thisweekinreact.com/newsletter/273">https://thisweekinreact.com/newsletter/273</a></li>
+            
+      </ul>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>Connections</h4>
+      <p>This works well with memoized UI boundaries and data fetching code that should not resubscribe on every unrelated render.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>Practice task</h4>
+      <p>Refactor one effect that reconnects too often so the setup stays stable while the callback still reads fresh state.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>One-sentence takeaway</h4>
+      <p><code>useEffectEvent</code> helps separate effect lifecycle from live event logic.</p>
+    </section>
+  
+      </div>
+    </details>
+  
+
+    <details class="lesson-card" data-lesson-key="async-data">
+      <summary class="lesson-card__summary">
+        <div>
+          <p class="lesson-card__eyebrow">async-data</p>
+          <h2>AbortSignal timeouts for fetch flows that fail fast instead of hanging</h2>
+        </div>
+        <span class="lesson-card__toggle">Open</span>
+      </summary>
+
+      <div class="lesson-card__body">
+        
+    <section class="lesson-field">
+      <h4>Why this matters</h4>
+      <p>Async UI feels broken when requests hang forever. Explicit timeouts make errors visible and recovery paths testable.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>ELI5</h4>
+      <p>It gives your request an alarm clock so it stops waiting forever.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>When you&#39;d use it</h4>
+      <p>Use this when frontend code calls APIs that may be slow, flaky, or cancelled by navigation.</p>
+    </section>
+  
+
+        <section class="lesson-field lesson-field--code">
+          <div class="lesson-field__header">
+            <h4>Code example</h4>
+            <button class="copy-button" type="button" data-copy-code="async-data">Copy</button>
+          </div>
+          <pre><code id="code-async-data" class="language-js">async function loadProfile() {
+  const signal = AbortSignal.timeout(5000);
+  const response = await fetch(&quot;/api/profile&quot;, { signal });
+  if (!response.ok) throw new Error(&quot;Profile load failed&quot;);
+  return response.json();
+}</code></pre>
+        </section>
+
+        
+    <section class="lesson-field">
+      <h4>Common mistake</h4>
+      <p>Adding timeout wrappers that reject promises but never actually cancel the underlying fetch.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>Modern best practice</h4>
+      <p>Use platform abort primitives directly and surface timeout-specific errors in the UI or telemetry.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>Industry signal</h4>
+      <p>web.dev&#39;s February platform roundup is a good reminder that modern fetch and cancellation primitives are now normal platform expectations: https://web.dev/blog/web-platform-02-2026?hl=en</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>Source links</h4>
+      <ul class="source-links">
+        
+              <li><a href="https://web.dev/blog/web-platform-02-2026?hl=en">https://web.dev/blog/web-platform-02-2026?hl=en</a></li>
+            
+              <li><a href="https://web.dev/blog/web-platform-01-2026?hl=en">https://web.dev/blog/web-platform-01-2026?hl=en</a></li>
+            
+      </ul>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>Connections</h4>
+      <p>This pairs with retry policy, optimistic UI rollback, and route-level loaders where cancellation should be normal.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>Practice task</h4>
+      <p>Wrap one existing fetch call with <code>AbortSignal.timeout</code>, log timeout failures separately, and verify the request is actually aborted.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>One-sentence takeaway</h4>
+      <p>Timeouts should cancel the real request, not just the promise you are awaiting.</p>
+    </section>
+  
+      </div>
+    </details>
+  
+
+    <details class="lesson-card" data-lesson-key="web-platform">
+      <summary class="lesson-card__summary">
+        <div>
+          <p class="lesson-card__eyebrow">web-platform</p>
+          <h2>CSS view transitions for route changes that stay in the platform</h2>
+        </div>
+        <span class="lesson-card__toggle">Open</span>
+      </summary>
+
+      <div class="lesson-card__body">
+        
+    <section class="lesson-field">
+      <h4>Why this matters</h4>
+      <p>UI polish often gets pushed into heavy animation libraries. Native transitions can improve continuity with less custom code.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>ELI5</h4>
+      <p>The browser helps animate one screen into the next instead of making you fake it all yourself.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>When you&#39;d use it</h4>
+      <p>Use this when route changes or state swaps need continuity but you want to stay close to browser primitives.</p>
+    </section>
+  
+
+        <section class="lesson-field lesson-field--code">
+          <div class="lesson-field__header">
+            <h4>Code example</h4>
+            <button class="copy-button" type="button" data-copy-code="web-platform">Copy</button>
+          </div>
+          <pre><code id="code-web-platform" class="language-js">async function navigate(nextUrl) {
+  if (!document.startViewTransition) {
+    window.location.href = nextUrl;
+    return;
+  }
+
+  document.startViewTransition(() =&gt; {
+    window.location.href = nextUrl;
+  });
+}</code></pre>
+        </section>
+
+        
+    <section class="lesson-field">
+      <h4>Common mistake</h4>
+      <p>Assuming transitions exist everywhere and skipping the no-support fallback.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>Modern best practice</h4>
+      <p>Feature-detect the API, keep the fallback path clean, and treat transitions as progressive enhancement.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>Industry signal</h4>
+      <p>MDN&#39;s view transitions guide shows the platform is mature enough for progressive enhancement in real UI flows: https://developer.mozilla.org/en-US/blog/view-transitions-beginner-guide/</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>Source links</h4>
+      <ul class="source-links">
+        
+              <li><a href="https://developer.mozilla.org/en-US/blog/view-transitions-beginner-guide/">https://developer.mozilla.org/en-US/blog/view-transitions-beginner-guide/</a></li>
+            
+      </ul>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>Connections</h4>
+      <p>This connects to navigation UX, skeleton states, and accessibility because the fallback path still needs to feel complete.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>Practice task</h4>
+      <p>Prototype a small route change with feature detection and confirm the no-support path still works without animation.</p>
+    </section>
+  
+        
+    <section class="lesson-field">
+      <h4>One-sentence takeaway</h4>
+      <p>View transitions are most useful when they enhance routing without becoming a hard dependency.</p>
+    </section>
+  
+      </div>
+    </details>
+  
+        </div>
+      </details>
+
+      
+    <details class="report-section report-section--collapsible">
+      <summary class="section-heading section-heading--summary">
+        <span>4</span>
+        <h2>Retrieved study signals</h2>
+      </summary>
+      <p class="section-note">Curated signals: 4. Raw collected items before duplicate collapse: 0.</p>
+      <div class="source-grid">
+        
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">MDN Blog</p>
+                  <span class="status-pill status-pill--ingested">Score 94</span>
+                </div>
+                <h3><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Resource_management">JavaScript resource management with using and DisposableStack</a></h3>
+                <p class="source-card__meta">Friday, March 27, 2026 at 10:15 AM EDT</p>
+                <p><strong>Primary source:</strong> mdn_blog</p>
+                <p><strong>Merged coverage:</strong> 1 item(s)</p>
+                <p>MDN&#39;s JavaScript resource management guide frames disposal as a correctness feature, not an optimization. It highlights using and await using declarations, Symbol.dispose and Symbol.asyncDispose, and DisposableStack or AsyncDisposableStack for cases where cleanup needs to be coordinated manually.</p>
+                <details>
+                  <summary>Why this signal was kept</summary>
+                  <ul><li>official source</li><li>docs or platform post</li><li>concrete API or platform change</li><li>has enough detail to teach from</li></ul>
+                </details>
+                <details>
+                  <summary>Retrieved links</summary>
+                  <ul class="source-links">
+                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Resource_management">https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Resource_management</a></li>
+                  </ul>
+                </details>
+              </article>
+            
+
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">Chrome for Developers</p>
+                  <span class="status-pill status-pill--ingested">Score 93</span>
+                </div>
+                <h3><a href="https://developer.chrome.com/blog/focusgroup-rfc?hl=en">focusgroup for arrow-key navigation without roving tabindex</a></h3>
+                <p class="source-card__meta">Friday, March 27, 2026 at 10:15 AM EDT</p>
+                <p><strong>Primary source:</strong> chrome_for_developers</p>
+                <p><strong>Merged coverage:</strong> 1 item(s)</p>
+                <p>Chrome&#39;s focusgroup proposal gives composite widgets native arrow-key navigation, a single Tab stop, and last-focused memory without custom roving-tabindex code. It is a strong accessibility and component API signal for teams building menus, tablists, toolbars, and listboxes.</p>
+                <details>
+                  <summary>Why this signal was kept</summary>
+                  <ul><li>official source</li><li>docs or platform post</li><li>concrete API or platform change</li><li>has enough detail to teach from</li></ul>
+                </details>
+                <details>
+                  <summary>Retrieved links</summary>
+                  <ul class="source-links">
+                    <li><a href="https://developer.chrome.com/blog/focusgroup-rfc?hl=en">https://developer.chrome.com/blog/focusgroup-rfc?hl=en</a></li>
+                  </ul>
+                </details>
+              </article>
+            
+
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">React GitHub Releases</p>
+                  <span class="status-pill status-pill--ingested">Score 96</span>
+                </div>
+                <h3><a href="https://github.com/facebook/react/releases/tag/v19.2.0">React 19.2 release notes: cacheSignal for request cancellation</a></h3>
+                <p class="source-card__meta">Wednesday, October 1, 2025 at 5:50 PM EDT</p>
+                <p><strong>Primary source:</strong> react_releases</p>
+                <p><strong>Merged coverage:</strong> 1 item(s)</p>
+                <p>The React 19.2 release notes introduce cacheSignal as a way to know when a cache lifetime is over so in-flight work can be aborted when a render completes, aborts, or fails. It is an official async-data signal for React Server Components and cached fetch flows.</p>
+                <details>
+                  <summary>Why this signal was kept</summary>
+                  <ul><li>official source</li><li>release or changelog signal</li><li>concrete API or platform change</li><li>has enough detail to teach from</li></ul>
+                </details>
+                <details>
+                  <summary>Retrieved links</summary>
+                  <ul class="source-links">
+                    <li><a href="https://github.com/facebook/react/releases/tag/v19.2.0">https://github.com/facebook/react/releases/tag/v19.2.0</a></li>
+                  </ul>
+                </details>
+              </article>
+            
+
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">React Blog</p>
+                  <span class="status-pill status-pill--ingested">Score 95</span>
+                </div>
+                <h3><a href="https://react.dev/reference/react/Activity">React Activity boundaries for hidden UI with preserved state</a></h3>
+                <p class="source-card__meta">Friday, March 27, 2026 at 10:15 AM EDT</p>
+                <p><strong>Primary source:</strong> react_blog</p>
+                <p><strong>Merged coverage:</strong> 1 item(s)</p>
+                <p>React 19.2 introduces Activity as a way to hide UI with display none, clean up effects while hidden, keep rendering hidden children at lower priority, and restore prior state when visible again. It gives teams a stable primitive for pre-rendering likely-next views without discarding local UI state.</p>
+                <details>
+                  <summary>Why this signal was kept</summary>
+                  <ul><li>official source</li><li>docs or platform post</li><li>concrete API or platform change</li><li>has enough detail to teach from</li></ul>
+                </details>
+                <details>
+                  <summary>Retrieved links</summary>
+                  <ul class="source-links">
+                    <li><a href="https://react.dev/reference/react/Activity">https://react.dev/reference/react/Activity</a></li>
+                  </ul>
+                </details>
+              </article>
+            
+      </div>
+    </details>
+  
+      
+    <details class="report-section report-section--collapsible">
+      <summary class="section-heading section-heading--summary">
+        <span>4</span>
+        <h2>Source health</h2>
+      </summary>
+      <div class="source-grid">
+        
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">mdn_blog</p>
+                  <span class="status-pill status-pill--ingested">OK</span>
+                </div>
+                <p>Collected via Codex web access because shell network access was disabled.</p>
+                <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Resource_management">https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Resource_management</a>
+              </article>
+            
+
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">chrome_for_developers</p>
+                  <span class="status-pill status-pill--ingested">OK</span>
+                </div>
+                <p>Collected via Codex web access because shell network access was disabled.</p>
+                <a href="https://developer.chrome.com/blog/focusgroup-rfc?hl=en">https://developer.chrome.com/blog/focusgroup-rfc?hl=en</a>
+              </article>
+            
+
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">react_releases</p>
+                  <span class="status-pill status-pill--ingested">OK</span>
+                </div>
+                <p>Collected via Codex web access because shell network access was disabled.</p>
+                <a href="https://github.com/facebook/react/releases/tag/v19.2.0">https://github.com/facebook/react/releases/tag/v19.2.0</a>
+              </article>
+            
+
+              <article class="source-card">
+                <div class="source-card__status">
+                  <p class="eyebrow">react_blog</p>
+                  <span class="status-pill status-pill--ingested">OK</span>
+                </div>
+                <p>Collected via Codex web access because shell network access was disabled.</p>
+                <a href="https://react.dev/reference/react/Activity">https://react.dev/reference/react/Activity</a>
+              </article>
+            
+      </div>
+    </details>
+  
+    </main>
+
+    <script>
+      document.querySelectorAll('[data-copy-code]').forEach((button) => {
+        button.addEventListener('click', async () => {
+          const key = button.getAttribute('data-copy-code');
+          const code = document.getElementById('code-' + key);
+          if (!code) {
+            return;
+          }
+
+          try {
+            await navigator.clipboard.writeText(code.textContent || '');
+            const original = button.textContent;
+            button.textContent = 'Copied';
+            setTimeout(() => {
+              button.textContent = original;
+            }, 1200);
+          } catch (error) {
+            console.error(error);
+          }
+        });
+      });
+
+      const lessonCards = [...document.querySelectorAll('[data-lesson-key]')];
+
+      lessonCards.forEach((element) => {
+        const toggleLabel = () => {
+          const label = element.querySelector('.lesson-card__toggle');
+          if (label) {
+            label.textContent = element.open ? 'Open' : 'Closed';
+          }
+        };
+
+        toggleLabel();
+        element.addEventListener('toggle', toggleLabel);
+      });
+
+    </script>
+  </body>
+</html>

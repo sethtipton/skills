@@ -1,0 +1,1702 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Job Watch Report</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f5efe6;
+        --surface: rgba(255, 252, 248, 0.88);
+        --surface-strong: #fffaf2;
+        --ink: #1f2521;
+        --muted: #5d6a63;
+        --line: rgba(50, 63, 56, 0.14);
+        --accent: #2e6b5b;
+        --accent-soft: rgba(46, 107, 91, 0.12);
+        --highlight: #b97338;
+        --shadow: 0 24px 80px rgba(39, 46, 41, 0.12);
+        --radius: 3px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Avenir Next", "Segoe UI", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at top left, rgba(185, 115, 56, 0.14), transparent 30%),
+          radial-gradient(circle at top right, rgba(46, 107, 91, 0.16), transparent 26%),
+          linear-gradient(180deg, #f8f3ec 0%, #efe6d8 100%);
+      }
+
+      main {
+        width: min(1180px, calc(100% - 32px));
+        margin: 32px auto 64px;
+        display: grid;
+        gap: 12px;
+      }
+
+      .hero,
+      .report-section,
+      .meta-panel {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(10px);
+      }
+
+      .hero {
+        padding: 30px;
+        display: grid;
+        gap: 0;
+      }
+
+      .hero h1 {
+        margin: 0;
+        font-size: clamp(2.4rem, 5vw, 4.4rem);
+        line-height: 0.96;
+        letter-spacing: -0.05em;
+      }
+
+      .hero p {
+        margin: 0;
+        max-width: 70ch;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .hero-guide {
+        background: rgba(255, 255, 255, 0.48);
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        overflow: hidden;
+      }
+
+      .hero-guide__summary {
+        cursor: pointer;
+        list-style: none;
+        user-select: none;
+        position: relative;
+        padding: 14px 44px 14px 16px;
+        font-weight: 700;
+      }
+
+      .hero-guide__summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .hero-guide__summary::after {
+        content: "";
+        position: absolute;
+        right: 18px;
+        top: 50%;
+        width: 10px;
+        height: 10px;
+        border-right: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
+        transform: translateY(-65%) rotate(45deg);
+        transition: transform 180ms ease, opacity 180ms ease;
+        opacity: 0.72;
+      }
+
+      .hero-guide[open] .hero-guide__summary::after {
+        transform: translateY(-35%) rotate(225deg);
+        opacity: 1;
+      }
+
+      .hero-guide[open] .hero-guide__summary {
+        border-bottom: 1px solid var(--line);
+        background: rgba(46, 107, 91, 0.06);
+      }
+
+      .hero-guide__content {
+        padding: 16px;
+        display: grid;
+        gap: 12px;
+      }
+
+      .hero-guide__content p,
+      .hero-guide__content ul {
+        margin: 0;
+      }
+
+      .hero-guide__content ul {
+        padding-left: 18px;
+        color: var(--muted);
+        line-height: 1.6;
+        li code {display:block;}
+      }
+
+      .hero-guide__content li + li {
+        margin-top: 6px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 3px;
+        padding: 11px 16px;
+        text-decoration: none;
+        font-weight: 700;
+        border: 1px solid transparent;
+      }
+
+      .button--primary {
+        color: #f8f6f1;
+        background: var(--accent);
+      }
+
+      .button--secondary {
+        color: var(--ink);
+        background: rgba(255, 255, 255, 0.72);
+        border-color: var(--line);
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .meta-panel {
+        padding: 18px;
+      }
+
+      .meta-panel span {
+        display: block;
+        color: var(--muted);
+        font-size: 0.82rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .meta-panel strong {
+        display: block;
+        margin-top: 8px;
+        font-size: 1.85rem;
+      }
+
+      .report-section {
+        padding: 22px;
+        display: grid;
+        gap: 16px;
+      }
+
+      .report-section--collapsible {
+        gap: 0;
+      }
+
+      .report-section--collapsible[open] {
+        gap: 16px;
+      }
+
+      .section-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .section-heading--summary {
+        cursor: pointer;
+        list-style: none;
+        user-select: none;
+        position: relative;
+        padding-right: 42px;
+        justify-content: flex-start;
+      }
+
+      .section-heading--summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .section-heading--summary::after,
+      .rejection-group__summary::after,
+      .source-status-group__summary::after {
+        content: "";
+        position: absolute;
+        right: 16px;
+        top: 50%;
+        width: 10px;
+        height: 10px;
+        border-right: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
+        transform: translateY(-65%) rotate(45deg);
+        transition: transform 180ms ease, opacity 180ms ease;
+        opacity: 0.72;
+      }
+
+      .report-section--collapsible[open] > .section-heading--summary::after,
+      .rejection-group[open] > .rejection-group__summary::after,
+      .source-status-group[open] > .source-status-group__summary::after {
+        transform: translateY(-35%) rotate(225deg);
+        opacity: 1;
+      }
+
+      .section-heading h2 {
+        margin: 0;
+        font-size: 1.3rem;
+      }
+
+      .section-heading span {
+        min-width: 40px;
+        padding: 6px 10px;
+        border-radius: 3px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        text-align: center;
+        font-weight: 700;
+      }
+
+      .job-card,
+      .source-card {
+        background: var(--surface-strong);
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        padding: 12px;
+      }
+
+      .job-card {
+        display: grid;
+        gap: 16px;
+      }
+
+      .job-card__header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        align-items: start;
+        gap: 16px;
+      }
+
+      .job-card__summary {
+        min-width: 0;
+      }
+
+      .job-card h3,
+      .source-card h3 {
+        margin: 4px 0 0;
+        font-size: 1.15rem;
+        line-height: 1.2;
+      }
+
+      .eyebrow {
+        margin: 0;
+        color: var(--highlight);
+        font-size: 0.8rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .meta {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 0;
+        margin: 10px 0 0;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      .meta li {
+        margin: 0;
+        padding: 4px 10px;
+        border-radius: 3px;
+        background: rgba(32, 37, 33, 0.05);
+        border: 1px solid rgba(50, 63, 56, 0.08);
+      }
+
+      .score-pill {
+        min-width: 88px;
+        align-self: start;
+        padding: 10px 12px;
+        border-radius: 3px;
+        background: rgba(46, 107, 91, 0.08);
+        text-align: right;
+      }
+
+      .score-pill span {
+        display: block;
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: var(--accent);
+      }
+
+      .score-pill small {
+        color: var(--muted);
+      }
+
+      .job-card__action {
+        align-self: start;
+        display: grid;
+        justify-items: center;
+        gap: 8px;
+      }
+
+      .job-card__source-link {
+        color: var(--ink);
+        font-size: 0.82rem;
+        text-decoration: none;
+        max-width: 220px;
+        text-align: center;
+        overflow-wrap: anywhere;
+      }
+
+      .job-details {
+        display: grid;
+        gap: 12px;
+        margin: 0;
+      }
+
+      .job-details dt {
+        font-size: 0.78rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+      }
+
+      .job-details dd {
+        margin: 6px 0 0;
+        line-height: 1.55;
+      }
+
+      .rejection-summary {
+        display: grid;
+        gap: 12px;
+      }
+
+      .rejection-group {
+        background: rgba(255, 255, 255, 0.45);
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        overflow: hidden;
+      }
+
+      .rejection-group__summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 16px;
+        cursor: pointer;
+        list-style: none;
+        font-weight: 700;
+        user-select: none;
+        position: relative;
+        padding-right: 42px;
+      }
+
+      .rejection-group__summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .rejection-group[open] .rejection-group__summary {
+        border-bottom: 1px solid var(--line);
+        background: rgba(46, 107, 91, 0.06);
+      }
+
+      .rejection-group__label {
+        font-size: 1rem;
+      }
+
+      .rejection-group__count {
+        min-width: 42px;
+        padding: 6px 10px;
+        border-radius: 3px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        text-align: center;
+        font-size: 0.82rem;
+        font-weight: 800;
+      }
+
+      .rejection-group__content {
+        padding: 14px;
+      }
+
+      .rejection-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 12px;
+      }
+
+      .rejection-item {
+        background: var(--surface-strong);
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        padding: 14px 16px;
+      }
+
+      .rejection-item__line,
+      .rejection-item__title,
+      .rejection-item__meta {
+        margin: 0;
+      }
+
+      .rejection-item__line {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 6px;
+        line-height: 1.6;
+      }
+
+      .rejection-item__title {
+        font-weight: 700;
+      }
+
+      .rejection-item__title a {
+        color: var(--ink);
+        text-decoration: none;
+      }
+
+      .rejection-item__meta {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .rejection-item__open {
+        margin-left: auto;
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 700;
+      }
+
+      .source-grid {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      }
+
+      .source-card p {
+        margin: 10px 0;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      .source-card a,
+      .job-card a { 
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      .source-status {
+        display: grid;
+        gap: 14px;
+        margin-top: 8px;
+      }
+
+      .source-status__title {
+        margin: 0;
+        font-size: 1rem;
+      }
+
+      .source-status-group {
+        background: rgba(255, 255, 255, 0.45);
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        overflow: hidden;
+      }
+
+      .source-status-group__summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 16px;
+        cursor: pointer;
+        list-style: none;
+        font-weight: 700;
+        user-select: none;
+        position: relative;
+        padding-right: 42px;
+      }
+
+      .source-status-group__summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .source-status-group[open] .source-status-group__summary {
+        border-bottom: 1px solid var(--line);
+        background: rgba(46, 107, 91, 0.06);
+      }
+
+      .source-status-group__label {
+        font-size: 1rem;
+      }
+
+      .source-status-group__count {
+        min-width: 42px;
+        padding: 6px 10px;
+        border-radius: 3px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        text-align: center;
+        font-size: 0.82rem;
+        font-weight: 800;
+      }
+
+      .source-status-group__content {
+        padding: 14px;
+      }
+
+      .source-status__list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 12px;
+      }
+
+      .source-status__item {
+        background: var(--surface-strong);
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        padding: 14px 16px;
+        display: grid;
+        gap: 8px;
+      }
+
+      .source-status__main {
+        display: flex;
+        align-items: start;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .source-status__name,
+      .source-status__meta,
+      .source-status__detail {
+        margin: 0;
+      }
+
+      .source-status__name {
+        font-weight: 700;
+      }
+
+      .source-status__meta,
+      .source-status__detail {
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      .source-status__meta {
+        margin-top: 4px;
+        font-size: 0.9rem;
+      }
+
+      .source-status__detail {
+        font-size: 0.95rem;
+      }
+
+      .source-status__link {
+        overflow-wrap: anywhere;
+      }
+
+      .empty-state--tight {
+        padding: 14px 16px;
+      }
+
+      .status-pill {
+        min-width: 84px;
+        padding: 6px 10px;
+        border-radius: 3px;
+        text-align: center;
+        font-size: 0.82rem;
+        font-weight: 800;
+        border: 1px solid transparent;
+      }
+
+      .status-pill--ingested {
+        background: rgba(46, 107, 91, 0.12);
+        color: var(--accent);
+        border-color: rgba(46, 107, 91, 0.18);
+      }
+
+      .status-pill--checked-no-ingestion {
+        background: rgba(31, 37, 33, 0.06);
+        color: var(--ink);
+        border-color: rgba(50, 63, 56, 0.12);
+      }
+
+      .status-pill--fail {
+        background: rgba(185, 115, 56, 0.12);
+        color: var(--highlight);
+        border-color: rgba(185, 115, 56, 0.18);
+      }
+
+      .status-pill--unchecked {
+        background: rgba(93, 106, 99, 0.1);
+        color: var(--muted);
+        border-color: rgba(93, 106, 99, 0.18);
+      }
+
+      .job-card a {
+        color: #f8f6f1;
+      }
+
+      .job-card__action .job-card__source-link {
+        color: var(--ink);
+      }
+
+      .empty-state {
+        padding: 18px;
+        border-radius: 3px;
+        background: rgba(255, 255, 255, 0.6);
+        border: 1px dashed var(--line);
+        color: var(--muted);
+      }
+
+      @media (max-width: 860px) {
+        .stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .job-card__header {
+          grid-template-columns: 1fr;
+        }
+
+        .score-pill {
+          text-align: left;
+        }
+
+        .job-card__action {
+          justify-items: center;
+        }
+
+        .job-card__source-link {
+          text-align: center;
+          max-width: none;
+        }
+      }
+
+      @media (max-width: 560px) {
+        main {
+          width: min(100%, calc(100% - 20px));
+          margin: 20px auto 40px;
+        }
+
+        .stats {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Job Watch</p>
+          <h1>Job Watch Dashboard</h1>
+        </div>
+        <p>Generated Thursday, March 26, 2026 at 2:28 PM EDT</p>
+        <details class="hero-guide">
+          <summary class="hero-guide__summary">About this project</summary>
+          <div class="hero-guide__content">
+            <p>Job Watch collects roles from configured sources, filters and scores them against your frontend-focused profile, then writes a report and supporting state files under <code>/Users/sethtipton/.codex/job-watch/</code>.</p>
+            <p>If you need to tune what it searches or how it ranks roles, these are the main files to edit in <code>/Users/sethtipton/Documents/Sites/skills/job-watch/</code>:</p>
+            <ul>
+              <li><code>sources.yaml</code>: add, remove, enable, disable, or retune job-board sources.</li>
+              <li><code>profiles.yaml</code>: target role families, titles, and search terms.</li>
+              <li><code>preferences.yaml</code>, <code>scoring.yaml</code>, <code>exclusions.yaml</code>, <code>company-lists.yaml</code>: hard rules, scoring thresholds, negative filters, and company preferences.</li>
+              <li><code>prompts/deep.md</code>: app-run instructions for both the manual run and the scheduled automation.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <section class="stats">
+        <div class="meta-panel">
+          <span>Total matches</span>
+          <strong>6</strong>
+        </div>
+        <div class="meta-panel">
+          <span>Strong</span>
+          <strong>1</strong>
+        </div>
+        <div class="meta-panel">
+          <span>Good</span>
+          <strong>4</strong>
+        </div>
+        <div class="meta-panel">
+          <span>Weak</span>
+          <strong>1</strong>
+        </div>
+      </section>
+
+      
+    <details class="report-section report-section--collapsible">
+      <summary class="section-heading section-heading--summary">
+        <span>1</span>
+        <h2>Strong matches</h2>
+      </summary>
+      
+    <article class="job-card">
+      <div class="job-card__header">
+        <div class="job-card__summary">
+          <h3>Staff Frontend Engineer</h3>
+          <ul class="meta">
+            <li>Self Financial</li>
+<li>United States</li>
+<li>$135K-$200K USD</li>
+<li>full-time</li>
+          </ul>
+        </div>
+        <div class="score-pill">
+          <span>86</span>
+          <small>1.00 conf</small>
+        </div>
+        <div class="job-card__action">
+          <a class="button button--primary" href="https://himalayas.app/companies/self-financial/jobs/staff-frontend-engineer">Open listing</a>
+          <a class="job-card__source-link" href="https://himalayas.app/companies/self-financial/jobs/staff-frontend-engineer">himalayas.app</a>
+        </div>
+      </div>
+      <p class="job-summary">Staff-level frontend engineering role in the United States with React, TypeScript, JavaScript, CSS, GraphQL, web accessibility, analytics, experimentation, CI/CD, unit testing, and component-driven product work. Strong match for product UI and frontend platform experience.</p>
+      <dl class="job-details">
+        <div>
+          <dt>Why it matched</dt>
+          <dd>Matched profile frontend_platform; Resume source: local_resume; Verified live URL: https://himalayas.app/companies/self-financial/jobs/staff-frontend-engineer via web</dd>
+        </div>
+        <div>
+          <dt>Why it might not</dt>
+          <dd>No major concerns recorded</dd>
+        </div>
+        <div>
+          <dt>Source metadata</dt>
+          <dd>source_id: himalayas_worldwide_web | canonical_job_id: source_key::external::himalayas.app::self-financial-staff-frontend-engineer | external_job_id: self-financial-staff-frontend-engineer | posted_at: 2026-03-05</dd>
+        </div>
+        <div>
+          <dt>Verification</dt>
+          <dd>method: web | checked: 2026-03-26T18:36:47Z | final URL: https://himalayas.app/companies/self-financial/jobs/staff-frontend-engineer</dd>
+        </div>
+      </dl>
+    </article>
+  
+    </details>
+  
+      
+    <details class="report-section report-section--collapsible">
+      <summary class="section-heading section-heading--summary">
+        <span>4</span>
+        <h2>Good matches</h2>
+      </summary>
+      
+    <article class="job-card">
+      <div class="job-card__header">
+        <div class="job-card__summary">
+          <h3>Senior Frontend Software Engineer II</h3>
+          <ul class="meta">
+            <li>Bestow</li>
+<li>Remote / Hybrid USA</li>
+<li>$202K-$238K annually</li>
+<li>full-time</li>
+          </ul>
+        </div>
+        <div class="score-pill">
+          <span>75</span>
+          <small>1.00 conf</small>
+        </div>
+        <div class="job-card__action">
+          <a class="button button--primary" href="https://builtin.com/job/senior-frontend-software-engineer-ii/7416247">Open listing</a>
+          <a class="job-card__source-link" href="https://builtin.com/job/senior-frontend-software-engineer-ii/7416247">builtin.com</a>
+        </div>
+      </div>
+      <p class="job-summary">Bestow Frontend Platform role building frontend applications, libraries, tooling, and infrastructure for employees, consumers, and enterprise customers. Strong fit for React, TypeScript, platform work, component systems, accessibility, and product UI collaboration.</p>
+      <dl class="job-details">
+        <div>
+          <dt>Why it matched</dt>
+          <dd>Matched profile frontend_platform; Resume source: local_resume; Verified live URL: https://builtin.com/job/senior-frontend-software-engineer-ii/7416247 via web</dd>
+        </div>
+        <div>
+          <dt>Why it might not</dt>
+          <dd>No major concerns recorded</dd>
+        </div>
+        <div>
+          <dt>Source metadata</dt>
+          <dd>source_id: builtin_frontend_remote | canonical_job_id: source_key::external::builtin.com::7416247 | external_job_id: 7416247 | posted_at: 23 days ago</dd>
+        </div>
+        <div>
+          <dt>Verification</dt>
+          <dd>method: web | checked: 2026-03-26T18:36:47Z | final URL: https://builtin.com/job/senior-frontend-software-engineer-ii/7416247</dd>
+        </div>
+      </dl>
+    </article>
+  
+
+    <article class="job-card">
+      <div class="job-card__header">
+        <div class="job-card__summary">
+          <h3>Senior or Staff Frontend Engineer</h3>
+          <ul class="meta">
+            <li>Skylight</li>
+<li>United States</li>
+<li>$150K-$210K USD</li>
+<li>full-time</li>
+          </ul>
+        </div>
+        <div class="score-pill">
+          <span>82</span>
+          <small>1.00 conf</small>
+        </div>
+        <div class="job-card__action">
+          <a class="button button--primary" href="https://himalayas.app/companies/skylight/jobs/senior-or-staff-frontend-engineer/">Open listing</a>
+          <a class="job-card__source-link" href="https://himalayas.app/companies/skylight/jobs/senior-or-staff-frontend-engineer/">himalayas.app</a>
+        </div>
+      </div>
+      <p class="job-summary">United States frontend role centered on React, TypeScript, JavaScript, frontend architecture, automated testing, web performance, component libraries, and accessible product delivery. Strong design-systems and frontend platform alignment.</p>
+      <dl class="job-details">
+        <div>
+          <dt>Why it matched</dt>
+          <dd>Matched profile frontend_platform; Resume source: local_resume; Verified live URL: https://himalayas.app/companies/skylight/jobs/senior-or-staff-frontend-engineer/ via web</dd>
+        </div>
+        <div>
+          <dt>Why it might not</dt>
+          <dd>No major concerns recorded</dd>
+        </div>
+        <div>
+          <dt>Source metadata</dt>
+          <dd>source_id: himalayas_worldwide_web | canonical_job_id: source_key::external::himalayas.app::skylight-senior-or-staff-frontend-engineer | external_job_id: skylight-senior-or-staff-frontend-engineer | posted_at: 2026-02-26</dd>
+        </div>
+        <div>
+          <dt>Verification</dt>
+          <dd>method: web | checked: 2026-03-26T18:36:47Z | final URL: https://himalayas.app/companies/skylight/jobs/senior-or-staff-frontend-engineer/</dd>
+        </div>
+      </dl>
+    </article>
+  
+
+    <article class="job-card">
+      <div class="job-card__header">
+        <div class="job-card__summary">
+          <h3>Senior Frontend Engineer</h3>
+          <ul class="meta">
+            <li>Experian</li>
+<li>United States</li>
+<li>Great compensation package and bonus plan</li>
+<li>full-time</li>
+          </ul>
+        </div>
+        <div class="score-pill">
+          <span>76</span>
+          <small>1.00 conf</small>
+        </div>
+        <div class="job-card__action">
+          <a class="button button--primary" href="https://himalayas.app/companies/experian/jobs/senior-frontend-engineer/">Open listing</a>
+          <a class="job-card__source-link" href="https://himalayas.app/companies/experian/jobs/senior-frontend-engineer/">himalayas.app</a>
+        </div>
+      </div>
+      <p class="job-summary">Senior frontend role delivering membership experience features with micro-frontends, responsive web components, React or Angular, TypeScript, accessibility, performance, REST APIs, AWS integration, Jest, and iterative product collaboration.</p>
+      <dl class="job-details">
+        <div>
+          <dt>Why it matched</dt>
+          <dd>Matched profile frontend_platform; Resume source: local_resume; Verified live URL: https://himalayas.app/companies/experian/jobs/senior-frontend-engineer/ via web</dd>
+        </div>
+        <div>
+          <dt>Why it might not</dt>
+          <dd>No major concerns recorded</dd>
+        </div>
+        <div>
+          <dt>Source metadata</dt>
+          <dd>source_id: himalayas_worldwide_web | canonical_job_id: source_key::external::himalayas.app::experian-senior-frontend-engineer-himalayas | external_job_id: experian-senior-frontend-engineer-himalayas | posted_at: 2025-10-08</dd>
+        </div>
+        <div>
+          <dt>Verification</dt>
+          <dd>method: web | checked: 2026-03-26T18:36:47Z | final URL: https://himalayas.app/companies/experian/jobs/senior-frontend-engineer/</dd>
+        </div>
+      </dl>
+    </article>
+  
+
+    <article class="job-card">
+      <div class="job-card__header">
+        <div class="job-card__summary">
+          <h3>Senior Frontend Engineer</h3>
+          <ul class="meta">
+            <li>Experian</li>
+<li>USA</li>
+<li>Great compensation package and bonus plan</li>
+<li>full-time</li>
+          </ul>
+        </div>
+        <div class="score-pill">
+          <span>73</span>
+          <small>1.00 conf</small>
+        </div>
+        <div class="job-card__action">
+          <a class="button button--primary" href="https://jobs.smartrecruiters.com/Experian/744000086255190-senior-frontend-engineer?ref=remotive.com&amp;utm_source=remotive.com">Open listing</a>
+          <a class="job-card__source-link" href="https://remotive.com/remote/jobs/software-dev/senior-frontend-engineer-2419687">remotive.com</a>
+        </div>
+      </div>
+      <p class="job-summary">Senior frontend engineering role for Experian&#39;s membership experience using micro-frontends, responsive web components, JavaScript, HTML, CSS, React or Angular, TypeScript, accessibility, performance, RESTful services, AWS, Jest, and reusable patterns.</p>
+      <dl class="job-details">
+        <div>
+          <dt>Why it matched</dt>
+          <dd>Matched profile frontend_platform; Resume source: local_resume; Verified live URL: https://jobs.smartrecruiters.com/Experian/744000086255190-senior-frontend-engineer?ref=remotive.com&amp;utm_source=remotive.com via web</dd>
+        </div>
+        <div>
+          <dt>Why it might not</dt>
+          <dd>No major concerns recorded</dd>
+        </div>
+        <div>
+          <dt>Source metadata</dt>
+          <dd>source_id: remotive_remote_jobs | canonical_job_id: source_key::external::jobs.smartrecruiters.com::2419687 | external_job_id: 2419687 | posted_at: 2025-10-08</dd>
+        </div>
+        <div>
+          <dt>Verification</dt>
+          <dd>method: web | checked: 2026-03-26T18:36:47Z | final URL: https://jobs.smartrecruiters.com/Experian/744000086255190-senior-frontend-engineer?ref=remotive.com&amp;utm_source=remotive.com</dd>
+        </div>
+      </dl>
+    </article>
+  
+    </details>
+  
+      
+    <details class="report-section report-section--collapsible">
+      <summary class="section-heading section-heading--summary">
+        <span>1</span>
+        <h2>Weak matches</h2>
+      </summary>
+      
+    <article class="job-card">
+      <div class="job-card__header">
+        <div class="job-card__summary">
+          <h3>Product Engineer (Front End)</h3>
+          <ul class="meta">
+            <li>Flatfile</li>
+<li>Remote USA</li>
+<li>$200K-$250K annually</li>
+<li>full-time</li>
+          </ul>
+        </div>
+        <div class="score-pill">
+          <span>70</span>
+          <small>1.00 conf</small>
+        </div>
+        <div class="job-card__action">
+          <a class="button button--primary" href="https://builtin.com/job/product-engineer-front-end/7328026">Open listing</a>
+          <a class="job-card__source-link" href="https://builtin.com/job/product-engineer-front-end/7328026">builtin.com</a>
+        </div>
+      </div>
+      <p class="job-summary">Senior front-end product engineering role focused on complex UI components, user experience, application performance, and developer-facing data tooling. Strong overlap with React, TypeScript, component systems, accessibility, and frontend architecture.</p>
+      <dl class="job-details">
+        <div>
+          <dt>Why it matched</dt>
+          <dd>Matched profile frontend_platform; Resume source: local_resume; Verified live URL: https://builtin.com/job/product-engineer-front-end/7328026 via web</dd>
+        </div>
+        <div>
+          <dt>Why it might not</dt>
+          <dd>No major concerns recorded</dd>
+        </div>
+        <div>
+          <dt>Source metadata</dt>
+          <dd>source_id: builtin_frontend_remote | canonical_job_id: source_key::external::builtin.com::7328026 | external_job_id: 7328026 | posted_at: 39 minutes ago</dd>
+        </div>
+        <div>
+          <dt>Verification</dt>
+          <dd>method: web | checked: 2026-03-26T18:36:47Z | final URL: https://builtin.com/job/product-engineer-front-end/7328026</dd>
+        </div>
+      </dl>
+    </article>
+  
+    </details>
+  
+
+      <details class="report-section report-section--collapsible">
+        <summary class="section-heading section-heading--summary">
+          <span>1</span>
+          <h2>Rejected</h2>
+        </summary>
+        
+    <div class="rejection-summary">
+      
+            <details class="rejection-group">
+              <summary class="rejection-group__summary">
+                <span class="rejection-group__label">Below minimum match score (60+ required)</span>
+                <span class="rejection-group__count">1</span>
+              </summary>
+              <div class="rejection-group__content">
+                <ul class="rejection-list">
+                  
+                        <li class="rejection-item">
+                          <p class="rejection-item__line">
+                            <span class="rejection-item__title">
+                              Front-End Software Engineer
+                            </span>
+                            <span class="rejection-item__meta"> | Quartermaster | remotive_remote_jobs | score 57 of required 60</span>
+                            
+                          </p>
+                        </li>
+                      
+                </ul>
+              </div>
+            </details>
+          
+    </div>
+  
+      </details>
+
+      <details class="report-section report-section--collapsible">
+        <summary class="section-heading section-heading--summary">
+          <span>27</span>
+          <h2>Source issues</h2>
+        </summary>
+        
+    <div class="source-grid">
+      
+            <article class="source-card">
+              <p class="eyebrow">http</p>
+              <h3>nodesk_us_frontend</h3>
+              <p>Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p><p>Shell network access is disabled in this Codex runtime. Use browser tools and npm run job-import for collection.</p>
+              <p>trend up vs 0.0 avg</p>
+              <p>nodesk_us_frontend</p>
+            </article>
+          
+
+            <article class="source-card">
+              <p class="eyebrow">http</p>
+              <h3>remoteok_frontpage</h3>
+              <p>Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p><p>Shell network access is disabled in this Codex runtime. Use browser tools and npm run job-import for collection.</p>
+              <p>trend up vs 0.0 avg</p>
+              <p>remoteok_frontpage</p>
+            </article>
+          
+
+            <article class="source-card">
+              <p class="eyebrow">http</p>
+              <h3>authenticjobs_frontpage</h3>
+              <p>Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p><p>Shell network access is disabled in this Codex runtime. Use browser tools and npm run job-import for collection.</p>
+              <p>trend up vs 0.0 avg</p>
+              <p>authenticjobs_frontpage</p>
+            </article>
+          
+
+            <article class="source-card">
+              <p class="eyebrow">http</p>
+              <h3>usajobs_federal</h3>
+              <p>Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p><p>Shell network access is disabled in this Codex runtime. Use browser tools and npm run job-import for collection.</p>
+              <p>trend up vs 0.0 avg</p>
+              <p>usajobs_federal</p>
+            </article>
+          
+
+            <article class="source-card">
+              <p class="eyebrow">http</p>
+              <h3>usajobs_tech_portal</h3>
+              <p>Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p><p>Shell network access is disabled in this Codex runtime. Use browser tools and npm run job-import for collection.</p>
+              <p>trend up vs 0.0 avg</p>
+              <p>usajobs_tech_portal</p>
+            </article>
+          
+
+            <article class="source-card">
+              <p class="eyebrow">http</p>
+              <h3>governmentjobs_public_sector</h3>
+              <p>Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p><p>Shell network access is disabled in this Codex runtime. Use browser tools and npm run job-import for collection.</p>
+              <p>trend up vs 0.0 avg</p>
+              <p>governmentjobs_public_sector</p>
+            </article>
+          
+
+            <article class="source-card">
+              <p class="eyebrow">http</p>
+              <h3>ohio_state_it_taleo</h3>
+              <p>Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p><p>Shell network access is disabled in this Codex runtime. Use browser tools and npm run job-import for collection.</p>
+              <p>trend up vs 0.0 avg</p>
+              <p>ohio_state_it_taleo</p>
+            </article>
+          
+
+            <article class="source-card">
+              <p class="eyebrow">http</p>
+              <h3>ohiomeansjobs</h3>
+              <p>Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p><p>Shell network access is disabled in this Codex runtime. Use browser tools and npm run job-import for collection.</p>
+              <p>trend up vs 0.0 avg</p>
+              <p>ohiomeansjobs</p>
+            </article>
+          
+
+            <article class="source-card">
+              <p class="eyebrow">http</p>
+              <h3>justremote_remote_jobs</h3>
+              <p>Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p><p>Shell network access is disabled in this Codex runtime. Use browser tools and npm run job-import for collection.</p>
+              <p>trend up vs 0.0 avg</p>
+              <p>justremote_remote_jobs</p>
+            </article>
+          
+
+            <article class="source-card">
+              <p class="eyebrow">http</p>
+              <h3>workingnomads_jobs</h3>
+              <p>Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p><p>Shell network access is disabled in this Codex runtime. Use browser tools and npm run job-import for collection.</p>
+              <p>trend up vs 0.0 avg</p>
+              <p>workingnomads_jobs</p>
+            </article>
+          
+
+            <article class="source-card">
+              <p class="eyebrow">http</p>
+              <h3>jobspresso_remote_software</h3>
+              <p>Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p><p>Shell network access is disabled in this Codex runtime. Use browser tools and npm run job-import for collection.</p>
+              <p>trend up vs 0.0 avg</p>
+              <p>jobspresso_remote_software</p>
+            </article>
+          
+
+            <article class="source-card">
+              <p class="eyebrow">http</p>
+              <h3>dailyremote_jobs</h3>
+              <p>Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p><p>Shell network access is disabled in this Codex runtime. Use browser tools and npm run job-import for collection.</p>
+              <p>trend up vs 0.0 avg</p>
+              <p>dailyremote_jobs</p>
+            </article>
+          
+
+            <article class="source-card">
+              <p class="eyebrow">http</p>
+              <h3>remote100k_jobs</h3>
+              <p>Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p><p>Shell network access is disabled in this Codex runtime. Use browser tools and npm run job-import for collection.</p>
+              <p>trend up vs 0.0 avg</p>
+              <p>remote100k_jobs</p>
+            </article>
+          
+
+            <article class="source-card">
+              <p class="eyebrow">http</p>
+              <h3>remote_frontend_jobs</h3>
+              <p>Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p><p>Shell network access is disabled in this Codex runtime. Use browser tools and npm run job-import for collection.</p>
+              <p>trend up vs 0.0 avg</p>
+              <p>remote_frontend_jobs</p>
+            </article>
+          
+
+            <article class="source-card">
+              <p class="eyebrow">http</p>
+              <h3>fourdayweek_frontend_remote</h3>
+              <p>Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p><p>Shell network access is disabled in this Codex runtime. Use browser tools and npm run job-import for collection.</p>
+              <p>trend up vs 0.0 avg</p>
+              <p>fourdayweek_frontend_remote</p>
+            </article>
+          
+
+            <article class="source-card">
+              <p class="eyebrow">http</p>
+              <h3>ycombinator_jobs</h3>
+              <p>Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p><p>Shell network access is disabled in this Codex runtime. Use browser tools and npm run job-import for collection.</p>
+              <p>trend up vs 0.0 avg</p>
+              <p>ycombinator_jobs</p>
+            </article>
+          
+
+            <article class="source-card">
+              <p class="eyebrow">http</p>
+              <h3>hackernews_who_is_hiring_march_2026</h3>
+              <p>Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p><p>Shell network access is disabled in this Codex runtime. Use browser tools and npm run job-import for collection.</p>
+              <p>trend up vs 0.0 avg</p>
+              <p>hackernews_who_is_hiring_march_2026</p>
+            </article>
+          
+
+            <article class="source-card">
+              <p class="eyebrow">http</p>
+              <h3>powertofly_jobs</h3>
+              <p>Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p><p>Shell network access is disabled in this Codex runtime. Use browser tools and npm run job-import for collection.</p>
+              <p>trend up vs 0.0 avg</p>
+              <p>powertofly_jobs</p>
+            </article>
+          
+
+            <article class="source-card">
+              <p class="eyebrow">http</p>
+              <h3>ventureloop_jobs</h3>
+              <p>Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p><p>Shell network access is disabled in this Codex runtime. Use browser tools and npm run job-import for collection.</p>
+              <p>trend up vs 0.0 avg</p>
+              <p>ventureloop_jobs</p>
+            </article>
+          
+
+            <article class="source-card">
+              <p class="eyebrow">http</p>
+              <h3>levelsfyi_jobs</h3>
+              <p>Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p><p>Shell network access is disabled in this Codex runtime. Use browser tools and npm run job-import for collection.</p>
+              <p>trend up vs 0.0 avg</p>
+              <p>levelsfyi_jobs</p>
+            </article>
+          
+
+            <article class="source-card">
+              <p class="eyebrow">http</p>
+              <h3>adzuna_remote_frontend</h3>
+              <p>Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p><p>Shell network access is disabled in this Codex runtime. Use browser tools and npm run job-import for collection.</p>
+              <p>trend up vs 0.0 avg</p>
+              <p>adzuna_remote_frontend</p>
+            </article>
+          
+
+            <article class="source-card">
+              <p class="eyebrow">http</p>
+              <h3>wordpress_jobs</h3>
+              <p>Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p><p>Shell network access is disabled in this Codex runtime. Use browser tools and npm run job-import for collection.</p>
+              <p>trend up vs 0.0 avg</p>
+              <p>wordpress_jobs</p>
+            </article>
+          
+
+            <article class="source-card">
+              <p class="eyebrow">http</p>
+              <h3>poststatus_jobs</h3>
+              <p>Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p><p>Shell network access is disabled in this Codex runtime. Use browser tools and npm run job-import for collection.</p>
+              <p>trend up vs 0.0 avg</p>
+              <p>poststatus_jobs</p>
+            </article>
+          
+
+            <article class="source-card">
+              <p class="eyebrow">http</p>
+              <h3>landing_jobs_remote</h3>
+              <p>Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p><p>Shell network access is disabled in this Codex runtime. Use browser tools and npm run job-import for collection.</p>
+              <p>trend up vs 0.0 avg</p>
+              <p>landing_jobs_remote</p>
+            </article>
+          
+
+            <article class="source-card">
+              <p class="eyebrow">http</p>
+              <h3>Scheduled-safe web fallback collected Built In jobs</h3>
+              <p>Shell network access is disabled in this Codex runtime. Use browser tools and npm run job-import for collection.</p>
+              <p>trend up vs 0.0 avg</p>
+              <a href="https://builtin.com/jobs/remote/senior/expert-leader?search=front+end&amp;city=Kent&amp;state=Ohio&amp;country=USA&amp;allLocations=true">builtin_frontend_remote</a>
+            </article>
+          
+
+            <article class="source-card">
+              <p class="eyebrow">http</p>
+              <h3>Scheduled-safe web fallback collected Himalayas jobs</h3>
+              <p>Shell network access is disabled in this Codex runtime. Use browser tools and npm run job-import for collection.</p>
+              <p>trend up vs 0.0 avg</p>
+              <a href="https://himalayas.app/jobs/worldwide/web?experience=mid-level%2Csenior&amp;salary=130000%2C200000&amp;type=full-time&amp;sort=recent">himalayas_worldwide_web</a>
+            </article>
+          
+
+            <article class="source-card">
+              <p class="eyebrow">http</p>
+              <h3>Scheduled-safe web fallback collected Remotive jobs</h3>
+              <p>Shell network access is disabled in this Codex runtime. Use browser tools and npm run job-import for collection.</p>
+              <p>trend up vs 0.0 avg</p>
+              <a href="https://remotive.com/remote-jobs">remotive_remote_jobs</a>
+            </article>
+          
+    </div>
+  
+        
+    <div class="source-status">
+      <h3 class="source-status__title">Source ingestion status</h3>
+      
+        <details class="source-status-group">
+          <summary class="source-status-group__summary">
+            <span class="source-status-group__label">Ingested</span>
+            <span class="source-status-group__count">3</span>
+          </summary>
+          <div class="source-status-group__content">
+            <ul class="source-status__list">
+      <li class="source-status__item">
+        <div class="source-status__main">
+          <div>
+            <p class="source-status__name">Built In Remote Front End Search</p>
+            <p class="source-status__meta">builtin_frontend_remote • public_html • scheduled_safe • http • 2 raw • 2 surfaced • trend up vs 0.0 avg</p>
+          </div>
+          <span class="status-pill status-pill--ingested">Ingested</span>
+        </div>
+        <p class="source-status__detail">2 raw jobs ingested. 2 surfaced jobs after ranking. Health check passed. trend up vs 0.0 avg Shell network access is disabled in this Codex runtime. Use browser tools and npm run job-import for collection.</p>
+        <a class="source-status__link" href="https://builtin.com/jobs/remote/senior/expert-leader?search=front+end&amp;city=Kent&amp;state=Ohio&amp;country=USA&amp;allLocations=true">https://builtin.com/jobs/remote/senior/expert-leader?search=front+end&amp;city=Kent&amp;state=Ohio&amp;country=USA&amp;allLocations=true</a>
+      </li>
+    
+
+      <li class="source-status__item">
+        <div class="source-status__main">
+          <div>
+            <p class="source-status__name">Himalayas Worldwide Web Search</p>
+            <p class="source-status__meta">himalayas_worldwide_web • public_html • scheduled_safe • http • 3 raw • 3 surfaced • trend up vs 0.0 avg</p>
+          </div>
+          <span class="status-pill status-pill--ingested">Ingested</span>
+        </div>
+        <p class="source-status__detail">3 raw jobs ingested. 3 surfaced jobs after ranking. Health check passed. trend up vs 0.0 avg Shell network access is disabled in this Codex runtime. Use browser tools and npm run job-import for collection.</p>
+        <a class="source-status__link" href="https://himalayas.app/jobs/worldwide/web?experience=mid-level%2Csenior&amp;salary=130000%2C200000&amp;type=full-time&amp;sort=recent">https://himalayas.app/jobs/worldwide/web?experience=mid-level%2Csenior&amp;salary=130000%2C200000&amp;type=full-time&amp;sort=recent</a>
+      </li>
+    
+
+      <li class="source-status__item">
+        <div class="source-status__main">
+          <div>
+            <p class="source-status__name">Remotive Remote Jobs</p>
+            <p class="source-status__meta">remotive_remote_jobs • public_html • scheduled_safe • http • 2 raw • 1 surfaced • trend up vs 0.0 avg</p>
+          </div>
+          <span class="status-pill status-pill--ingested">Ingested</span>
+        </div>
+        <p class="source-status__detail">2 raw jobs ingested. 1 surfaced job after ranking. Health check passed. trend up vs 0.0 avg Shell network access is disabled in this Codex runtime. Use browser tools and npm run job-import for collection.</p>
+        <a class="source-status__link" href="https://remotive.com/remote-jobs">https://remotive.com/remote-jobs</a>
+      </li>
+    </ul>
+          </div>
+        </details>
+      
+
+        <details class="source-status-group">
+          <summary class="source-status-group__summary">
+            <span class="source-status-group__label">Checked, no ingestion</span>
+            <span class="source-status-group__count">0</span>
+          </summary>
+          <div class="source-status-group__content">
+            <div class="empty-state empty-state--tight">No sources landed in this section.</div>
+          </div>
+        </details>
+      
+
+        <details class="source-status-group">
+          <summary class="source-status-group__summary">
+            <span class="source-status-group__label">Fail</span>
+            <span class="source-status-group__count">24</span>
+          </summary>
+          <div class="source-status-group__content">
+            <ul class="source-status__list">
+      <li class="source-status__item">
+        <div class="source-status__main">
+          <div>
+            <p class="source-status__name">NoDesk US Front End Search</p>
+            <p class="source-status__meta">nodesk_us_frontend • public_html • scheduled_safe • http • 0 raw • 0 surfaced • trend up vs 0.0 avg</p>
+          </div>
+          <span class="status-pill status-pill--fail">Fail</span>
+        </div>
+        <p class="source-status__detail">Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p>
+        <a class="source-status__link" href="https://nodesk.co/remote-jobs/us/?query=front%20end">https://nodesk.co/remote-jobs/us/?query=front%20end</a>
+      </li>
+    
+
+      <li class="source-status__item">
+        <div class="source-status__main">
+          <div>
+            <p class="source-status__name">Remote OK Front Page</p>
+            <p class="source-status__meta">remoteok_frontpage • public_html • scheduled_safe • http • 0 raw • 0 surfaced • trend up vs 0.0 avg</p>
+          </div>
+          <span class="status-pill status-pill--fail">Fail</span>
+        </div>
+        <p class="source-status__detail">Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p>
+        <a class="source-status__link" href="https://remoteok.com/">https://remoteok.com/</a>
+      </li>
+    
+
+      <li class="source-status__item">
+        <div class="source-status__main">
+          <div>
+            <p class="source-status__name">Authentic Jobs Front Page</p>
+            <p class="source-status__meta">authenticjobs_frontpage • public_html • scheduled_safe • http • 0 raw • 0 surfaced • trend up vs 0.0 avg</p>
+          </div>
+          <span class="status-pill status-pill--fail">Fail</span>
+        </div>
+        <p class="source-status__detail">Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p>
+        <a class="source-status__link" href="https://authenticjobs.com/">https://authenticjobs.com/</a>
+      </li>
+    
+
+      <li class="source-status__item">
+        <div class="source-status__main">
+          <div>
+            <p class="source-status__name">USAJOBS Federal</p>
+            <p class="source-status__meta">usajobs_federal • official_api • scheduled_safe • http • 0 raw • 0 surfaced • trend up vs 0.0 avg</p>
+          </div>
+          <span class="status-pill status-pill--fail">Fail</span>
+        </div>
+        <p class="source-status__detail">Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p>
+        <a class="source-status__link" href="https://www.usajobs.gov/">https://www.usajobs.gov/</a>
+      </li>
+    
+
+      <li class="source-status__item">
+        <div class="source-status__main">
+          <div>
+            <p class="source-status__name">USAJOBS Tech Portal</p>
+            <p class="source-status__meta">usajobs_tech_portal • official_api • scheduled_safe • http • 0 raw • 0 surfaced • trend up vs 0.0 avg</p>
+          </div>
+          <span class="status-pill status-pill--fail">Fail</span>
+        </div>
+        <p class="source-status__detail">Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p>
+        <a class="source-status__link" href="https://tech.usajobs.gov/">https://tech.usajobs.gov/</a>
+      </li>
+    
+
+      <li class="source-status__item">
+        <div class="source-status__main">
+          <div>
+            <p class="source-status__name">GovernmentJobs Public Sector Board</p>
+            <p class="source-status__meta">governmentjobs_public_sector • public_html • scheduled_safe • http • 0 raw • 0 surfaced • trend up vs 0.0 avg</p>
+          </div>
+          <span class="status-pill status-pill--fail">Fail</span>
+        </div>
+        <p class="source-status__detail">Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p>
+        <a class="source-status__link" href="https://www.governmentjobs.com/">https://www.governmentjobs.com/</a>
+      </li>
+    
+
+      <li class="source-status__item">
+        <div class="source-status__main">
+          <div>
+            <p class="source-status__name">Ohio State IT Jobs Taleo</p>
+            <p class="source-status__meta">ohio_state_it_taleo • public_html • scheduled_safe • http • 0 raw • 0 surfaced • trend up vs 0.0 avg</p>
+          </div>
+          <span class="status-pill status-pill--fail">Fail</span>
+        </div>
+        <p class="source-status__detail">Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p>
+        <a class="source-status__link" href="https://dasstateoh.taleo.net/careersection/oh_ext/jobsearch.ftl?lang=en">https://dasstateoh.taleo.net/careersection/oh_ext/jobsearch.ftl?lang=en</a>
+      </li>
+    
+
+      <li class="source-status__item">
+        <div class="source-status__main">
+          <div>
+            <p class="source-status__name">OhioMeansJobs</p>
+            <p class="source-status__meta">ohiomeansjobs • public_html • scheduled_safe • http • 0 raw • 0 surfaced • trend up vs 0.0 avg</p>
+          </div>
+          <span class="status-pill status-pill--fail">Fail</span>
+        </div>
+        <p class="source-status__detail">Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p>
+        <a class="source-status__link" href="https://jobs.ohiomeansjobs.monster.com/Search.aspx?pg=1&amp;rad=20&amp;rad_units=miles&amp;sid=68&amp;q=web+developer">https://jobs.ohiomeansjobs.monster.com/Search.aspx?pg=1&amp;rad=20&amp;rad_units=miles&amp;sid=68&amp;q=web+developer</a>
+      </li>
+    
+
+      <li class="source-status__item">
+        <div class="source-status__main">
+          <div>
+            <p class="source-status__name">JustRemote</p>
+            <p class="source-status__meta">justremote_remote_jobs • public_html • scheduled_safe • http • 0 raw • 0 surfaced • trend up vs 0.0 avg</p>
+          </div>
+          <span class="status-pill status-pill--fail">Fail</span>
+        </div>
+        <p class="source-status__detail">Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p>
+        <a class="source-status__link" href="https://justremote.co/remote-jobs">https://justremote.co/remote-jobs</a>
+      </li>
+    
+
+      <li class="source-status__item">
+        <div class="source-status__main">
+          <div>
+            <p class="source-status__name">Working Nomads</p>
+            <p class="source-status__meta">workingnomads_jobs • public_html • scheduled_safe • http • 0 raw • 0 surfaced • trend up vs 0.0 avg</p>
+          </div>
+          <span class="status-pill status-pill--fail">Fail</span>
+        </div>
+        <p class="source-status__detail">Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p>
+        <a class="source-status__link" href="https://www.workingnomads.com/jobs">https://www.workingnomads.com/jobs</a>
+      </li>
+    
+
+      <li class="source-status__item">
+        <div class="source-status__main">
+          <div>
+            <p class="source-status__name">Jobspresso Remote Software Jobs</p>
+            <p class="source-status__meta">jobspresso_remote_software • public_html • scheduled_safe • http • 0 raw • 0 surfaced • trend up vs 0.0 avg</p>
+          </div>
+          <span class="status-pill status-pill--fail">Fail</span>
+        </div>
+        <p class="source-status__detail">Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p>
+        <a class="source-status__link" href="https://jobspresso.co/remote-software-jobs">https://jobspresso.co/remote-software-jobs</a>
+      </li>
+    
+
+      <li class="source-status__item">
+        <div class="source-status__main">
+          <div>
+            <p class="source-status__name">DailyRemote</p>
+            <p class="source-status__meta">dailyremote_jobs • public_html • scheduled_safe • http • 0 raw • 0 surfaced • trend up vs 0.0 avg</p>
+          </div>
+          <span class="status-pill status-pill--fail">Fail</span>
+        </div>
+        <p class="source-status__detail">Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p>
+        <a class="source-status__link" href="https://dailyremote.com/">https://dailyremote.com/</a>
+      </li>
+    
+
+      <li class="source-status__item">
+        <div class="source-status__main">
+          <div>
+            <p class="source-status__name">Remote100K</p>
+            <p class="source-status__meta">remote100k_jobs • public_html • scheduled_safe • http • 0 raw • 0 surfaced • trend up vs 0.0 avg</p>
+          </div>
+          <span class="status-pill status-pill--fail">Fail</span>
+        </div>
+        <p class="source-status__detail">Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p>
+        <a class="source-status__link" href="https://remote100k.com/">https://remote100k.com/</a>
+      </li>
+    
+
+      <li class="source-status__item">
+        <div class="source-status__main">
+          <div>
+            <p class="source-status__name">Remote Frontend Jobs</p>
+            <p class="source-status__meta">remote_frontend_jobs • public_html • scheduled_safe • http • 0 raw • 0 surfaced • trend up vs 0.0 avg</p>
+          </div>
+          <span class="status-pill status-pill--fail">Fail</span>
+        </div>
+        <p class="source-status__detail">Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p>
+        <a class="source-status__link" href="https://www.remotefrontendjobs.com/">https://www.remotefrontendjobs.com/</a>
+      </li>
+    
+
+      <li class="source-status__item">
+        <div class="source-status__main">
+          <div>
+            <p class="source-status__name">4 Day Week Frontend Remote Jobs</p>
+            <p class="source-status__meta">fourdayweek_frontend_remote • public_html • scheduled_safe • http • 0 raw • 0 surfaced • trend up vs 0.0 avg</p>
+          </div>
+          <span class="status-pill status-pill--fail">Fail</span>
+        </div>
+        <p class="source-status__detail">Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p>
+        <a class="source-status__link" href="https://4dayweek.io/remote-jobs/frontend-engineer">https://4dayweek.io/remote-jobs/frontend-engineer</a>
+      </li>
+    
+
+      <li class="source-status__item">
+        <div class="source-status__main">
+          <div>
+            <p class="source-status__name">Y Combinator Jobs</p>
+            <p class="source-status__meta">ycombinator_jobs • public_html • scheduled_safe • http • 0 raw • 0 surfaced • trend up vs 0.0 avg</p>
+          </div>
+          <span class="status-pill status-pill--fail">Fail</span>
+        </div>
+        <p class="source-status__detail">Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p>
+        <a class="source-status__link" href="https://www.ycombinator.com/jobs">https://www.ycombinator.com/jobs</a>
+      </li>
+    
+
+      <li class="source-status__item">
+        <div class="source-status__main">
+          <div>
+            <p class="source-status__name">Hacker News Who Is Hiring March 2026</p>
+            <p class="source-status__meta">hackernews_who_is_hiring_march_2026 • public_html • scheduled_safe • http • 0 raw • 0 surfaced • trend up vs 0.0 avg</p>
+          </div>
+          <span class="status-pill status-pill--fail">Fail</span>
+        </div>
+        <p class="source-status__detail">Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p>
+        <a class="source-status__link" href="https://news.ycombinator.com/item?id=47219668">https://news.ycombinator.com/item?id=47219668</a>
+      </li>
+    
+
+      <li class="source-status__item">
+        <div class="source-status__main">
+          <div>
+            <p class="source-status__name">PowerToFly Jobs</p>
+            <p class="source-status__meta">powertofly_jobs • public_html • scheduled_safe • http • 0 raw • 0 surfaced • trend up vs 0.0 avg</p>
+          </div>
+          <span class="status-pill status-pill--fail">Fail</span>
+        </div>
+        <p class="source-status__detail">Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p>
+        <a class="source-status__link" href="https://powertofly.com/jobs/?keywords=frontend">https://powertofly.com/jobs/?keywords=frontend</a>
+      </li>
+    
+
+      <li class="source-status__item">
+        <div class="source-status__main">
+          <div>
+            <p class="source-status__name">VentureLoop Startup Jobs</p>
+            <p class="source-status__meta">ventureloop_jobs • public_html • scheduled_safe • http • 0 raw • 0 surfaced • trend up vs 0.0 avg</p>
+          </div>
+          <span class="status-pill status-pill--fail">Fail</span>
+        </div>
+        <p class="source-status__detail">Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p>
+        <a class="source-status__link" href="https://www.ventureloop.com/ventureloop/home.php">https://www.ventureloop.com/ventureloop/home.php</a>
+      </li>
+    
+
+      <li class="source-status__item">
+        <div class="source-status__main">
+          <div>
+            <p class="source-status__name">Levels.fyi Jobs</p>
+            <p class="source-status__meta">levelsfyi_jobs • public_html • scheduled_safe • http • 0 raw • 0 surfaced • trend up vs 0.0 avg</p>
+          </div>
+          <span class="status-pill status-pill--fail">Fail</span>
+        </div>
+        <p class="source-status__detail">Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p>
+        <a class="source-status__link" href="https://www.levels.fyi/jobs">https://www.levels.fyi/jobs</a>
+      </li>
+    
+
+      <li class="source-status__item">
+        <div class="source-status__main">
+          <div>
+            <p class="source-status__name">Adzuna Remote Frontend Search</p>
+            <p class="source-status__meta">adzuna_remote_frontend • official_api • scheduled_safe • http • 0 raw • 0 surfaced • trend up vs 0.0 avg</p>
+          </div>
+          <span class="status-pill status-pill--fail">Fail</span>
+        </div>
+        <p class="source-status__detail">Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p>
+        <a class="source-status__link" href="https://www.adzuna.com/search?q=frontend+developer&amp;w=remote">https://www.adzuna.com/search?q=frontend+developer&amp;w=remote</a>
+      </li>
+    
+
+      <li class="source-status__item">
+        <div class="source-status__main">
+          <div>
+            <p class="source-status__name">WordPress Jobs</p>
+            <p class="source-status__meta">wordpress_jobs • public_html • scheduled_safe • http • 0 raw • 0 surfaced • trend up vs 0.0 avg</p>
+          </div>
+          <span class="status-pill status-pill--fail">Fail</span>
+        </div>
+        <p class="source-status__detail">Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p>
+        <a class="source-status__link" href="https://jobs.wordpress.net/">https://jobs.wordpress.net/</a>
+      </li>
+    
+
+      <li class="source-status__item">
+        <div class="source-status__main">
+          <div>
+            <p class="source-status__name">Post Status Jobs</p>
+            <p class="source-status__meta">poststatus_jobs • public_html • scheduled_safe • http • 0 raw • 0 surfaced • trend up vs 0.0 avg</p>
+          </div>
+          <span class="status-pill status-pill--fail">Fail</span>
+        </div>
+        <p class="source-status__detail">Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p>
+        <a class="source-status__link" href="https://poststatus.com/jobs/">https://poststatus.com/jobs/</a>
+      </li>
+    
+
+      <li class="source-status__item">
+        <div class="source-status__main">
+          <div>
+            <p class="source-status__name">Landing.Jobs</p>
+            <p class="source-status__meta">landing_jobs_remote • public_html • scheduled_safe • http • 0 raw • 0 surfaced • trend up vs 0.0 avg</p>
+          </div>
+          <span class="status-pill status-pill--fail">Fail</span>
+        </div>
+        <p class="source-status__detail">Shell network access is disabled in this Codex runtime. Use browser tools and job-import for collection.</p>
+        <a class="source-status__link" href="https://landing.jobs/">https://landing.jobs/</a>
+      </li>
+    </ul>
+          </div>
+        </details>
+      
+
+        <details class="source-status-group">
+          <summary class="source-status-group__summary">
+            <span class="source-status-group__label">Unchecked</span>
+            <span class="source-status-group__count">0</span>
+          </summary>
+          <div class="source-status-group__content">
+            <div class="empty-state empty-state--tight">No sources landed in this section.</div>
+          </div>
+        </details>
+      
+    </div>
+  
+      </details>
+    </main>
+  </body>
+</html>
